@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your clinic's own GLP-1 app: design it in a minute | Holdline for clinics</title>
+<title>Your clinic's GLP-1 app, on every patient's phone | Holdline for clinics</title>
 <meta name="description" content="Design your clinic's GLP-1 patient app right here: your name, logo, colours and home screen. Patients track doses, protein, strength and weight with your team's name on every screen.">
 <link rel="canonical" href="https://nisico.eu/holdline/clinics/">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -31,11 +31,21 @@ a{color:inherit}
 .brand i{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--hl);color:#fff;font-style:normal}
 .bar .cta{margin-left:auto;font-weight:600;font-size:.9rem;text-decoration:none;padding:9px 16px;border-radius:99px;border:1px solid var(--line)}
 /* hero: builder left, live phone right */
-.hero{max-width:1180px;margin:0 auto;padding:18px 20px 56px;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:48px;align-items:start}
-h1{font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:1.02;letter-spacing:-.03em;margin:8px 0 12px;text-wrap:balance}
+.hero{max-width:1180px;margin:0 auto;padding:18px 20px 40px;display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto auto auto 1fr;grid-template-areas:'copy stage' 'quick stage' 'quick2 stage' 'more stage';column-gap:48px;row-gap:16px;align-items:start}
+.copy{grid-area:copy}.quick2{grid-area:quick2;display:grid;gap:12px}.quick{grid-area:quick}.more{grid-area:more}.stage{grid-area:stage}
+.more{padding:4px 20px;align-self:start}.more[open]{padding-bottom:20px}.more summary{font-weight:700;font-size:.9rem;padding:12px 0;cursor:pointer}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:6px}
+.trust{max-width:1180px;margin:0 auto;padding:6px 20px 30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.trust div{border-top:2px solid var(--ink);padding-top:10px}.trust b{display:block}.trust span{color:var(--mut);font-size:.9rem}
+.pane{flex:1;display:flex;flex-direction:column}.pane[hidden]{display:none}
+.seg{display:inline-flex;padding:4px;border-radius:99px;background:#ece7dc}.seg button{font:600 .9rem Inter,sans-serif;border:0;background:transparent;padding:10px 16px;border-radius:99px;cursor:pointer;min-height:44px;color:var(--ink)}.seg button[aria-selected=true]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.rp{padding:8px 20px 0;display:grid;gap:8px;font-size:.78rem}
+.rp h4{margin:2px 0 0;font-size:1rem}.rp .ln{display:grid;gap:1px;background:var(--pcard);border-radius:10px;padding:9px 10px}
+.rp .ln b{font-size:.95rem}.rp span{font-size:.8rem;opacity:.75}.rp .sh{margin-top:4px;text-align:center;padding:10px;border-radius:99px;background:var(--b);color:#fff;font-weight:700}
+h1{font-size:clamp(2.2rem,4.2vw,3.25rem);line-height:1.02;letter-spacing:-.03em;margin:8px 0 12px;text-wrap:balance}
 h1 em{font-style:normal;color:var(--b,var(--hl))}
 .sub{font-size:1.12rem;color:var(--mut);margin:0 0 26px;max-width:34rem}
-.builder{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;display:grid;gap:18px;box-shadow:0 20px 50px -30px rgba(31,42,36,.35)}
+.builder{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;display:grid;gap:16px;box-shadow:0 20px 50px -30px rgba(31,42,36,.35)}
 .step{display:grid;gap:8px}
 .step>span{font-size:.8rem;font-weight:700;color:var(--mut)}
 .builder input[type=text]{font:500 1.05rem Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);min-height:48px;width:100%}
@@ -96,8 +106,9 @@ details p{color:var(--mut);margin:8px 0 0}
 .mini{display:flex;align-items:center;gap:10px;padding:12px;border-radius:16px;background:var(--bg)}
 foot,footer{display:block;max-width:1180px;margin:0 auto;padding:30px 20px 50px;color:var(--mut);font-size:.85rem}
 :focus-visible{outline:3px solid var(--b,var(--hl));outline-offset:2px}
-@media(max-width:960px){.hero{grid-template-columns:minmax(0,1fr)}.stage{position:static;order:-1}.three,.join{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:420px){.phone{width:300px;height:620px;border-radius:44px}.scr{border-radius:34px}.hi{font-size:1.12rem}.t b{font-size:1.1rem}.ct{grid-template-columns:1fr}}
+
+@media(max-width:960px){.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:'copy' 'quick' 'stage' 'quick2' 'more'}.stage{position:static}.three,.join,.trust{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.bar .cta{display:none}.phone{width:300px;height:620px;border-radius:44px}.scr{border-radius:34px}.hi{font-size:1.12rem}.t b{font-size:1.1rem}.ct{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -105,41 +116,57 @@ foot,footer{display:block;max-width:1180px;margin:0 auto;padding:30px 20px 50px;
 <header class="bar">
   <a class="brand" href="/holdline/"><i>H</i>Holdline</a>
   <span class="small">for clinics</span>
-  <a class="cta" href="#keep">Keep my design</a>
+  <a class="cta" href="#keep">Reserve my clinic's app</a>
 </header>
 <main>
 <section class="hero" id="main">
-  <div>
-    <h1>Your clinic's own <em>GLP&#8209;1 app</em>. Design it now.</h1>
-    <p class="sub">Your name, logo and colours on every screen your patients open between visits.</p>
-    <div class="builder" aria-label="Design your app">
-      <label class="step"><span>1. Clinic name</span><input type="text" id="nm" value="Bloom Weight Clinic" maxlength="32" autocomplete="organization"></label>
-      <div class="step"><span>2. Logo</span>
-        <div class="row"><label class="pick up">Upload your logo<input type="file" id="lo" accept="image/*"></label><span class="small">Stays in your browser. Or we use your initials.</span></div></div>
-      <div class="step"><span>3. Brand colour</span><div class="row" id="cols"></div></div>
-      <div class="step"><span>4. Look</span><div class="row" id="looks"></div></div>
-      <div class="step"><span>5. On the home screen</span><div class="row" id="blocks"></div></div>
-      <label class="step"><span>6. Your welcome line</span><input type="text" id="wl" value="Good morning, Sarah. We're with you this week." maxlength="60"></label>
-      <div class="row"><a class="go" href="#keep">Keep this design</a><span class="small">Free. We reply within two working days.</span></div>
-    </div>
+  <div class="copy">
+    <h1>Your clinic's GLP&#8209;1 app, <em>on every patient's phone</em>.</h1>
+    <p class="sub">Type your clinic's name and watch it become yours. It runs inside Holdline: patients enter your clinic code.</p>
   </div>
+  <div class="builder quick" aria-label="Design your patients' app">
+    <label class="step"><span>Clinic name</span><input type="text" id="nm" value="Riverside Medical Weight Loss" maxlength="32" autocomplete="organization"></label>
+    <div class="step"><span>Brand colour</span><div class="row" id="cols"></div></div>
+    <div class="step"><span>Look</span><div class="row" id="looks"></div></div>
+    <div class="step"><span>On the home screen</span><div class="row" id="blocks"></div></div>
+  </div>
+  <div class="quick2">
+    <div class="row"><label class="pick up">Upload your logo<input type="file" id="lo" accept="image/*"></label><span class="small">Stays in your browser. Or we use your initials.</span></div>
+    <div class="cta-row"><a class="go" href="#keep">Reserve my clinic's app</a><span class="small">Free. A person replies within two working days.</span></div>
+  </div>
+  <details class="builder more"><summary>More: your welcome line</summary>
+    <label class="step"><span>Your welcome line</span><input type="text" id="wl" value="Good morning, Sarah. We're with you this week." maxlength="60"></label>
+  </details>
   <div class="stage">
+    <div class="seg" role="tablist" aria-label="Preview"><button type="button" role="tab" data-v="home" aria-selected="true">Home screen</button><button type="button" role="tab" data-v="report" aria-selected="false">Visit report</button></div>
     <div class="phone" aria-label="Live preview of your patients' app"><div class="scr" id="scr">
       <div class="sb"><span>9:41</span><span>5G</span></div>
-      <div class="ch"><div class="lg" id="plg">BW</div><div class="cn" id="pcn">Bloom Weight Clinic<small>Your care team</small></div></div>
-      <div class="hi" id="phi">Good morning, Sarah. We're with you this week.</div>
-      <div class="tiles" id="ptiles"></div>
-      <div class="ql">+ Quick log</div>
+      <div class="ch"><div class="lg" id="plg">RM</div><div class="cn" id="pcn">Riverside Medical Weight Loss<small>Your care team</small></div></div>
+      <div id="vhome" class="pane">
+        <div class="hi" id="phi">Good morning, Sarah. We're with you this week.</div>
+        <div class="tiles" id="ptiles"></div>
+        <div class="ql">+ Quick log</div>
+      </div>
+      <div id="vreport" class="pane rp" hidden><h4>Visit report</h4><span>Last 30 days</span>
+        <div class="ln"><span>Weight</span><b>87.1 kg, down 2.3</b></div><div class="ln"><span>Doses</span><b>4 of 4 taken</b></div>
+        <div class="ln"><span>Side effects</span><b>Mild nausea, 2 days</b></div><div class="ln"><span>Protein</span><b>62 g a day</b></div>
+        <div class="ln"><span>Strength</span><b>3 sessions</b></div><div class="sh" id="psh">Share with Riverside</div></div>
       <div class="nav"><b>Today</b><span>Progress</span><span>Treatment</span></div>
     </div></div>
-    <p class="cap">What your patients see in Holdline after they enter your clinic code. Example data.</p>
+    <p class="cap">Example data. A live preview of what your patients see.</p>
   </div>
 </section>
 
+<section class="trust" aria-label="How it works">
+  <div><b>Your brand inside the app</b><span>Name, logo, colours and home screen. Patients install Holdline and enter your code.</span></div>
+  <div><b>One app, nothing to publish</b><span>No developer, no separate store listing, no updates to manage.</span></div>
+  <div><b>Patient data stays on their phone</b><span>We never receive it. Patients choose what to share with you.</span></div>
+</section>
+
 <section class="sec">
-  <h2>Live for your patients in three steps</h2>
+  <h2>Three steps</h2>
   <div class="three">
-    <div class="card"><span class="n">1</span><h3>Send us your design</h3><p>The one you just made. We set up your clinic space.</p></div>
+    <div class="card"><span class="n">1</span><h3>Reserve your app</h3><p>A person replies within two working days and sets up your clinic space.</p></div>
     <div class="card"><span class="n">2</span><h3>Share your code</h3><p>Patients install Holdline from Google Play and enter your code at the front desk.</p></div>
     <div class="card"><span class="n">3</span><h3>See them at every visit</h3><p>They bring a one-page report: doses, side effects, protein and weight trend.</p></div>
   </div>
@@ -158,18 +185,18 @@ foot,footer{display:block;max-width:1180px;margin:0 auto;padding:30px 20px 50px;
 <section class="sec" id="keep">
   <div class="join">
     <div>
-      <h2>Keep your design</h2>
-      <p class="small">We save it, set up your clinic space and write back within two working days. Please do not send patient information.</p>
-      <div class="mini"><div class="lg" id="mlg" style="width:44px;height:44px">BW</div><div><b id="mcn">Bloom Weight Clinic</b><br><span class="small" id="msum"></span></div></div>
+      <h2>Reserve your clinic's app</h2>
+      <p class="small">A person from our team writes back within two working days with your preview and next steps. Please do not send patient information.</p>
+      <div class="mini"><div class="lg" id="mlg" style="width:44px;height:44px">RM</div><div><b id="mcn">Riverside Medical Weight Loss</b><br><span class="small" id="msum"></span></div></div>
     </div>
     <form class="ct" id="ct" novalidate>
       <label>Work email<input type="email" name="email" autocomplete="email" required></label>
       <label>Your name<input name="name" autocomplete="name"></label>
       <label>You are<select name="role"><option>Clinic owner or medical director</option><option>Prescriber (MD, NP, PA)</option><option>Dietitian or nutrition coach</option><option>Telehealth or med spa operator</option><option>Other</option></select></label>
       <label>Patients on a GLP-1 per month<select name="size"><option>Under 50</option><option>50-200</option><option>200-1,000</option><option>Over 1,000</option><option>Not sure</option></select></label>
-      <label class="wide">Anything else? (optional)<textarea name="message" rows="3"></textarea></label>
+      <label class="wide">Anything else? (optional, no patient information)<textarea name="message" rows="3"></textarea></label>
       <p class="err wide" hidden>Please enter a valid work email.</p>
-      <button class="go wide" type="submit">Send my design</button>
+      <button class="go wide" type="submit">Reserve my clinic's app</button>
       <p class="done wide" role="status" aria-live="polite" hidden></p>
     </form>
   </div>
@@ -201,6 +228,7 @@ function tiles(){const n=esc($("nm").value||"your clinic").split(" ")[0],o=st.on
  return t.join("")}
 function render(){const lk=L[st.l],nm=$("nm").value||"Your clinic",logo=st.logo?`<img alt="" src="${st.logo}">`:esc(ini(nm));
  scr.style.cssText=`--b:${st.c};--b2:${st.c}55;--pbg:${lk.bg};--pcard:${lk.card};--pink:${lk.ink};--r:${lk.r}`;
+ $("psh").textContent="Share with "+(nm.split(" ")[0]||"your clinic");
  root.style.setProperty("--b",st.c);
  $("plg").innerHTML=logo;$("mlg").innerHTML=logo;$("mlg").style.cssText=`width:44px;height:44px;--b:${st.c};--r:12px`;
  $("pcn").innerHTML=`${esc(nm)}<small>Your care team</small>`;$("mcn").textContent=nm;
@@ -209,7 +237,8 @@ function render(){const lk=L[st.l],nm=$("nm").value||"Your clinic",logo=st.logo?
  document.querySelectorAll("[data-c]").forEach(e=>e.setAttribute("aria-pressed",e.dataset.c===st.c));
  document.querySelectorAll("[data-l]").forEach(e=>e.setAttribute("aria-pressed",e.dataset.l===st.l));
  document.querySelectorAll("[data-b]").forEach(e=>e.setAttribute("aria-pressed",st.on[e.dataset.b]))}
-document.addEventListener("click",e=>{const x=e.target.closest("[data-c],[data-l],[data-b]");if(!x)return;
+document.addEventListener("click",e=>{const v=e.target.closest("[data-v]");if(v){document.querySelectorAll("[data-v]").forEach(t=>t.setAttribute("aria-selected",t===v));$("vhome").hidden=v.dataset.v!=="home";$("vreport").hidden=v.dataset.v!=="report";return}
+ const x=e.target.closest("[data-c],[data-l],[data-b]");if(!x)return;
  if(x.dataset.c)st.c=x.dataset.c;if(x.dataset.l)st.l=x.dataset.l;if(x.dataset.b)st.on[x.dataset.b]=!st.on[x.dataset.b];render()});
 $("cc").addEventListener("input",e=>{st.c=e.target.value;render()});
 ["nm","wl"].forEach(i=>$(i).addEventListener("input",render));
@@ -220,7 +249,7 @@ $("ct").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,
   design:JSON.stringify({colour:st.c,look:st.l,blocks:B.filter(x=>st.on[x[0]]).map(x=>x[0]),welcome:$("wl").value,logo_uploaded:!!st.logo})});
  b.disabled=true;try{const x=await fetch("https://formspree.io/f/mnppobew",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});if(!x.ok)throw 0}
  catch(_){b.disabled=false;err.textContent="Sorry, that did not go through. Please try again, or write to support@nisico.eu.";err.hidden=false;return}
- f.querySelectorAll("label,button").forEach(x=>x.hidden=true);done.textContent="Saved. We will write to you within two working days.";done.hidden=false});
+ f.querySelectorAll("label,button").forEach(x=>x.hidden=true);done.textContent="Thank you. A person from our team will write to you within two working days.";done.hidden=false});
 render();
 }</script>
 </body>
