@@ -363,3 +363,18 @@ html,body{overflow-x:clip}
 .hero-art.with-shot{display:flex;flex-direction:column;align-items:center;gap:16px;min-height:0}
 .hero-art.with-shot .chips{position:static;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .hero-art.with-shot .chip{position:static;animation:none;transform:none;max-width:none}
+
+/* organisation pages (extras.json "pages", e.g. /holdline/clinics/): one-column hero and a contact form */
+.org-hero{grid-template-columns:1fr;min-height:auto;max-width:860px;padding-bottom:40px}
+.bar-cta.big{display:inline-block;margin:8px 0 0;font-size:1rem;padding:14px 22px;border:0;color:var(--on-accent);
+  background:linear-gradient(135deg,var(--accent),color-mix(in oklab,var(--accent) 70%,var(--accent2)))}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;width:100%;max-width:40rem;text-align:left}
+.ct label{display:flex;flex-direction:column;gap:6px;font-size:.9rem;font-weight:600}
+.ct .wide{grid-column:1/-1}
+.ct input,.ct select,.ct textarea{font:400 1rem/1.4 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:46px}
+.ct input:focus-visible,.ct select:focus-visible,.ct textarea:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.ct button{grid-column:1/-1;justify-self:start;border:0;cursor:pointer;font:600 1rem/1 var(--sans);padding:15px 24px;border-radius:999px;color:var(--on-accent);
+  background:linear-gradient(135deg,var(--accent),color-mix(in oklab,var(--accent) 70%,var(--accent2)))}
+.ct button[hidden],.ct label[hidden]{display:none}
+@media(max-width:600px){.ct{grid-template-columns:1fr}}
+@media(min-width:961px){.org-page .feats{grid-template-columns:repeat(3,1fr)}}
