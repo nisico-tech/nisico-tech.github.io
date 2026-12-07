@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "eu.nisico.glimday",
+      "sha256_cert_fingerprints": [
+        "DA:E1:87:87:F1:4E:D0:7A:B2:27:68:19:FF:B6:A4:BB:5D:09:01:02:67:12:75:B2:69:CA:4E:24:A1:63:67:12"
+      ]
+    }
+  }
+]
