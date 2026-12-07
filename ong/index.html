@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatizări pentru ONG-uri · NISICO</title>
+<link rel="canonical" href="https://nisico.eu/ong/">
+<meta name="description" content="Automatizări care chiar rulează, pentru ONG-uri din România: raportare pentru proiecte PEO/PIDS, formular 230, sponsorizări, voluntari, fișe de caz. Le vedeți mergând pe datele voastre înainte să plătiți restul.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a workshop that shows its machines running: plain, exact, no promises it cannot prove.
+   IDEA: a run log: every project card reads like a job that ran, with input, what it did, and what gets measured.
+   PICTURE: a reimbursement check panel mid-run, finding mismatches between ledger, timesheets and budget (sample data).
+   COLOUR and TYPE: white, ink #121417, signal blue #0b5cad, run green #11845b only for "passed", amber #b26a00 for flags; Fraunces + Inter.
+   LAYOUT: hero with the run panel, 3 proofs band, filterable project grid, 5-step process with prices, FAQ, contact form. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1114);--ink:light-dark(#121417,#e8ebee);--mut:light-dark(#5a626b,#9aa3ad);--line:light-dark(#e1e5ea,#242a31);--card:light-dark(#f6f8fa,#151a1f);--blue:light-dark(#0b5cad,#6aaef0);--blueS:light-dark(#e8f1fb,#13263a);--ok:light-dark(#11845b,#4cc79a);--warn:light-dark(#b26a00,#f0b45a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.06;text-wrap:balance;margin:0 0 14px;letter-spacing:-.015em}
+h1{font-size:clamp(34px,5vw,54px)}h2{font-size:clamp(26px,3.2vw,36px)}h3{font-size:20px}
+p{max-width:66ch}.mut{color:var(--mut)}.small{font-size:13.5px}
+.top{display:flex;align-items:center;gap:12px;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+.top b{font:700 18px Fraunces,serif}.top a.cta{margin-left:auto;font-weight:600;text-decoration:none;border:1px solid var(--line);padding:9px 16px;border-radius:99px;color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center}
+.lead{font-size:19px;color:var(--mut);max-width:34rem}
+.btn{display:inline-block;background:var(--blue);color:#fff;font-weight:600;text-decoration:none;padding:14px 22px;border-radius:12px;margin:8px 10px 0 0;border:0;font-size:16px;cursor:pointer;min-height:44px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 24px 48px -28px rgba(10,30,60,.35)}
+.ph{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mut);margin-bottom:12px}
+.ph b{color:var(--ink);font-size:15px}
+.step{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--ok)}.dot.w{background:var(--warn)}.dot.p{background:var(--line);animation:pulse 1.4s infinite}
+.step .r{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mut);font-size:13px}
+.flag{margin-top:12px;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:10px;padding:10px 12px;font-size:14px}
+@keyframes pulse{50%{opacity:.35}}@media(prefers-reduced-motion:reduce){.dot.p{animation:none}}
+.proofs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;border-top:2px solid var(--ink);padding-top:22px}
+.proofs b{display:block;font:700 21px/1.2 Fraunces,serif;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 22px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:9px 15px;border-radius:99px;font:500 14.5px Inter,sans-serif;cursor:pointer;min-height:44px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;background:var(--bg);display:flex;flex-direction:column}
+.card .tag{font-size:12.5px;font-weight:600;color:var(--blue);margin-bottom:6px}
+.card h3{font-size:19px;margin-bottom:10px}
+.card dl{margin:0;font-size:14.5px}.card dt{font-weight:600;margin-top:8px}.card dd{margin:2px 0 0;color:var(--mut)}
+.card .seen{margin-top:auto;padding-top:12px;font-size:13px;color:var(--mut);border-top:1px dashed var(--line)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:18px}
+.steps div{border-top:3px solid var(--blue);padding-top:12px}
+.steps div::before{counter-increment:s;content:counter(s);font:700 28px Fraunces,serif;color:var(--blue);display:block}
+.steps b{display:block;margin:4px 0}.steps .price{font-weight:600;white-space:nowrap}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{font-weight:600;cursor:pointer;min-height:28px}details p{color:var(--mut);margin:8px 0 0}
+form{display:grid;gap:12px;max-width:560px}
+label{font-weight:600;font-size:14.5px;display:grid;gap:6px}
+input,textarea,select{font:16px Inter,sans-serif;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+input:focus-visible,textarea:focus-visible,select:focus-visible,.chip:focus-visible,.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#msg{font-weight:600}
+footer{border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.proofs,.steps{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top"><b>NISICO</b><span class="mut small">Automatizări pentru ONG-uri</span><a class="cta" href="#contact">Programați o discuție</a></header>
+
+<section class="band"><div class="wrap hero">
+<div>
+<h1>Automatizări care chiar rulează.</h1>
+<p class="lead">Pentru ONG-urile care pierd zile pe pontaje, anexe, chitanțe și rapoarte. Construim automatizarea în Google Drive sau Microsoft 365-ul vostru și o vedeți mergând pe datele voastre înainte să plătiți restul.</p>
+<a class="btn" href="#proiecte">Vedeți exemple de proiecte</a><a class="btn ghost" href="#contact">Programați 30 de minute</a>
+<p class="mut small">Prima discuție e gratuită și fără obligații.</p>
+</div>
+<div class="panel" aria-label="Exemplu de verificare automată a unei cereri de rambursare">
+<div class="ph"><b>Verificare cerere de rambursare nr. 4</b><span>proiect PIDS · date de exemplu</span></div>
+<div class="step"><span class="dot"></span><span>Jurnal contabil importat (export Saga)</span><span class="r">214 rânduri</span></div>
+<div class="step"><span class="dot"></span><span>Pontaje Anexa 8 citite</span><span class="r">9 experți</span></div>
+<div class="step"><span class="dot w"></span><span>Ore pe proiect peste norma zilnică</span><span class="r">2 zile</span></div>
+<div class="step"><span class="dot w"></span><span>Plăți fără document justificativ</span><span class="r">3 plăți</span></div>
+<div class="step"><span class="dot"></span><span>Cheltuieli față de bugetul aprobat</span><span class="r">în limită</span></div>
+<div class="step"><span class="dot p"></span><span>Anexele cererii, pregătite pentru semnare</span><span class="r">în lucru</span></div>
+<div class="flag"><b>De verificat de expertul vostru:</b> 3 plăți din octombrie nu au factura atașată în dosarul proiectului. Lista e în foaia „De completat”.</div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<div class="proofs">
+<div><b>Demo pe datele voastre</b><span class="mut">Înainte de contract vedeți automatizarea lucrând pe un eșantion din documentele voastre, nu pe slide-uri.</span></div>
+<div><b>Restul plății, după ce merge</b><span class="mut">Pilotul începe cu 50% avans. Restul îl plătiți după ce automatizarea rulează la voi și am măsurat împreună timpul câștigat.</span></div>
+<div><b>Totul rămâne al vostru</b><span class="mut">Construim în conturile voastre (Google sau Microsoft, gratuite pentru ONG-urile eligibile). Fără licență nouă, fără să depindeți de noi.</span></div>
+</div>
+</div></section>
+
+<section class="band" id="proiecte" style="padding-top:0"><div class="wrap">
+<h2>Exemple de proiecte</h2>
+<p class="mut">Alegeți zona care vă consumă cel mai mult timp. Fiecare proiect pornește de la un singur proces și se poate livra în 2-6 săptămâni. Unde scrie „Văzut afară”, e rezultatul altei organizații, cu sursa; la voi îl măsurăm în pilot.</p>
+<div class="chips" id="chips" role="group" aria-label="Filtru pe zone"></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Cum lucrăm</h2>
+<div class="steps">
+<div><b>Discuție</b><span class="mut">30 de minute, alegem un singur proces care doare.</span><br><span class="price">gratuit</span></div>
+<div><b>Demo</b><span class="mut">Pe un eșantion anonimizat din documentele voastre.</span><br><span class="price">gratuit</span></div>
+<div><b>Pilot</b><span class="mut">Un proces, un proiect, rulare reală, măsurăm ore și erori prinse.</span><br><span class="price">de la 7.500 lei</span></div>
+<div><b>Implementare</b><span class="mut">Extindem la toate proiectele și procesele care merită.</span><br><span class="price">ofertă fixă</span></div>
+<div><b>Mentenanță</b><span class="mut">Ajustăm când se schimbă ghidurile sau formularele.</span><br><span class="price">opțional, lunar</span></div>
+</div>
+<p class="mut small" style="margin-top:16px">Prețuri fără TVA. Plătiți livrabile, nu ore. Aprobarea și semnătura rămân mereu la oamenii voștri.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Întrebări frecvente</h2>
+<details><summary>Ce faceți diferit de un consultant de fonduri?</summary><p>Nu scriem proiecte și nu facem raportarea în locul vostru. Construim unelte care fac munca repetitivă și vă arată ce lipsește, iar expertul vostru decide și semnează.</p></details>
+<details><summary>Avem deja eMIP sau altă platformă.</summary><p>Perfect, nu o înlocuim. Ne ocupăm de ce rămâne în afara ei: verificarea contabilității față de pontaje și buget, documentele lipsă, anexele, chitanțele, voluntarii.</p></details>
+<details><summary>Ce se întâmplă cu datele beneficiarilor?</summary><p>Rămân în conturile voastre. Semnăm un acord de prelucrare a datelor (GDPR) înainte de orice acces, lucrăm pe eșantioane anonimizate la demo și folosim inteligența artificială doar acolo unde ați aprobat-o.</p></details>
+<details><summary>Ce unelte folosiți?</summary><p>Google Workspace sau Microsoft 365 (gratuite pentru ONG-uri eligibile), foi de calcul, formulare și fluxuri automate, plus generare de documente. Alegem ce aveți deja.</p></details>
+<details><summary>Putem plăti din proiect?</summary><p>Depinde de proiect și de bugetul aprobat. Mulți plătesc pilotul din fonduri proprii sau din costurile indirecte. Vă spunem sincer ce variantă se potrivește, dar decizia de eligibilitate o ia expertul vostru.</p></details>
+<details><summary>Cine sunteți?</summary><p>NISICO TECHNOLOGIES SRL, un studio de software din România. Construim aplicații și automatizări; pentru ONG-uri lucrăm direct, fără intermediari.</p></details>
+</div></section>
+
+<section class="band" id="contact" style="padding-top:0"><div class="wrap">
+<h2>Programați o discuție</h2>
+<p class="mut">Spuneți-ne ce proces vă consumă cel mai mult timp. Răspundem în 2 zile lucrătoare; în perioada sărbătorilor putem stabili discuția pentru ianuarie.</p>
+<form id="f">
+<label>Organizația<input name="organizatie" required autocomplete="organization"></label>
+<label>Emailul dumneavoastră<input name="email" type="email" required autocomplete="email"></label>
+<label>Ce v-ar ajuta cel mai mult?<select name="zona" id="zona"></select></label>
+<label>Câteva cuvinte despre proces (opțional)<textarea name="detalii" rows="4"></textarea></label>
+<button class="btn" type="submit">Trimite</button>
+<p id="msg" aria-live="polite"></p>
+</form>
+<p class="mut small">Sau scrieți-ne la support@nisico.eu.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">NISICO TECHNOLOGIES SRL · nisico.eu · Datele din formular le folosim doar ca să vă răspundem.</div></footer>
+
+<script>{
+const P=[
+["Proiecte europene","Verificarea cererii de rambursare","Experții compară de mână jurnalul contabil cu pontajele și bugetul, iar erorile apar abia la clarificări.","Importăm exportul contabil, pontajele și bugetul; foaia semnalează nepotrivirile și documentele lipsă și pregătește anexele.","Ore pe cerere și erori prinse înainte de depunere.","Un ONG mic a redus pregătirea raportului pentru finanțator de la 5 zile la 1 zi cu Power Platform.","https://gthcloud365.com/power-platform-for-nonprofits-case-study/"],
+["Proiecte europene","Pontaje Anexa 8 fără suprapuneri","Același expert lucrează pe mai multe proiecte și orele se suprapun sau depășesc norma.","Pontaj din calendar sau formular, verificare zilnică a orelor pe toate proiectele, Anexa 8 generată lunar.","Zile cu depășiri găsite înainte de raportare.","",""],
+["Proiecte europene","Registrul grupului țintă","Formulare pe hârtie, copii de acte în dosare, indicatori numărați de mână.","Înscriere online sau pe tabletă, listă de documente pe persoană, semnalare automată a dosarelor incomplete, indicatori la zi.","Dosare incomplete prinse, timp pe raportul de indicatori.","",""],
+["Proiecte europene","Dosarul de achiziție complet","Cereri de ofertă, comparații și procese-verbale refăcute de la zero la fiecare achiziție.","Model de dosar pe tipul de procedură, documente generate din câteva câmpuri, listă de verificare înainte de încărcarea în MySMIS.","Timp pe dosar, documente lipsă la verificare.","",""],
+["Fundraising","Campania pentru formularul 230","Formulare strânse pe hârtie sau pe email, fără evidență clară și fără mulțumiri.","Legăm campania de redirectioneaza.ro sau de formularul vostru, ținem evidența, trimitem mulțumiri și reamintiri până pe 25 mai.","Formulare strânse față de anul trecut.","",""],
+["Fundraising","Sponsorizări de la firme","Contracte scrise de mână, verificarea registrului ANAF uitată, rapoarte pentru sponsori întârziate.","Contract generat din câteva câmpuri, reamintire pentru registrul entităților, raport anual către sponsor din datele proiectului.","Timp pe contract, sponsori care revin.","",""],
+["Fundraising","Mulțumiri și chitanțe pentru donatori","Donatorii primesc mulțumirea după zile sau deloc.","Mulțumire și chitanță trimise automat după donație, segmente de donatori pentru campanii.","Timpul până la mulțumire, donatori care donează din nou.","Un ONG din SUA genera automat chitanțele cu Zapier și a strâns peste 30.000 USD online în 60 de zile (studiu de agenție).","https://moodusmedia.com/mary-nelson-youth-center-case-study-website-automation/"],
+["Voluntari","Înscrierea și repartizarea voluntarilor","Fiecare voluntar nou înseamnă emailuri, tabele și apeluri.","Formular de înscriere, contract de voluntariat generat, repartizare și reamintiri automate.","Minute pe voluntar nou.","Lasagna Love repartizează voluntarii noi în câteva minute cu Zapier; Zapier raportează peste 200 de ore economisite.","https://zapier.com/customer-stories/lasagna-love"],
+["Voluntari","Certificate de voluntariat","Certificatele se fac manual, la cerere, cu întârziere.","Ore din fișele de prezență, certificat generat și trimis automat.","Timp pe certificat.","",""],
+["Servicii sociale","Fișe de caz din notițe vocale","Asistenții sociali scriu ore întregi după fiecare vizită.","Dictare după vizită, fișa de caz pregătită pe modelul vostru, verificată și semnată de asistent.","Timp de scriere pe caz.","Consiliul Swindon (UK) raportează cu 63% mai puțin timp pe evaluări și notițe de caz într-un pilot din 2024, cu asistentul care verifică fiecare text.","https://www.swindon.gov.uk/news/article/1071/council_completes_ai_trial_to_enhance_adult_social_care_services"],
+["Servicii sociale","Rapoarte periodice către autorități","Rapoartele către DGASPC sau finanțator se refac din tabele risipite.","Date strânse o singură dată, raport generat pe modelul cerut, istoric păstrat.","Zile pe raport.","",""],
+["Administrativ","Documente pentru contabil","Facturile vin pe email, WhatsApp și hârtie; contabilul cere lipsurile la final de lună.","Colectare din email și din poze, clasificare pe proiect, pachet lunar complet pentru contabil.","Documente lipsă la închiderea lunii.","O organizație nonprofit din SUA a automatizat cu Power Automate citirea rapoartelor primite pe email; furnizorul estimează peste 200 de ore pe an.","https://www.incworx.com/case-studies/power-automate-email-parser-saves-nonprofit-200-hours-annually/"],
+["Administrativ","Prezența la cursuri și activități","Liste de prezență semnate pe hârtie și transcrise apoi în tabele.","Prezență cu cod QR sau pe tabletă, liste generate pentru raportare, certificate de participare.","Timp pe activitate.","",""],
+["Administrativ","Raportul anual și de impact","Raportul anual se scrie de la zero, din surse diferite.","Tablou de bord cu indicatorii voștri și o primă variantă de text, pe care o editați.","Zile pe raport.","",""]
+];
+const Z=["Toate",...new Set(P.map(p=>p[0]))];let cur="Toate";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const chips=document.getElementById('chips'),grid=document.getElementById('grid');
+function render(){chips.innerHTML=Z.map(z=>`<button class="chip" type="button" aria-pressed="${z===cur}" data-z="${esc(z)}">${esc(z)}</button>`).join('');
+grid.innerHTML=P.filter(p=>cur==="Toate"||p[0]===cur).map(p=>`<article class="card"><div class="tag">${esc(p[0])}</div><h3>${esc(p[1])}</h3><dl><dt>Problema</dt><dd>${esc(p[2])}</dd><dt>Ce construim</dt><dd>${esc(p[3])}</dd><dt>Ce măsurăm în pilot</dt><dd>${esc(p[4])}</dd></dl>${p[5]?`<div class="seen"><b>Văzut afară:</b> ${esc(p[5])} <a href="${esc(p[6])}" rel="noopener">Sursa</a></div>`:''}</article>`).join('')}
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.z;render()});
+render();
+document.getElementById('zona').innerHTML=P.map(p=>`<option>${esc(p[1])}</option>`).join('')+'<option>Altceva</option>';
+const f=document.getElementById('f'),msg=document.getElementById('msg');
+f.addEventListener('submit',async e=>{e.preventDefault();msg.textContent='Se trimite...';
+const d=Object.fromEntries(new FormData(f));d.app='ong';d.page=location.pathname;
+try{const r=await fetch('https://formspree.io/f/mnppobew',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(d)});
+if(!r.ok)throw 0;f.reset();msg.textContent='Mulțumim. Vă răspundem în 2 zile lucrătoare.'}catch(_){msg.textContent='Nu s-a putut trimite. Scrieți-ne la support@nisico.eu.'}});
+}</script>
+</body>
+</html>
