@@ -5,169 +5,209 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Automatizări pentru ONG-uri · NISICO</title>
 <link rel="canonical" href="https://nisico.eu/ong/">
-<meta name="description" content="Automatizări care chiar rulează, pentru ONG-uri din România: raportare pentru proiecte PEO/PIDS, formular 230, sponsorizări, voluntari, fișe de caz. Le vedeți mergând pe datele voastre înainte să plătiți restul.">
+<meta name="description" content="Fără ore pierdute cu acte: automatizări pentru ONG-uri în Google și Microsoft-ul vostru. Rambursări depuse mai repede, formular 230, acte pentru contabil. Demo gratuit pe datele voastre.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a workshop that shows its machines running: plain, exact, no promises it cannot prove.
-   IDEA: a run log: every project card reads like a job that ran, with input, what it did, and what gets measured.
-   PICTURE: a reimbursement check panel mid-run, finding mismatches between ledger, timesheets and budget (sample data).
-   COLOUR and TYPE: white, ink #121417, signal blue #0b5cad, run green #11845b only for "passed", amber #b26a00 for flags; Fraunces + Inter.
-   LAYOUT: hero with the run panel, 3 proofs band, filterable project grid, 5-step process with prices, FAQ, contact form. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1114);--ink:light-dark(#121417,#e8ebee);--mut:light-dark(#5a626b,#9aa3ad);--line:light-dark(#e1e5ea,#242a31);--card:light-dark(#f6f8fa,#151a1f);--blue:light-dark(#0b5cad,#6aaef0);--blueS:light-dark(#e8f1fb,#13263a);--ok:light-dark(#11845b,#4cc79a);--warn:light-dark(#b26a00,#f0b45a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* v4 after UI round (ChatGPT 8.5, Gemini 9). VOICE: confident and quiet; the machine runs, words stay out of the way.
+   IDEA: the NGO's own files turn into a draft annex, in three stages, played once.
+   COLOUR and TYPE: hero ink #0f1115, body warm paper #f7f6f2, cobalt #2f6bff for actions and outputs only, amber #ffb547 for findings; Geist + Geist Mono, tabular numerals. */
+:root{color-scheme:light;--bg:#f7f6f2;--ink:#0f1115;--mut:#5d6470;--line:#e3e1da;--card:#fffefb;--blue:#2f6bff;--amb:#ffb547}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-a{color:var(--blue)}
-.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.06;text-wrap:balance;margin:0 0 14px;letter-spacing:-.015em}
-h1{font-size:clamp(34px,5vw,54px)}h2{font-size:clamp(26px,3.2vw,36px)}h3{font-size:20px}
-p{max-width:66ch}.mut{color:var(--mut)}.small{font-size:13.5px}
-.top{display:flex;align-items:center;gap:12px;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
-.top b{font:700 18px Fraunces,serif}.top a.cta{margin-left:auto;font-weight:600;text-decoration:none;border:1px solid var(--line);padding:9px 16px;border-radius:99px;color:var(--ink)}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center}
-.lead{font-size:19px;color:var(--mut);max-width:34rem}
-.btn{display:inline-block;background:var(--blue);color:#fff;font-weight:600;text-decoration:none;padding:14px 22px;border-radius:12px;margin:8px 10px 0 0;border:0;font-size:16px;cursor:pointer;min-height:44px}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 24px 48px -28px rgba(10,30,60,.35)}
-.ph{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mut);margin-bottom:12px}
-.ph b{color:var(--ink);font-size:15px}
-.step{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}
-.dot{width:14px;height:14px;border-radius:50%;background:var(--ok)}.dot.w{background:var(--warn)}.dot.p{background:var(--line);animation:pulse 1.4s infinite}
-.step .r{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mut);font-size:13px}
-.flag{margin-top:12px;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:10px;padding:10px 12px;font-size:14px}
-@keyframes pulse{50%{opacity:.35}}@media(prefers-reduced-motion:reduce){.dot.p{animation:none}}
-.proofs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;border-top:2px solid var(--ink);padding-top:22px}
-.proofs b{display:block;font:700 21px/1.2 Fraunces,serif;margin-bottom:6px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 22px}
-.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:9px 15px;border-radius:99px;font:500 14.5px Inter,sans-serif;cursor:pointer;min-height:44px}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
-.card{border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;background:var(--bg);display:flex;flex-direction:column}
-.card .tag{font-size:12.5px;font-weight:600;color:var(--blue);margin-bottom:6px}
-.card h3{font-size:19px;margin-bottom:10px}
-.card dl{margin:0;font-size:14.5px}.card dt{font-weight:600;margin-top:8px}.card dd{margin:2px 0 0;color:var(--mut)}
-.card .seen{margin-top:auto;padding-top:12px;font-size:13px;color:var(--mut);border-top:1px dashed var(--line)}
-.steps{counter-reset:s;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:18px}
-.steps div{border-top:3px solid var(--blue);padding-top:12px}
-.steps div::before{counter-increment:s;content:counter(s);font:700 28px Fraunces,serif;color:var(--blue);display:block}
-.steps b{display:block;margin:4px 0}.steps .price{font-weight:600;white-space:nowrap}
-details{border-bottom:1px solid var(--line);padding:14px 0}summary{font-weight:600;cursor:pointer;min-height:28px}details p{color:var(--mut);margin:8px 0 0}
-form{display:grid;gap:12px;max-width:560px}
-label{font-weight:600;font-size:14.5px;display:grid;gap:6px}
-input,textarea,select{font:16px Inter,sans-serif;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
-input:focus-visible,textarea:focus-visible,select:focus-visible,.chip:focus-visible,.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-#msg{font-weight:600}
-footer{border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
-@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.proofs,.steps{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+h1,h2{font-weight:800;letter-spacing:-.035em;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,72px)}h2{font-size:clamp(30px,3.6vw,48px)}
+.mono{font-family:"Geist Mono",monospace;font-size:12.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-1px)}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.hero{background:#0f1115;color:#eef1f6;position:relative;padding-bottom:48px}
+.hero::before{content:"";position:absolute;inset:-20% 0 auto 35%;height:800px;background:radial-gradient(closest-side,rgba(47,107,255,.35),transparent);filter:blur(40px);pointer-events:none}
+.hero>.wrap{position:relative}
+nav{display:flex;align-items:center;gap:14px;padding:22px 0}
+nav b{font-weight:800;letter-spacing:-.02em;font-size:19px}nav span{color:#98a2b3;font-size:14px;border-left:1px solid #2a3240;padding-left:14px}
+nav a{margin-left:auto;text-decoration:none;font-weight:600;font-size:15px;border:1px solid #2a3240;padding:10px 18px;border-radius:999px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:56px;padding-top:clamp(24px,4vw,56px)}.hgrid>div:first-child{max-width:980px}.hgrid>div:last-child{max-width:1060px}
+.eyebrow{display:block;color:#7aa2ff;font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px}
+.sub{font-size:21px;color:#b4bdcc;margin:20px 0 28px}
+.micro{display:block;margin-top:12px;color:#7d8798;font-size:14px}
+/* three stages */
+.stages{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;cursor:pointer}
+.st{border-radius:18px;padding:16px;opacity:.15;transform:translateY(8px);transition:opacity .5s,transform .5s}
+.on .st,.st.on{opacity:1;transform:none}
+.s1{background:rgba(23,28,37,.85);border:1px solid #262e3b}
+.s1 h3{font-size:15px;margin:0 0 4px}.s1 .mono{color:#7d8798;font-size:11.5px;display:block;margin-bottom:10px}
+.file{display:flex;align-items:center;gap:10px;white-space:nowrap;background:#12161d;border:1px solid #222a36;border-radius:10px;padding:9px 10px;font-size:13.5px;margin-top:6px}
+.file em{margin-left:auto;font-style:normal;color:#2fd6a3;font-size:11.5px;line-height:1}
+.ic{width:22px;height:26px;display:grid;place-items:end center;padding-bottom:3px;font:700 7.5px "Geist Mono",monospace;color:#fff;flex:none;clip-path:polygon(0 0,70% 0,100% 24%,100% 100%,0 100%)}
+.ic.x{background:#1f9d55}.ic.p{background:#e0453a}
+.ar{color:#5d6a80;font-size:20px;opacity:.15;transition:opacity .5s}.ar.on{opacity:1}
+.s2{background:rgba(255,181,71,.1);border:1px solid rgba(255,181,71,.55);box-shadow:0 0 40px -10px rgba(255,181,71,.35)}
+.s2 b{display:block;font-size:22px;line-height:1.1;letter-spacing:-.02em;color:var(--amb);margin-bottom:10px}
+.s2 span{display:block;font-size:13.5px;padding:7px 10px;border-radius:10px;background:rgba(255,181,71,.12);color:#ffdcaa;margin-top:6px}
+.s3{background:#fff;color:#0f1115;border:1px solid #dcd9d0;border-radius:6px;padding:20px 18px;position:relative;top:150px;z-index:2}
+.s3 b{display:block;font-size:17px;letter-spacing:-.01em}
+.s3 .ln{height:7px;border-radius:4px;background:#ecebe6;margin-top:8px}.s3 .ln.s{width:60%}
+.s3 table{width:100%;border-collapse:collapse;margin-top:12px}.s3 td{border:1px solid #ecebe6;height:16px}
+.pill{display:inline-block;margin-top:12px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#fff1da;color:#8a5200}
+.demo{display:block;color:#6b7587;margin-top:14px}
+.more{display:none}
+/* sections */
+section.s{padding:clamp(56px,8vw,112px) 0 0}#pret{padding-top:clamp(56px,11vw,150px)}
+.terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.terms div{border-radius:20px;padding:26px;background:var(--card);border:1px solid var(--line)}
+.terms div.pick{border:1.5px solid var(--blue)}
+.terms i{font-style:normal;font-family:"Geist Mono",monospace;font-size:12.5px;color:var(--blue)}
+.terms b{display:block;font-size:clamp(40px,4.2vw,56px);letter-spacing:-.04em;line-height:1;font-weight:800;margin:18px 0 12px}
+.terms b sup{font-size:.36em;letter-spacing:0;color:var(--mut);font-weight:500;vertical-align:.9em}
+.terms span{display:block;font-weight:650}.terms small{display:block;color:var(--mut);font-size:15px;margin-top:4px}
+.ph{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--mut);font:500 15px Geist,sans-serif;padding:0 16px;min-height:42px;border-radius:999px;cursor:pointer}
+.chip small{opacity:.55;margin-left:5px}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);background:var(--card);border-radius:20px;overflow:hidden}
+.tile{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:12px;min-height:210px;transition:background .25s}
+.tile:hover{background:#fbfaf6}
+.tile.big{grid-column:span 2;background:linear-gradient(160deg,#eef3ff,var(--card))}
+.tile .a{color:var(--mut);font-size:13px}
+.tile h3{font-size:20px;letter-spacing:-.02em;line-height:1.15;margin:0;font-weight:650}
+.flow{margin-top:auto;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.flow span{font-family:"Geist Mono",monospace;font-size:12px;padding:6px 9px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+.flow .o{background:var(--blue);color:#fff;border-color:var(--blue)}.flow .ar2{border:0;background:none;padding:0;color:var(--mut)}
+.seen{font-size:13px;color:var(--mut);text-decoration:none}.seen b{color:var(--ink)}
+.again{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:20px;padding:20px 24px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.again b{font-size:20px;letter-spacing:-.02em}
+details{border-bottom:1px solid var(--line);padding:18px 0}summary{font-weight:600;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}summary::after{content:"+";color:var(--mut)}details[open] summary::after{content:"–"}
+details p{color:var(--mut);margin:10px 0 0;max-width:60ch}
+.cta{margin:clamp(56px,8vw,112px) 0;background:#0f1115;color:#eef1f6;border-radius:28px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:auto -20% -60% 30%;height:500px;background:radial-gradient(closest-side,rgba(47,107,255,.35),transparent);pointer-events:none}
+form{display:grid;gap:10px;position:relative}
+input,select{font:16px Geist,sans-serif;min-height:52px;padding:0 16px;border-radius:14px;border:1px solid #2a3240;background:#151a22;color:#eef1f6}
+#msg{min-height:22px;color:#b4bdcc}
+footer{color:var(--mut);font-size:14px;padding:0 0 40px}
+.sticky{display:none}
+@media(max-width:1080px){.s3{top:0}.cta{grid-template-columns:minmax(0,1fr)}.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+ nav span{display:none}.sub{font-size:18px}
+ .stages{grid-template-columns:minmax(0,.9fr) auto minmax(0,1.2fr) auto minmax(0,.9fr);gap:5px}
+ .st{padding:10px;border-radius:12px}.s3{border-radius:6px;padding:10px}
+ .s1 h3,.s1 .mono,.s1 .file,.s2 span,.s3 .ln,.s3 table,.s3 .pill{display:none}
+ .s1::before{content:"3 fișiere Drive";font-size:13px;font-weight:600}
+ .s2 b{font-size:12px;margin:0;color:var(--amb)}.s3 b{font-size:12px}.s1::before{font-size:12px!important}#pret{padding-top:56px}
+ .ar{font-size:14px}
+ .more{display:inline-flex;margin-top:10px;background:none;border:0;color:#98a2b3;font:500 14px Geist,sans-serif;padding:6px 0;cursor:pointer;gap:6px}
+ .stages.open{grid-template-columns:minmax(0,1fr)}.stages.open .ar{display:none}
+ .stages.open .s1 h3,.stages.open .s1 .mono,.stages.open .s2 span,.stages.open .s3 .ln,.stages.open .s3 table,.stages.open .s3 .pill{display:block}.stages.open .s1 .file{display:flex}.stages.open .s3 .pill{display:inline-block}.stages.open .s1::before{content:none}
+ .stages.open .s2 b{font-size:20px;margin-bottom:8px}.stages.open .s3 b{font-size:16px}
+ .terms,.bento{grid-template-columns:minmax(0,1fr)}.tile.big{grid-column:auto}.tile{min-height:0}
+ .sticky{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9;box-shadow:0 12px 30px -8px rgba(15,17,21,.45);opacity:0;transform:translateY(20px);pointer-events:none;transition:.3s}
+ .sticky.show{opacity:1;transform:none;pointer-events:auto}
+ footer{padding-bottom:96px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="top"><b>NISICO</b><span class="mut small">Automatizări pentru ONG-uri</span><a class="cta" href="#contact">Programați o discuție</a></header>
-
-<section class="band"><div class="wrap hero">
+<header class="hero"><div class="wrap">
+<nav><b>NISICO</b><span>pentru ONG-uri</span><a href="#contact">Programează demo</a></nav>
+<div class="hgrid">
 <div>
-<h1>Automatizări care chiar rulează.</h1>
-<p class="lead">Pentru ONG-urile care pierd zile pe pontaje, anexe, chitanțe și rapoarte. Construim automatizarea în Google Drive sau Microsoft 365-ul vostru și o vedeți mergând pe datele voastre înainte să plătiți restul.</p>
-<a class="btn" href="#proiecte">Vedeți exemple de proiecte</a><a class="btn ghost" href="#contact">Programați 30 de minute</a>
-<p class="mut small">Prima discuție e gratuită și fără obligații.</p>
+<span class="eyebrow">Automatizări pentru ONG-uri</span>
+<h1>Fără ore pierdute cu acte. Automatizări în Google și Microsoft-ul vostru.</h1>
+<p class="sub">Rambursări depuse mai repede. Formulare 230. Acte pentru contabil.</p>
+<a class="btn" id="heroCta" href="#contact">Programează demo gratuit · 30 min</a>
+<span class="micro">Fără să cumpărați o aplicație. Pe datele voastre.</span>
 </div>
-<div class="panel" aria-label="Exemplu de verificare automată a unei cereri de rambursare">
-<div class="ph"><b>Verificare cerere de rambursare nr. 4</b><span>proiect PIDS · date de exemplu</span></div>
-<div class="step"><span class="dot"></span><span>Jurnal contabil importat (export Saga)</span><span class="r">214 rânduri</span></div>
-<div class="step"><span class="dot"></span><span>Pontaje Anexa 8 citite</span><span class="r">9 experți</span></div>
-<div class="step"><span class="dot w"></span><span>Ore pe proiect peste norma zilnică</span><span class="r">2 zile</span></div>
-<div class="step"><span class="dot w"></span><span>Plăți fără document justificativ</span><span class="r">3 plăți</span></div>
-<div class="step"><span class="dot"></span><span>Cheltuieli față de bugetul aprobat</span><span class="r">în limită</span></div>
-<div class="step"><span class="dot p"></span><span>Anexele cererii, pregătite pentru semnare</span><span class="r">în lucru</span></div>
-<div class="flag"><b>De verificat de expertul vostru:</b> 3 plăți din octombrie nu au factura atașată în dosarul proiectului. Lista e în foaia „De completat”.</div>
+<div>
+<div class="stages" id="stages" aria-label="Exemplu: verificarea automată a unei cereri de rambursare">
+<div class="st s1"><h3>Cererea de rambursare</h3><span class="mono">Google Drive</span>
+<div class="file"><span class="ic x">XLS</span>Pontaje_Martie.xlsx<em class="mono">citit</em></div>
+<div class="file"><span class="ic p">PDF</span>Facturi_Proiect.pdf<em class="mono">citit</em></div>
+<div class="file"><span class="ic x">XLS</span>Buget_Aprobat.xlsx<em class="mono">citit</em></div></div>
+<span class="ar" aria-hidden="true">→</span>
+<div class="st s2"><b>3 neconcordanțe</b><span>pontaj peste normă</span><span>factură fără plată</span><span>linie peste buget</span></div>
+<span class="ar" aria-hidden="true">→</span>
+<div class="st s3"><b>Anexa 8 · ciornă</b><div class="ln"></div><div class="ln s"></div><table><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table><div class="ln s"></div><span class="pill">De verificat</span></div>
 </div>
-</div></section>
-
-<section class="band" style="padding-top:0"><div class="wrap">
-<div class="proofs">
-<div><b>Demo pe datele voastre</b><span class="mut">Înainte de contract vedeți automatizarea lucrând pe un eșantion din documentele voastre, nu pe slide-uri.</span></div>
-<div><b>Restul plății, după ce merge</b><span class="mut">Pilotul începe cu 50% avans. Restul îl plătiți după ce automatizarea rulează la voi și am măsurat împreună timpul câștigat.</span></div>
-<div><b>Totul rămâne al vostru</b><span class="mut">Construim în conturile voastre (Google sau Microsoft, gratuite pentru ONG-urile eligibile). Fără licență nouă, fără să depindeți de noi.</span></div>
+<button class="more" id="more" type="button" aria-expanded="false">Vezi detaliile <span aria-hidden="true">⌄</span></button>
+<span class="demo mono">Date demonstrative</span>
 </div>
-</div></section>
-
-<section class="band" id="proiecte" style="padding-top:0"><div class="wrap">
-<h2>Exemple de proiecte</h2>
-<p class="mut">Alegeți zona care vă consumă cel mai mult timp. Fiecare proiect pornește de la un singur proces și se poate livra în 2-6 săptămâni. Unde scrie „Văzut afară”, e rezultatul altei organizații, cu sursa; la voi îl măsurăm în pilot.</p>
-<div class="chips" id="chips" role="group" aria-label="Filtru pe zone"></div>
-<div class="grid" id="grid"></div>
-</div></section>
-
-<section class="band" style="padding-top:0"><div class="wrap">
-<h2>Cum lucrăm</h2>
-<div class="steps">
-<div><b>Discuție</b><span class="mut">30 de minute, alegem un singur proces care doare.</span><br><span class="price">gratuit</span></div>
-<div><b>Demo</b><span class="mut">Pe un eșantion anonimizat din documentele voastre.</span><br><span class="price">gratuit</span></div>
-<div><b>Pilot</b><span class="mut">Un proces, un proiect, rulare reală, măsurăm ore și erori prinse.</span><br><span class="price">de la 7.500 lei</span></div>
-<div><b>Implementare</b><span class="mut">Extindem la toate proiectele și procesele care merită.</span><br><span class="price">ofertă fixă</span></div>
-<div><b>Mentenanță</b><span class="mut">Ajustăm când se schimbă ghidurile sau formularele.</span><br><span class="price">opțional, lunar</span></div>
 </div>
-<p class="mut small" style="margin-top:16px">Prețuri fără TVA. Plătiți livrabile, nu ore. Aprobarea și semnătura rămân mereu la oamenii voștri.</p>
-</div></section>
+</div></header>
 
-<section class="band" style="padding-top:0"><div class="wrap">
-<h2>Întrebări frecvente</h2>
-<details><summary>Ce faceți diferit de un consultant de fonduri?</summary><p>Nu scriem proiecte și nu facem raportarea în locul vostru. Construim unelte care fac munca repetitivă și vă arată ce lipsește, iar expertul vostru decide și semnează.</p></details>
-<details><summary>Avem deja eMIP sau altă platformă.</summary><p>Perfect, nu o înlocuim. Ne ocupăm de ce rămâne în afara ei: verificarea contabilității față de pontaje și buget, documentele lipsă, anexele, chitanțele, voluntarii.</p></details>
-<details><summary>Ce se întâmplă cu datele beneficiarilor?</summary><p>Rămân în conturile voastre. Semnăm un acord de prelucrare a datelor (GDPR) înainte de orice acces, lucrăm pe eșantioane anonimizate la demo și folosim inteligența artificială doar acolo unde ați aprobat-o.</p></details>
-<details><summary>Ce unelte folosiți?</summary><p>Google Workspace sau Microsoft 365 (gratuite pentru ONG-uri eligibile), foi de calcul, formulare și fluxuri automate, plus generare de documente. Alegem ce aveți deja.</p></details>
-<details><summary>Putem plăti din proiect?</summary><p>Depinde de proiect și de bugetul aprobat. Mulți plătesc pilotul din fonduri proprii sau din costurile indirecte. Vă spunem sincer ce variantă se potrivește, dar decizia de eligibilitate o ia expertul vostru.</p></details>
-<details><summary>Cine sunteți?</summary><p>NISICO TECHNOLOGIES SRL, un studio de software din România. Construim aplicații și automatizări; pentru ONG-uri lucrăm direct, fără intermediari.</p></details>
-</div></section>
+<main class="wrap">
+<section class="s" id="pret">
+<h2>Cum lucrăm și cât costă</h2>
+<div class="terms">
+<div><i>01</i><b>0<sup> lei</sup></b><span>Demo pe datele voastre</span><small>30 de minute, un proces.</small></div>
+<div class="pick"><i>02</i><b><sup>de la </sup>7.500<sup> lei</sup></b><span>Pilot pe un proces</span><small>50% la start, 50% după ce rulează.</small></div>
+<div><i>03</i><b><sup>de la </sup>1.500<sup> lei/lună</sup></b><span>Mentenanță</span><small>Totul rămâne în contul vostru.</small></div>
+</div>
+</section>
 
-<section class="band" id="contact" style="padding-top:0"><div class="wrap">
-<h2>Programați o discuție</h2>
-<p class="mut">Spuneți-ne ce proces vă consumă cel mai mult timp. Răspundem în 2 zile lucrătoare; în perioada sărbătorilor putem stabili discuția pentru ianuarie.</p>
+<section class="s" id="proiecte">
+<div class="ph"><h2>Ce automatizăm</h2><div class="chips" id="chips" role="group" aria-label="Zone"></div></div>
+<div class="bento" id="grid"></div>
+<div class="again"><b>Vă regăsiți într-unul?</b><a class="btn" href="#contact">Programează demo gratuit</a></div>
+</section>
+
+<section class="s">
+<h2>Întrebări</h2>
+<details><summary>Înlocuiți consultantul sau eMIP?</summary><p>Nu. Facem munca repetitivă dintre ele. Expertul vostru decide și semnează.</p></details>
+<details><summary>Ce unelte folosiți?</summary><p>Google Workspace sau Microsoft 365, pe care le aveți deja. Fără soft nou de învățat.</p></details>
+<details><summary>Ce se întâmplă cu datele beneficiarilor?</summary><p>Rămân la voi. Semnăm acordul GDPR înainte de acces; demo-ul e pe date anonimizate.</p></details>
+<details><summary>Putem plăti din proiect?</summary><p>Adesea din fonduri proprii sau costuri indirecte. Eligibilitatea o confirmă expertul vostru.</p></details>
+<details><summary>Cine sunteți?</summary><p>NISICO TECHNOLOGIES SRL, studio de software din România.</p></details>
+</section>
+
+<section class="cta" id="contact">
+<div><h2>30 de minute. Un proces. Îl vedeți mergând.</h2></div>
 <form id="f">
-<label>Organizația<input name="organizatie" required autocomplete="organization"></label>
-<label>Emailul dumneavoastră<input name="email" type="email" required autocomplete="email"></label>
-<label>Ce v-ar ajuta cel mai mult?<select name="zona" id="zona"></select></label>
-<label>Câteva cuvinte despre proces (opțional)<textarea name="detalii" rows="4"></textarea></label>
-<button class="btn" type="submit">Trimite</button>
+<input name="organizatie" required placeholder="Organizația" autocomplete="organization" aria-label="Organizația">
+<input name="email" type="email" required placeholder="Email" autocomplete="email" aria-label="Email">
+<select name="zona" id="zona" aria-label="Ce vă consumă cel mai mult timp"></select>
+<button class="btn" type="submit">Programează demo-ul</button>
 <p id="msg" aria-live="polite"></p>
 </form>
-<p class="mut small">Sau scrieți-ne la support@nisico.eu.</p>
-</div></section>
-
-<footer class="band"><div class="wrap">NISICO TECHNOLOGIES SRL · nisico.eu · Datele din formular le folosim doar ca să vă răspundem.</div></footer>
+</section>
+</main>
+<a class="btn sticky" id="sticky" href="#contact">Programează demo gratuit</a>
+<footer class="wrap">NISICO TECHNOLOGIES SRL · support@nisico.eu</footer>
 
 <script>{
 const P=[
-["Proiecte europene","Verificarea cererii de rambursare","Experții compară de mână jurnalul contabil cu pontajele și bugetul, iar erorile apar abia la clarificări.","Importăm exportul contabil, pontajele și bugetul; foaia semnalează nepotrivirile și documentele lipsă și pregătește anexele.","Ore pe cerere și erori prinse înainte de depunere.","Un ONG mic a redus pregătirea raportului pentru finanțator de la 5 zile la 1 zi cu Power Platform.","https://gthcloud365.com/power-platform-for-nonprofits-case-study/"],
-["Proiecte europene","Pontaje Anexa 8 fără suprapuneri","Același expert lucrează pe mai multe proiecte și orele se suprapun sau depășesc norma.","Pontaj din calendar sau formular, verificare zilnică a orelor pe toate proiectele, Anexa 8 generată lunar.","Zile cu depășiri găsite înainte de raportare.","",""],
-["Proiecte europene","Registrul grupului țintă","Formulare pe hârtie, copii de acte în dosare, indicatori numărați de mână.","Înscriere online sau pe tabletă, listă de documente pe persoană, semnalare automată a dosarelor incomplete, indicatori la zi.","Dosare incomplete prinse, timp pe raportul de indicatori.","",""],
-["Proiecte europene","Dosarul de achiziție complet","Cereri de ofertă, comparații și procese-verbale refăcute de la zero la fiecare achiziție.","Model de dosar pe tipul de procedură, documente generate din câteva câmpuri, listă de verificare înainte de încărcarea în MySMIS.","Timp pe dosar, documente lipsă la verificare.","",""],
-["Fundraising","Campania pentru formularul 230","Formulare strânse pe hârtie sau pe email, fără evidență clară și fără mulțumiri.","Legăm campania de redirectioneaza.ro sau de formularul vostru, ținem evidența, trimitem mulțumiri și reamintiri până pe 25 mai.","Formulare strânse față de anul trecut.","",""],
-["Fundraising","Sponsorizări de la firme","Contracte scrise de mână, verificarea registrului ANAF uitată, rapoarte pentru sponsori întârziate.","Contract generat din câteva câmpuri, reamintire pentru registrul entităților, raport anual către sponsor din datele proiectului.","Timp pe contract, sponsori care revin.","",""],
-["Fundraising","Mulțumiri și chitanțe pentru donatori","Donatorii primesc mulțumirea după zile sau deloc.","Mulțumire și chitanță trimise automat după donație, segmente de donatori pentru campanii.","Timpul până la mulțumire, donatori care donează din nou.","Un ONG din SUA genera automat chitanțele cu Zapier și a strâns peste 30.000 USD online în 60 de zile (studiu de agenție).","https://moodusmedia.com/mary-nelson-youth-center-case-study-website-automation/"],
-["Voluntari","Înscrierea și repartizarea voluntarilor","Fiecare voluntar nou înseamnă emailuri, tabele și apeluri.","Formular de înscriere, contract de voluntariat generat, repartizare și reamintiri automate.","Minute pe voluntar nou.","Lasagna Love repartizează voluntarii noi în câteva minute cu Zapier; Zapier raportează peste 200 de ore economisite.","https://zapier.com/customer-stories/lasagna-love"],
-["Voluntari","Certificate de voluntariat","Certificatele se fac manual, la cerere, cu întârziere.","Ore din fișele de prezență, certificat generat și trimis automat.","Timp pe certificat.","",""],
-["Servicii sociale","Fișe de caz din notițe vocale","Asistenții sociali scriu ore întregi după fiecare vizită.","Dictare după vizită, fișa de caz pregătită pe modelul vostru, verificată și semnată de asistent.","Timp de scriere pe caz.","Consiliul Swindon (UK) raportează cu 63% mai puțin timp pe evaluări și notițe de caz într-un pilot din 2024, cu asistentul care verifică fiecare text.","https://www.swindon.gov.uk/news/article/1071/council_completes_ai_trial_to_enhance_adult_social_care_services"],
-["Servicii sociale","Rapoarte periodice către autorități","Rapoartele către DGASPC sau finanțator se refac din tabele risipite.","Date strânse o singură dată, raport generat pe modelul cerut, istoric păstrat.","Zile pe raport.","",""],
-["Administrativ","Documente pentru contabil","Facturile vin pe email, WhatsApp și hârtie; contabilul cere lipsurile la final de lună.","Colectare din email și din poze, clasificare pe proiect, pachet lunar complet pentru contabil.","Documente lipsă la închiderea lunii.","O organizație nonprofit din SUA a automatizat cu Power Automate citirea rapoartelor primite pe email; furnizorul estimează peste 200 de ore pe an.","https://www.incworx.com/case-studies/power-automate-email-parser-saves-nonprofit-200-hours-annually/"],
-["Administrativ","Prezența la cursuri și activități","Liste de prezență semnate pe hârtie și transcrise apoi în tabele.","Prezență cu cod QR sau pe tabletă, liste generate pentru raportare, certificate de participare.","Timp pe activitate.","",""],
-["Administrativ","Raportul anual și de impact","Raportul anual se scrie de la zero, din surse diferite.","Tablou de bord cu indicatorii voștri și o primă variantă de text, pe care o editați.","Zile pe raport.","",""]
-];
-const Z=["Toate",...new Set(P.map(p=>p[0]))];let cur="Toate";
+["Proiecte europene","Verificarea cererii de rambursare",["Saga","Anexa 8","Buget"],"Anexe + lipsuri",1,"Raport pentru finanțator: 5 zile → 1 zi","https://gthcloud365.com/power-platform-for-nonprofits-case-study/"],
+["Proiecte europene","Pontaje fără suprapuneri",["Calendar","Proiecte"],"Anexa 8"],
+["Proiecte europene","Grupul țintă la zi",["Formular","Acte"],"Indicatori"],
+["Proiecte europene","Dosarul de achiziție",["3 oferte"],"Dosar MySMIS"],
+["Fundraising","Campania formularului 230",["Semnături","redirectioneaza.ro"],"Evidență + mulțumiri"],
+["Fundraising","Contracte de sponsorizare",["Firmă","Sumă"],"Contract + raport"],
+["Fundraising","Chitanțe și mulțumiri",["Donație"],"Chitanță în 1 min"],
+["Voluntari","Înscrierea voluntarilor",["Formular"],"Contract + program",0,"Lasagna Love: 200+ ore economisite","https://zapier.com/customer-stories/lasagna-love"],
+["Voluntari","Certificate de voluntariat",["Ore"],"Certificat PDF"],
+["Servicii sociale","Fișe de caz din voce",["Dictare"],"Fișă de caz",0,"Swindon (UK): −63% timp pe notițe","https://www.swindon.gov.uk/news/article/1071/council_completes_ai_trial_to_enhance_adult_social_care_services"],
+["Servicii sociale","Rapoarte către DGASPC",["Date de caz"],"Raport lunar"],
+["Administrativ","Documente pentru contabil",["Email","Poze"],"Pachet lunar"],
+["Administrativ","Prezența la cursuri",["Cod QR"],"Liste + certificate"],
+["Administrativ","Raportul anual",["Indicatori"],"Tablou + text"]];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const Z=["Toate",...new Set(P.map(p=>p[0]))];let cur="Toate";
 const chips=document.getElementById('chips'),grid=document.getElementById('grid');
-function render(){chips.innerHTML=Z.map(z=>`<button class="chip" type="button" aria-pressed="${z===cur}" data-z="${esc(z)}">${esc(z)}</button>`).join('');
-grid.innerHTML=P.filter(p=>cur==="Toate"||p[0]===cur).map(p=>`<article class="card"><div class="tag">${esc(p[0])}</div><h3>${esc(p[1])}</h3><dl><dt>Problema</dt><dd>${esc(p[2])}</dd><dt>Ce construim</dt><dd>${esc(p[3])}</dd><dt>Ce măsurăm în pilot</dt><dd>${esc(p[4])}</dd></dl>${p[5]?`<div class="seen"><b>Văzut afară:</b> ${esc(p[5])} <a href="${esc(p[6])}" rel="noopener">Sursa</a></div>`:''}</article>`).join('')}
-chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.z;render()});
-render();
-document.getElementById('zona').innerHTML=P.map(p=>`<option>${esc(p[1])}</option>`).join('')+'<option>Altceva</option>';
+function render(){chips.innerHTML=Z.map(z=>`<button class="chip" type="button" aria-pressed="${z===cur}" data-z="${esc(z)}">${esc(z)}<small>${z==="Toate"?P.length:P.filter(p=>p[0]===z).length}</small></button>`).join('');
+grid.innerHTML=P.filter(p=>cur==="Toate"||p[0]===cur).map(p=>`<article class="tile${p[4]?' big':''}"><span class="a">${esc(p[0])}</span><h3>${esc(p[1])}</h3><div class="flow">${p[2].map(x=>`<span>${esc(x)}</span>`).join('')}<span class="ar2">→</span><span class="o">${esc(p[3])}</span></div>${p[5]?`<a class="seen" href="${esc(p[6])}" rel="noopener"><b>Văzut afară</b> · ${esc(p[5])} ↗</a>`:''}</article>`).join('')}
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){cur=b.dataset.z;render()}});render();
+document.getElementById('zona').innerHTML='<option value="">Ce vă consumă cel mai mult timp?</option>'+P.map(p=>`<option>${esc(p[1])}</option>`).join('')+'<option>Altceva</option>';
+const st=document.getElementById('stages'),seq=[...st.querySelectorAll('.st,.ar')];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function finish(){seq.forEach(c=>c.classList.add('on'))}
+function play(){seq.forEach(c=>c.classList.remove('on'));seq.forEach((c,i)=>setTimeout(()=>c.classList.add('on'),300+i*550))}
+if(still)finish();else{play();st.addEventListener('mouseenter',play)}
+const more=document.getElementById('more');more.addEventListener('click',()=>{const o=st.classList.toggle('open');more.setAttribute('aria-expanded',o);more.firstChild.textContent=o?'Ascunde detaliile ':'Vezi detaliile '});
+const sticky=document.getElementById('sticky');new IntersectionObserver(([e])=>sticky.classList.toggle('show',!e.isIntersecting&&e.boundingClientRect.top<0)).observe(document.getElementById('heroCta'));
 const f=document.getElementById('f'),msg=document.getElementById('msg');
-f.addEventListener('submit',async e=>{e.preventDefault();msg.textContent='Se trimite...';
-const d=Object.fromEntries(new FormData(f));d.app='ong';d.page=location.pathname;
-try{const r=await fetch('https://formspree.io/f/mnppobew',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(d)});
-if(!r.ok)throw 0;f.reset();msg.textContent='Mulțumim. Vă răspundem în 2 zile lucrătoare.'}catch(_){msg.textContent='Nu s-a putut trimite. Scrieți-ne la support@nisico.eu.'}});
+f.addEventListener('submit',async e=>{e.preventDefault();msg.textContent='Se trimite...';const d=Object.fromEntries(new FormData(f));d.app='ong';d.page=location.pathname;
+try{const r=await fetch('https://formspree.io/f/mnppobew',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(d)});if(!r.ok)throw 0;f.reset();msg.textContent='Mulțumim. Revenim în 2 zile lucrătoare.'}catch(_){msg.textContent='Nu s-a trimis. Scrieți la support@nisico.eu.'}});
 }</script>
 </body>
 </html>
