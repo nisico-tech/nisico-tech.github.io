@@ -21,5 +21,7 @@ th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:to
 .callout p{margin:0}
 .links{list-style:none;padding:0} .links li{margin:8px 0}
 .fine{color:var(--mut);font-size:14px}
+.hero{width:100%;height:auto;border-radius:12px;display:block}
+.cta{display:inline-block;background:var(--tx);color:var(--bg);padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:700}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:20px 0 40px}
 footer a{color:inherit}
