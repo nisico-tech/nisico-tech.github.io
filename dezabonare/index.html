@@ -18,31 +18,36 @@ p{margin:0;color:var(--mut)}
 .mark svg{width:24px;height:24px}
 button{margin-top:22px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--blue);color:#fff;font:600 16px system-ui,sans-serif;cursor:pointer}
 [hidden]{display:none!important}
+form{margin-top:20px;display:grid;gap:10px;text-align:left}label{font-size:14px;color:var(--mut)}input{min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:12px;font:16px system-ui,sans-serif}
 small{display:block;margin-top:22px;color:var(--mut);font-size:13px}
 </style>
 </head>
 <body>
 <main>
-  <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <div class="mark" id="mk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
   <h1 id="t">Gata, v-ați dezabonat.</h1>
   <p id="m">Nu vă mai scriem.</p>
+  <form id="ask" hidden><label for="em">Adresa la care ați primit emailul</label><input id="em" type="email" required autocomplete="email" placeholder="office@..."><button type="submit">Dezabonează</button></form>
   <button id="retry" type="button" hidden>Confirmă dezabonarea</button>
   <small>NISICO · nisico.eu</small>
 </main>
 <script>
 (function(){
   var code=(new URLSearchParams(location.search).get('c')||'').replace(/[^a-z0-9]/gi,'').slice(0,16);
-  var t=document.getElementById('t'),m=document.getElementById('m'),b=document.getElementById('retry');
-  function fail(){t.textContent='Nu s-a înregistrat încă.';m.textContent='Apăsați butonul sau răspundeți „NU” la email.';b.hidden=false;}
-  function send(){
+  var t=document.getElementById('t'),m=document.getElementById('m'),b=document.getElementById('retry'),f=document.getElementById('ask'),e=document.getElementById('em');
+  function ok(){document.getElementById('mk').hidden=false;t.textContent='Gata, v-ați dezabonat.';m.textContent='Nu vă mai scriem.';f.hidden=true;b.hidden=true;}
+  function fail(){t.textContent='Nu s-a înregistrat încă.';m.textContent='Încercați din nou sau răspundeți „NU” la email.';b.hidden=!code;f.hidden=!!code;}
+  function send(extra){
     b.hidden=true;
-    fetch('https://formspree.io/f/mnppobew',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},
-      body:JSON.stringify({app:'unsubscribe',code:code||'none',page:'dezabonare',_subject:'Dezabonare '+(code||'fara-cod')})})
-    .then(function(r){if(!r.ok)throw 0;t.textContent='Gata, v-ați dezabonat.';m.textContent='Nu vă mai scriem.';})
-    .catch(fail);
+    var d={app:'unsubscribe',code:code||'none',page:'dezabonare',_subject:'Dezabonare '+(code||(extra?'adresa':'fara-cod'))};
+    if(extra)d.address=extra;
+    fetch('https://formspree.io/f/mnppobew',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(d)})
+    .then(function(r){if(!r.ok)throw 0;ok();}).catch(fail);
   }
-  b.addEventListener('click',send);
-  send();
+  b.addEventListener('click',function(){send();});
+  f.addEventListener('submit',function(ev){ev.preventDefault();send(e.value.trim().slice(0,120));});
+  if(code){send();}
+  else{document.getElementById('mk').hidden=true;t.textContent='Dezabonare';m.textContent='Linkul a ajuns fără cod. Scrieți adresa și nu vă mai scriem.';f.hidden=false;}
 })();
 </script>
 </body>
