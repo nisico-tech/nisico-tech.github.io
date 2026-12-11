@@ -79,7 +79,8 @@ footer.foot{max-width:64rem;margin:0 auto;padding:0 1rem 2rem;color:var(--muted)
 .pv-tabs [aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}.pv-tabs .link{margin-left:auto}
 .pv-inline{background:var(--bg);border-radius:18px;padding:1rem 0}
 @media (min-width:56rem){.pv-tabs,.pv-inline{display:none}}
-.nav.sticky{position:sticky;bottom:0;background:var(--card);padding:.75rem 0 .5rem;border-top:1px solid var(--line);margin:0 -.1rem;z-index:5}
+.nav.sticky{position:sticky;bottom:0;background:var(--card);padding:.75rem 1rem calc(.75rem + env(safe-area-inset-bottom));border-top:1px solid var(--line);margin:0 -1rem;z-index:5;box-shadow:0 -6px 16px rgba(16,37,74,.06);align-items:center}
+.nav.sticky .btn[type=submit]{flex:1;max-width:22rem;margin-left:auto}
 .navnote{flex-basis:100%;text-align:right;margin:0}
 
 /* Package picker on Review (Listed / Partner / Chain) and Done status labels */
@@ -105,3 +106,11 @@ html{scroll-padding-bottom:7rem}
 input[readonly],select:disabled{background:var(--bg);color:var(--muted);border-style:dashed}
 .mock-card{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;border:1.5px solid var(--line);border-radius:12px;padding:.9rem 1rem;background:#fff;font-weight:700;font-variant-numeric:tabular-nums}.mockpay .done-main{display:grid;gap:.9rem;max-width:30rem}
 .mockpay .demo{justify-self:start}
+
+/* Map pin under the address (owner, 11 Dec 2026) */
+.map{height:13rem;border-radius:14px;border:1px solid var(--line);overflow:hidden;background:var(--bg);z-index:0}
+.pinbox.err .map{border-color:#b3261e}
+.legal{margin:-.25rem 0 .25rem}
+.lead2{margin:0 0 1rem;line-height:1.5}
+.see{margin:1.25rem 0 .25rem;color:var(--ink,#10254a);font-weight:600}
+.link[data-send]{margin-top:.25rem}

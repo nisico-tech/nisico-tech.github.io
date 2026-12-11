@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pastil pentru farmacii: farmacia ta, în aplicația clienților</title>
-<meta name="description" content="Clientul își alege farmacia în Pastil. Când i se termină medicamentele, Pastil îi arată farmacia aleasă. 3 luni gratuit, fără contract.">
+<title>Pastil pentru farmacii: numele tău pe telefonul pacienților</title>
+<meta name="description" content="Pastil le sună pacienților la fiecare doză și le arată farmacia ta când trebuie să cumpere din nou. Fondatori: 3 luni gratuit, 0 lei azi.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#2f6dae">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Pastil pentru farmacii: pacienții cronici revin">
-<meta property="og:description" content="Clienții își aleg farmacia în Pastil și primesc amintiri când se termină pastilele. 3 luni gratuit, 0 lei azi.">
+<meta property="og:title" content="Pastil pentru farmacii: fii pe ecranul lor când e timpul să cumpere">
+<meta property="og:description" content="Pastil sună la fiecare doză și le arată pacienților farmacia ta când se termină tratamentul. 3 luni gratuit.">
 <meta property="og:url" content="https://nisico.eu/pastil/pharmacies/">
 <meta property="og:image" content="https://nisico.eu/pastil/pharmacies/assets/og-ro.png">
 <meta property="og:image:width" content="1200">
@@ -231,6 +231,30 @@ footer{color:var(--muted);font-size:.88rem;padding:0 0 2.5rem;display:flex;gap:1
  footer{padding-bottom:5rem}
 }
 @media (max-width:860px){.logo-btn{display:none!important}}
+/* 11 Dec 2026 owner feedback round: splash, alarm, offer, benefits, chain, sticky */
+button,a,summary{-webkit-tap-highlight-color:transparent}
+.ph-splash{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:0 18px}
+.ph-splash img{width:64px;height:64px;border-radius:16px}
+.ph-splash small{color:#55657e;font-size:11px;margin-top:14px}
+.ph-splash b{font-size:17px;font-weight:800;line-height:1.15}
+.ph-logo.xl{width:64px;height:64px;border-radius:18px;font-size:22px}
+.ph-alarm{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#2f6dae;color:#fff;margin:8px;border-radius:28px;text-align:center}
+.ph-ring{width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;margin-bottom:10px}
+.ph-alarm em{font-style:normal;font-size:34px;font-weight:800;letter-spacing:-.02em}
+.ph-alarm b{font-size:18px}.ph-alarm small{font-size:13px;opacity:.85}
+.ph-take{margin-top:22px;background:#fff;color:#10254a;border-radius:99px;padding:11px 28px;font-weight:800;font-size:13px}
+.ph-banner .ph-card{margin-top:6px;padding:9px}
+.jh{margin:0;font-weight:800;font-size:1.1rem;text-align:center}
+.qlines{list-style:none;margin:0;padding:0;display:grid;gap:1.2rem;font-size:1.05rem}
+.qlines li{color:var(--muted)}.qlines li b{display:block;color:var(--ink);font-size:1.15rem;line-height:1.35}
+.offer{background:var(--card);border:1.5px solid var(--blue);border-radius:28px;padding:2rem 1.6rem;box-shadow:0 12px 30px rgba(47,109,174,.12);max-width:44rem}
+.offer h2{margin-bottom:1rem}.offer ul{margin:0 0 1.5rem;padding-left:1.2rem;display:grid;gap:.5rem}
+.bens{max-width:44rem;font-size:1.08rem}
+.chainbox{background:var(--ink);color:#fff;border-radius:24px;padding:1.6rem;margin-top:1.5rem;max-width:44rem}
+.chainbox h3{margin:0 0 .4rem;font-size:1.35rem}.chainbox p{margin:0 0 1rem;color:#c9d5e8}
+.alt{margin:0 0 2rem}
+.sbar .btn{flex:1}
+.sbar.typing{transform:translateY(120%)!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -245,8 +269,8 @@ footer{color:var(--muted);font-size:.88rem;padding:0 0 2.5rem;display:flex;gap:1
 <main class="wrap">
 <section class="hero">
  <div class="copy">
-  <h1>Pacienții cronici revin la farmacia ta.</h1>
-  <p class="lead">Pastil le amintește când se termină pastilele și le arată farmacia aleasă de ei: tu.</p>
+  <h1>Fii pe ecranul lor când e timpul să cumpere.</h1>
+  <p class="lead">Pastil le sună pacienților la fiecare doză. Numele, logoul și culoarea farmaciei tale apar de fiecare dată când îl deschid.</p>
  </div>
  <div class="try">
   <label for="nm">Vezi farmacia ta în Pastil</label>
@@ -260,39 +284,36 @@ footer{color:var(--muted);font-size:.88rem;padding:0 0 2.5rem;display:flex;gap:1
    <button style="background:#d9661f" data-c="#d9661f" aria-pressed="false" aria-label="Portocaliu"></button>
    <button id="sw-logo" hidden aria-pressed="false" aria-label="Culoarea din logo" title="Culoarea din logo"></button>
   </div>
-  <div class="pkt" role="group" aria-label="Ce primești"><button data-p="partner" aria-pressed="true">Partener</button><button data-p="listed" aria-pressed="false">Listare gratuită</button></div>
  </div>
  <div class="buy">
-  <p class="price" id="hero-price"></p>
-  <a class="btn" href="/pastil/pharmacies/join/ro/" data-join>Înscrie farmacia</a>
-  <p class="micro">5 minute. Kitul vine pe email, gata de printat.</p>
+  <a class="btn" href="/pastil/pharmacies/join/ro/" data-join>Înscrie farmacia · 3 luni gratuit</a>
+  <p class="micro">0 lei azi. Prețul îl primești pe email; plătești doar dacă îl accepți.</p>
  </div>
  <div class="stage">
-  <div class="states" role="tablist" aria-label="Ce vede clientul">
-   <button role="tab" data-v="remind" aria-selected="false">Amintirea</button>
-   <button role="tab" data-v="pharm" aria-selected="true">Farmacia</button>
-   <button role="tab" data-v="counter" aria-selected="false">La ghișeu</button>
+  <p class="jh">De la alarma zilnică la ghișeul tău</p>
+  <div class="states" role="tablist" aria-label="De la alarma zilnică la ghișeul tău">
+   <button role="tab" data-v="open" aria-selected="true">Pornire</button>
+   <button role="tab" data-v="alarm" aria-selected="false">Alarma</button>
+   <button role="tab" data-v="buy" aria-selected="false">Cumpără</button>
+   <button role="tab" data-v="counter" aria-selected="false">Ghișeu</button>
   </div>
   <div class="phone" aria-hidden="true"><div class="screen" id="screen">
-   <div class="view" data-v="remind">
+   <div class="view on" data-v="open">
     <div class="ph-status"><span>9:41</span><span>5G</span></div>
-    <div class="ph-title"><b>Joi, 10 dec.</b><span>Simptome</span></div>
-    <div class="ph-banner"><b>E timpul să cumperi</b><p><strong>Pastila de tensiune</strong>: 3 pastile · 3 zile rămase</p>
-     <div class="ph-chip"><span class="ph-logo s" data-ini>FE</span><span data-nm>Farmacia Exemplu</span><span style="color:#55657e;font-weight:600">· L-V 08-22, S 09-14</span></div></div>
+    <div class="ph-splash"><img src="assets/pastil-512.png" alt="" width="64" height="64"><small>Oferit gratuit de</small><div class="ph-logo xl" data-ini>FE</div><b data-nm>Farmacia Exemplu</b></div>
+   </div>
+   <div class="view" data-v="alarm">
+    <div class="ph-status"><span>8:00</span><span>5G</span></div>
+    <div class="ph-alarm"><span class="ph-ring"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><em>08:00</em><b>Metformin 500 mg</b><small>1 pastilă</small><span class="ph-take">Am luat-o</span></div>
+   </div>
+   <div class="view" data-v="buy">
+    <div class="ph-status"><span>9:41</span><span>5G</span></div>
+    <div class="ph-title"><b>Joi, 10 dec.</b></div>
+    <div class="ph-banner"><b>E timpul să cumperi</b><p><strong>Metformin 500 mg</strong></p>
+     <div class="ph-card"><div class="ph-id"><div class="ph-logo" data-ini>FE</div><div><div class="ph-name" data-nm>Farmacia Exemplu</div><div class="ph-addr">Strada Exemplu 1, București<br>L-V 08-22, S 09-14</div></div></div>
+      <div class="ph-chips"><span>Sună</span><span>Mesaj</span><span>Traseu</span></div></div></div>
     <div class="ph-done"><i><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><b>Gata pe azi!</b><small>Ai luat toate medicamentele.</small></div>
     <div class="ph-nav"><span class="on"><i></i>Azi</span><span><i></i>Medicamente</span><span><i></i>Farmacie</span><span><i></i>Setări</span></div>
-   </div>
-   <div class="view on" data-v="pharm">
-    <div class="ph-status"><span>9:41</span><span>5G</span></div>
-    <div class="ph-title"><b>Farmacie</b><span>Trimite lista</span></div>
-    <div class="ph-body">
-     <div class="ph-card"><div class="ph-id"><div class="ph-logo" data-ini>FE</div><div><div class="ph-name" data-nm>Farmacia Exemplu</div><div class="ph-addr">Strada Exemplu 1, București<br>L-V 08-22, S 09-14</div></div></div>
-      <div class="ph-chips"><span>Sună</span><span class="br">Mesaj</span><span>Traseu</span><span class="br">Servicii</span><span>Arată la ghișeu</span></div></div>
-     <div class="ph-note br">Închis pe 25 decembrie</div>
-     <div class="ph-sec">DE CUMPĂRAT</div>
-     <div class="ph-card ph-low"><b>Pastila de tensiune</b><small>3 pastile · 3 zile rămase</small></div>
-    </div>
-    <div class="ph-nav"><span><i></i>Azi</span><span><i></i>Medicamente</span><span class="on"><i></i>Farmacie</span><span><i></i>Setări</span></div>
    </div>
    <div class="view" data-v="counter">
     <div class="ph-status"><span>9:41</span><span>5G</span></div>
@@ -300,17 +321,18 @@ footer{color:var(--muted);font-size:.88rem;padding:0 0 2.5rem;display:flex;gap:1
     <div class="ph-body">
      <div class="ph-id"><div class="ph-logo" data-ini>FE</div><div><div class="ph-name" data-nm>Farmacia Exemplu</div><div class="ph-addr">Strada Exemplu 1, București</div></div></div>
      <p class="ph-hint">Arată acest ecran farmacistului</p>
-     <div class="ph-big"><b>Pastila de tensiune</b><small>3 pastile · 3 zile rămase</small></div>
+     <div class="ph-big"><b>Metformin 500 mg</b></div>
+     <div class="ph-big"><b>Atorvastatin 20 mg</b></div>
     </div>
     <div class="ph-gata">Gata</div>
    </div>
   </div></div>
-  <p class="caption" id="caption">Farmacia ta, așa cum o vede clientul. Scrie numele și alege culoarea.</p>
+  <p class="caption" id="caption">La fiecare deschidere: numele și logoul farmaciei tale.</p>
  </div>
 </section>
 
 <section id="counter">
- <h2>La tejghea: un cod, trei pași</h2>
+ <h2>QR-ul farmaciei tale, la casă.</h2>
  <div class="ctr">
   <div class="qcard">
    <div class="qb"><img src="assets/pastil-512.png" alt="" width="34" height="34">Pastil</div>
@@ -318,24 +340,28 @@ footer{color:var(--muted);font-size:.88rem;padding:0 0 2.5rem;display:flex;gap:1
    <p class="big">Pastilele tale, la timp.</p>
    <div class="qr" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h33v33H0z"/><path stroke="#10254a" d="M0 0.5h7m1 0h1m2 0h1m1 0h1m3 0h5m1 0h1m2 0h7M0 1.5h1m5 0h1m1 0h1m1 0h2m1 0h1m2 0h2m4 0h2m2 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m3 0h1m1 0h1m5 0h1m3 0h3m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h3m3 0h2m1 0h1m5 0h2m1 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m2 0h1m2 0h3m4 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m2 0h2m3 0h1m2 0h5m2 0h1m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h1m2 0h1m3 0h1m1 0h4m1 0h2M0 8.5h1m1 0h2m1 0h3m2 0h1m3 0h1m1 0h4m1 0h1m1 0h1m2 0h1m2 0h1m1 0h2M1 9.5h1m1 0h3m1 0h2m1 0h1m1 0h1m3 0h1m1 0h3m2 0h2m1 0h2m1 0h4M1 10.5h2m2 0h3m1 0h1m2 0h1m1 0h1m5 0h1m1 0h3m1 0h4m1 0h2M2 11.5h1m1 0h1m4 0h1m2 0h5m1 0h1m1 0h1m6 0h1m1 0h1m1 0h1M2 12.5h1m2 0h2m4 0h1m3 0h3m1 0h2m1 0h4m1 0h3M2 13.5h4m2 0h1m1 0h4m1 0h2m2 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1M2 14.5h3m1 0h2m3 0h2m1 0h1m1 0h1m1 0h4m2 0h1m1 0h1m1 0h3M1 15.5h2m4 0h1m1 0h1m1 0h2m1 0h3m4 0h3m1 0h2m3 0h1M5 16.5h5m3 0h1m2 0h1m2 0h4m1 0h3m1 0h3M2 17.5h1m2 0h1m1 0h2m1 0h1m1 0h4m1 0h1m4 0h3m1 0h1m1 0h2m2 0h1M2 18.5h5m1 0h2m2 0h1m1 0h4m2 0h3m3 0h3m1 0h2M0 19.5h1m1 0h1m1 0h2m2 0h1m1 0h1m4 0h4m3 0h2m1 0h2m1 0h1m3 0h1M1 20.5h3m1 0h3m4 0h1m2 0h3m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3M0 21.5h3m6 0h2m3 0h1m1 0h5m1 0h3m1 0h1m2 0h1m2 0h1M2 22.5h2m1 0h3m1 0h3m2 0h1m1 0h1m1 0h1m1 0h5m1 0h2m2 0h3M1 23.5h1m2 0h1m2 0h7m4 0h1m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1M0 24.5h1m2 0h1m2 0h2m1 0h2m4 0h1m1 0h1m1 0h1m2 0h1m1 0h5m2 0h2M8 25.5h2m1 0h3m1 0h2m1 0h2m3 0h2m3 0h2m1 0h1M0 26.5h7m1 0h1m1 0h2m2 0h1m1 0h4m3 0h2m1 0h1m1 0h1M0 27.5h1m5 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h5m3 0h4M0 28.5h1m1 0h3m1 0h1m2 0h5m4 0h4m1 0h6m1 0h1m1 0h1M0 29.5h1m1 0h3m1 0h1m1 0h1m2 0h1m3 0h1m4 0h1m1 0h1m4 0h1m1 0h1m2 0h1M0 30.5h1m1 0h3m1 0h1m1 0h2m1 0h8m3 0h2m2 0h2m2 0h1M0 31.5h1m5 0h1m4 0h1m4 0h4m2 0h1m1 0h2m1 0h2m3 0h1M0 32.5h7m1 0h1m2 0h2m2 0h1m1 0h2m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1"/></svg>
 Scanează și instalează gratuit</div>
-   <p class="qcode">Cod farmacie: <b data-code>EXEMPLU</b></p>
    <p class="qlive">Scanează acum cu un telefon Android: vezi Pastil în Google Play. Se folosește fără cont și fără număr de telefon.</p>
   </div>
-  <ol class="csteps">
-   <li><span class="n">1</span><div><b>Dai cartonașul odată cu bonul</b><small>Sau îl lași la casă. Clientul (sau cineva din familie) scanează acasă, în liniște.</small><span class="quote"><small>Opțional, o frază</small>„Scanați codul și Pastil vă amintește de pastile.”</span></div></li>
-   <li><span class="n">2</span><div><b>Clientul scanează QR-ul</b><small>Pastil se instalează gratuit și îi propune farmacia ta. Pe iPhone, clientul scrie codul de pe cartonaș. Fără cont.</small></div></li>
-   <li><span class="n">3</span><div><b>Confirmă farmacia</b><span class="ask"><span><span data-nm>Farmacia Exemplu</span>. Este farmacia ta?</span><i>Da</i><u>Nu</u></span></div></li>
-  </ol>
+  <ul class="qlines">
+   <li><b>Clientul îl scanează. Pastil se instalează gratuit și îl întreabă: este farmacia ta?</b><span class="ask"><span><span data-nm>Farmacia Exemplu</span>. Este farmacia ta?</span><i>Da</i><u>Nu</u></span></li>
+   <li>Pe iPhone, te alege din lista din aplicație.</li>
+   <li>Primești pe email cartonașul și afișul, gata de printat.<span class="quote"><small>Opțional, o frază</small>„Scanați codul și Pastil vă amintește de pastile.”</span></li>
+  </ul>
+ </div>
+</section>
+
+<section id="offer">
+ <div class="offer">
+  <h2>3 luni gratuit. 0 lei azi.</h2>
+  <ul><li>Salvezi un card. Nu se încasează nimic.</li><li>Înainte de final primești prețul pe email, blocat 2 ani.</li><li>Plătești doar dacă îl accepți. Renunți oricând, dintr-un clic.</li></ul>
+  <a class="btn" href="/pastil/pharmacies/join/ro/" data-join>Înscrie farmacia · 3 luni gratuit</a>
  </div>
 </section>
 
 <section id="packages">
- <h2>Ce primești</h2>
- <div class="pks"><div class="pk rec" data-id="partner"><div class="pk-in"><div><h3>Partener</h3><p class="sub">Farmacia ta, în fața clientului</p><p class="price" data-price="partner"></p><ul class="gets"><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>QR cu numele tău: clientul scanează și i se propune farmacia ta</span></li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Logo, nume și culoare pe ecranul clientului</span></li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>La timp: când i se termină pastilele, apare farmacia ta</span></li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Anunțuri de program: sărbători, închideri</span></li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Raport lunar pe email: scanări, alegeri, apeluri</span></li></ul></div><div class="pkit" aria-label="CE PRIMEȘTI PE EMAIL"><span class="ktag">CE PRIMEȘTI PE EMAIL</span><figure><div class="mini-card" aria-hidden="true"><b>Pastil</b><small data-nm>Farmacia Exemplu</small><i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h33v33H0z"/><path stroke="#10254a" d="M0 0.5h7m1 0h1m2 0h1m1 0h1m3 0h5m1 0h1m2 0h7M0 1.5h1m5 0h1m1 0h1m1 0h2m1 0h1m2 0h2m4 0h2m2 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m3 0h1m1 0h1m5 0h1m3 0h3m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h3m3 0h2m1 0h1m5 0h2m1 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m2 0h1m2 0h3m4 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m2 0h2m3 0h1m2 0h5m2 0h1m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h1m2 0h1m3 0h1m1 0h4m1 0h2M0 8.5h1m1 0h2m1 0h3m2 0h1m3 0h1m1 0h4m1 0h1m1 0h1m2 0h1m2 0h1m1 0h2M1 9.5h1m1 0h3m1 0h2m1 0h1m1 0h1m3 0h1m1 0h3m2 0h2m1 0h2m1 0h4M1 10.5h2m2 0h3m1 0h1m2 0h1m1 0h1m5 0h1m1 0h3m1 0h4m1 0h2M2 11.5h1m1 0h1m4 0h1m2 0h5m1 0h1m1 0h1m6 0h1m1 0h1m1 0h1M2 12.5h1m2 0h2m4 0h1m3 0h3m1 0h2m1 0h4m1 0h3M2 13.5h4m2 0h1m1 0h4m1 0h2m2 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1M2 14.5h3m1 0h2m3 0h2m1 0h1m1 0h1m1 0h4m2 0h1m1 0h1m1 0h3M1 15.5h2m4 0h1m1 0h1m1 0h2m1 0h3m4 0h3m1 0h2m3 0h1M5 16.5h5m3 0h1m2 0h1m2 0h4m1 0h3m1 0h3M2 17.5h1m2 0h1m1 0h2m1 0h1m1 0h4m1 0h1m4 0h3m1 0h1m1 0h2m2 0h1M2 18.5h5m1 0h2m2 0h1m1 0h4m2 0h3m3 0h3m1 0h2M0 19.5h1m1 0h1m1 0h2m2 0h1m1 0h1m4 0h4m3 0h2m1 0h2m1 0h1m3 0h1M1 20.5h3m1 0h3m4 0h1m2 0h3m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3M0 21.5h3m6 0h2m3 0h1m1 0h5m1 0h3m1 0h1m2 0h1m2 0h1M2 22.5h2m1 0h3m1 0h3m2 0h1m1 0h1m1 0h1m1 0h5m1 0h2m2 0h3M1 23.5h1m2 0h1m2 0h7m4 0h1m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1M0 24.5h1m2 0h1m2 0h2m1 0h2m4 0h1m1 0h1m1 0h1m2 0h1m1 0h5m2 0h2M8 25.5h2m1 0h3m1 0h2m1 0h2m3 0h2m3 0h2m1 0h1M0 26.5h7m1 0h1m1 0h2m2 0h1m1 0h4m3 0h2m1 0h1m1 0h1M0 27.5h1m5 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h5m3 0h4M0 28.5h1m1 0h3m1 0h1m2 0h5m4 0h4m1 0h6m1 0h1m1 0h1M0 29.5h1m1 0h3m1 0h1m1 0h1m2 0h1m3 0h1m4 0h1m1 0h1m4 0h1m1 0h1m2 0h1M0 30.5h1m1 0h3m1 0h1m1 0h2m1 0h8m3 0h2m2 0h2m2 0h1M0 31.5h1m5 0h1m4 0h1m4 0h4m2 0h1m1 0h2m1 0h2m3 0h1M0 32.5h7m1 0h1m2 0h2m2 0h1m1 0h2m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1"/></svg>
-</i></div>Cartonaș A6</figure><figure><div class="mini-poster" aria-hidden="true"><b>Pastilele tale, la timp.</b><i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h33v33H0z"/><path stroke="#10254a" d="M0 0.5h7m1 0h1m2 0h1m1 0h1m3 0h5m1 0h1m2 0h7M0 1.5h1m5 0h1m1 0h1m1 0h2m1 0h1m2 0h2m4 0h2m2 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m3 0h1m1 0h1m5 0h1m3 0h3m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h3m3 0h2m1 0h1m5 0h2m1 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m2 0h1m2 0h3m4 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m2 0h2m3 0h1m2 0h5m2 0h1m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h1m2 0h1m3 0h1m1 0h4m1 0h2M0 8.5h1m1 0h2m1 0h3m2 0h1m3 0h1m1 0h4m1 0h1m1 0h1m2 0h1m2 0h1m1 0h2M1 9.5h1m1 0h3m1 0h2m1 0h1m1 0h1m3 0h1m1 0h3m2 0h2m1 0h2m1 0h4M1 10.5h2m2 0h3m1 0h1m2 0h1m1 0h1m5 0h1m1 0h3m1 0h4m1 0h2M2 11.5h1m1 0h1m4 0h1m2 0h5m1 0h1m1 0h1m6 0h1m1 0h1m1 0h1M2 12.5h1m2 0h2m4 0h1m3 0h3m1 0h2m1 0h4m1 0h3M2 13.5h4m2 0h1m1 0h4m1 0h2m2 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1M2 14.5h3m1 0h2m3 0h2m1 0h1m1 0h1m1 0h4m2 0h1m1 0h1m1 0h3M1 15.5h2m4 0h1m1 0h1m1 0h2m1 0h3m4 0h3m1 0h2m3 0h1M5 16.5h5m3 0h1m2 0h1m2 0h4m1 0h3m1 0h3M2 17.5h1m2 0h1m1 0h2m1 0h1m1 0h4m1 0h1m4 0h3m1 0h1m1 0h2m2 0h1M2 18.5h5m1 0h2m2 0h1m1 0h4m2 0h3m3 0h3m1 0h2M0 19.5h1m1 0h1m1 0h2m2 0h1m1 0h1m4 0h4m3 0h2m1 0h2m1 0h1m3 0h1M1 20.5h3m1 0h3m4 0h1m2 0h3m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3M0 21.5h3m6 0h2m3 0h1m1 0h5m1 0h3m1 0h1m2 0h1m2 0h1M2 22.5h2m1 0h3m1 0h3m2 0h1m1 0h1m1 0h1m1 0h5m1 0h2m2 0h3M1 23.5h1m2 0h1m2 0h7m4 0h1m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1M0 24.5h1m2 0h1m2 0h2m1 0h2m4 0h1m1 0h1m1 0h1m2 0h1m1 0h5m2 0h2M8 25.5h2m1 0h3m1 0h2m1 0h2m3 0h2m3 0h2m1 0h1M0 26.5h7m1 0h1m1 0h2m2 0h1m1 0h4m3 0h2m1 0h1m1 0h1M0 27.5h1m5 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h5m3 0h4M0 28.5h1m1 0h3m1 0h1m2 0h5m4 0h4m1 0h6m1 0h1m1 0h1M0 29.5h1m1 0h3m1 0h1m1 0h1m2 0h1m3 0h1m4 0h1m1 0h1m4 0h1m1 0h1m2 0h1M0 30.5h1m1 0h3m1 0h1m1 0h2m1 0h8m3 0h2m2 0h2m2 0h1M0 31.5h1m5 0h1m4 0h1m4 0h4m2 0h1m1 0h2m1 0h2m3 0h1M0 32.5h7m1 0h1m2 0h2m2 0h1m1 0h2m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1"/></svg>
-</i></div>Afiș A5 + ușă</figure><figure><div class="mini-panel" aria-hidden="true"><span>Scanări<i style="--w:80%"></i></span><span>Alegeri<i style="--w:55%"></i></span><span>Apeluri<i style="--w:35%"></i></span></div>Raport lunar pe email</figure></div></div><div class="acts"><a class="btn" href="/pastil/pharmacies/join/ro/" data-join data-plan="partner">Înscrie farmacia</a></div></div></div>
- <p class="chain">Ai mai multe farmacii? O singură înscriere: QR, program și raport separat pentru fiecare locație. <a href="/pastil/pharmacies/join/ro/" data-join data-plan="chain">Înscrie rețeaua</a></p>
- <div class="alt"><p><b>Vrei doar să fii găsit?</b> Listare gratuită: nume, adresă, program, Sună și Traseu, plus un afiș Pastil fără numele farmaciei.</p><a class="btn ghost sm" href="/pastil/pharmacies/join/ro/" data-join data-plan="listed">Listare gratuită</a></div>
+ <h2>Ce câștigi</h2>
+ <ul class="gets bens"><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Numele, logoul și culoarea ta, la fiecare deschidere a aplicației</span></li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>QR personalizat: pacienții tăi intră în Pastil cu farmacia ta</span></li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Când li se termină tratamentul, le apare farmacia ta</span></li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Vin cu lista gata făcută: îi servești mai repede</span></li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Raport lunar pe email: scanări, alegeri, apeluri</span></li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pentru fondatori: îți facem logoul gratuit</span></li></ul>
+ <div class="chainbox"><h3>Ai mai multe farmacii?</h3><p>O singură înscriere: QR, program și raport separat pentru fiecare locație.</p><a class="btn ghost sm" href="/pastil/pharmacies/join/ro/" data-join data-plan="chain">Înscrie rețeaua</a></div>
 </section>
 
 <section id="start">
@@ -352,60 +378,61 @@ Scanează și instalează gratuit</div>
 
 <section id="faq">
  <h2>Întrebări</h2>
- <details><summary>Ce costă?</summary><p>Listarea e gratuită, fără card. Partener: 3 luni gratuite; salvezi un card, dar nu plătești nimic până nu accepți prețul. Prețul e la cerere și îl primești pe email înainte de finalul perioadei gratuite. Odată acceptat, prețul rămâne blocat 2 ani. Dacă nu-l accepți, treci pe Listare gratuită, iar clienții care te-au ales te păstrează. Nimeni nu poate cumpăra locul tău în telefonul clientului: clientul alege farmacia.</p></details>
- <details><summary>Pot renunța?</summary><p>Oricând, din linkul din email. Fără penalități. Revii la listarea gratuită.</p></details>
+ <details><summary>Ce costă?</summary><p>Partener: 3 luni gratuit, 0 lei azi. Salvezi un card; înainte de final primești prețul pe email, blocat 2 ani. Plătești doar dacă îl accepți. Dacă nu, treci pe listarea gratuită, iar clienții care te-au ales te păstrează. Nimeni nu poate cumpăra locul tău în telefonul clientului: clientul alege farmacia.</p></details>
+ <details><summary>Pot renunța?</summary><p>Oricând, din linkul din email. Fără penalități. Rămâi în listarea gratuită.</p></details>
  <details><summary>Clienții plătesc ceva?</summary><p>Nu. Pastil e gratuit pentru ei.</p></details>
  <details><summary>Pot face reclamă la produse?</summary><p>Nu. Pastil nu arată medicamente, oferte sau prețuri. Arăți cine ești: nume, logo, program, contact. Site-ul tău rămâne responsabilitatea ta.</p></details>
  <details><summary>De ce m-ar alege un client?</summary><p>Pentru că te știe. Nimic nu e preselectat: QR-ul de la casă îi propune farmacia ta, iar el confirmă.</p></details>
 </section>
 
 <div class="end">
- <h2>Vezi-ți farmacia în Pastil. 3 luni gratuit.</h2>
- <a class="btn" href="/pastil/pharmacies/join/ro/" data-join>Înscrie farmacia</a>
- <p class="micro">5 minute. Kitul vine pe email, gata de printat.</p>
+ <h2>Fii pe ecranul pacienților tăi. 3 luni gratuit.</h2>
+ <a class="btn" href="/pastil/pharmacies/join/ro/" data-join>Înscrie farmacia · 3 luni gratuit</a>
+ <p class="micro">0 lei azi. Prețul îl primești pe email; plătești doar dacă îl accepți.</p>
 </div>
-<div class="sbar" id="sbar" aria-hidden="true"><span id="sb-price"></span><a class="btn sm" href="/pastil/pharmacies/join/ro/" data-join tabindex="-1">Înscrie farmacia</a></div>
+<div class="alt"><p><b>Nu ești gata de Partener?</b> Listare gratuită: nume, adresă, program, Sună și Traseu.</p><a class="btn ghost sm" href="/pastil/pharmacies/join/ro/" data-join data-plan="listed">Listare gratuită</a></div>
+<div class="sbar" id="sbar" aria-hidden="true"><a class="btn" href="/pastil/pharmacies/join/ro/" data-join tabindex="-1">Înscrie farmacia · 3 luni gratuit</a></div>
 <footer><span>NISICO TECHNOLOGIES SRL. Pastil nu oferă sfaturi medicale.</span><a href="/meds/privacy.html">Confidențialitate</a><a href="/meds/terms.html">Termeni</a></footer>
 </main>
 
 <script>
 {
-const S={"title":"Pastil pentru farmacii: farmacia ta, în aplicația clienților","desc":"Clientul își alege farmacia în Pastil. Când i se termină medicamentele, Pastil îi arată farmacia aleasă. 3 luni gratuit, fără contract.","for":"pentru farmacii","cta":"Înscrie farmacia","h1":"Pacienții cronici revin la farmacia ta.","sub":"Pastil le amintește când se termină pastilele și le arată farmacia aleasă de ei: tu.","trial":"3 luni gratuit","trust_short":"5 minute. Kitul vine pe email, gata de printat.","try":"Vezi farmacia ta în Pastil","try_ph":"Numele farmaciei","color":"Culoare","pkg_listed":"Listare","pkg_listed_sub":"Clienții care te caută te găsesc","pkg_partner":"Partener","pkg_partner_sub":"Farmacia ta, în fața clientului","pkg_chain":"Lanț","price_free":"Gratuit","per_month":" lei / locație / an, fără TVA","g_calldir":"Sună și Traseu, dintr-o atingere","g_notices":"Anunțuri de program: sărbători, închideri","g_stats":"Raport lunar pe email: scanări, alegeri, apeluri","g_stats_all":"Un raport lunar pentru toate locațiile","faq_h":"Întrebări","q1":"Ce costă?","a1":"Listarea e gratuită, fără card. Partener: 3 luni gratuite; salvezi un card, dar nu plătești nimic până nu accepți prețul. Prețul e la cerere și îl primești pe email înainte de finalul perioadei gratuite. Odată acceptat, prețul rămâne blocat 2 ani. Dacă nu-l accepți, treci pe Listare gratuită, iar clienții care te-au ales te păstrează. Nimeni nu poate cumpăra locul tău în telefonul clientului: clientul alege farmacia.","q2":"Pot renunța?","a2":"Oricând, din linkul din email. Fără penalități. Revii la listarea gratuită.","q3":"Clienții plătesc ceva?","a3":"Nu. Pastil e gratuit pentru ei.","q4":"De ce m-ar alege un client?","a4":"Pentru că te știe. Nimic nu e preselectat: QR-ul de la casă îi propune farmacia ta, iar el confirmă.","end_h":"Vezi-ți farmacia în Pastil. 3 luni gratuit.","demo_name":"Farmacia Exemplu","ph_low":"Pastila de tensiune","ph_low_sub":"3 pastile · 3 zile rămase","ph_call":"Sună","ph_dir":"Traseu","ph_hours":"L-V 08-22, S 09-14","ph_notice":"Închis pe 25 decembrie","ph_today":"Azi","ph_pills":"Medicamente","ph_pharm":"Farmacie","lang_other":"EN","footer":"NISICO TECHNOLOGIES SRL. Pastil nu oferă sfaturi medicale.","ph_send":"Trimite lista","ph_addr":"Strada Exemplu 1, București","ph_msg":"Mesaj","ph_services":"Servicii","ph_counter":"Arată la ghișeu","ph_tobuy":"DE CUMPĂRAT","ph_settings":"Setări","then":"apoi","price_pending":"Salvezi un card (0 lei azi). Preț la cerere; nu plătești nimic până nu-l accepți.","states_label":"Ce vede clientul","st_remind":"Amintirea","st_pharm":"Farmacia","st_counter":"La ghișeu","cap_remind":"Când pastilele sunt pe terminate, farmacia lui apare în aplicație.","cap_pharm":"Farmacia ta, așa cum o vede clientul. Scrie numele și alege culoarea.","cap_counter":"La ghișeu, clientul îți arată lista. Fără rețete, fără date trimise.","ph_date":"Joi, 10 dec.","ph_symptoms":"Simptome","ph_timebuy":"E timpul să cumperi","ph_left":"3 pastile · 3 zile rămase","ph_alldone":"Gata pe azi!","ph_alldone_sub":"Ai luat toate medicamentele.","ph_list":"Lista de cumpărat","ph_show":"Arată acest ecran farmacistului","ph_ok":"Gata","pkg_h":"Ce primești","g_listed_find":"În lista de farmacii din Pastil: nume, adresă, program","g_brand":"Logo, nume și culoare pe ecranul clientului","g_ontime":"La timp: când i se termină pastilele, apare farmacia ta","g_kit_each":"QR și pagină pentru fiecare locație","chain_line":"Ai mai multe farmacii? O singură înscriere: QR, program și raport separat pentru fiecare locație.","chain_link":"Înscrie rețeaua","priv_phone_h":"Rămâne pe telefonul clientului","priv_p1":"Medicamentele și programul lui","priv_p2":"Farmacia pe care a ales-o","priv_p3":"Lista de cumpărat","priv_you_h":"Ce vezi tu","priv_y1":"Câte scanări a avut QR-ul tău","priv_y2":"De câte ori ai fost aleasă ca farmacie","priv_y3":"Câte atingeri pe Sună și Traseu","priv_note":"Doar totaluri lunare. Telefonul trimite un simplu „+1” pentru codul farmaciei, fără nume, medicamente sau ID de telefon.","q5":"Pot face reclamă la produse?","a5":"Nu. Pastil nu arată medicamente, oferte sau prețuri. Arăți cine ești: nume, logo, program, contact. Site-ul tău rămâne responsabilitatea ta.","privacy":"Confidențialitate","terms":"Termeni","ctr_h":"La tejghea: un cod, trei pași","ctr_offered":"Oferit gratuit de","ctr_card_h":"Pastilele tale, la timp.","ctr_scan":"Scanează și instalează gratuit","c1":"Dai cartonașul odată cu bonul","c1_say":"„Scanați codul și Pastil vă amintește de pastile.”","c2":"Clientul scanează QR-ul","c2_sub":"Pastil se instalează gratuit și îi propune farmacia ta. Pe iPhone, clientul scrie codul de pe cartonaș. Fără cont.","c3":"Confirmă farmacia","c3_ask":"Este farmacia ta?","c3_yes":"Da","c3_no":"Nu","g_qr_new":"QR cu numele tău: clientul scanează și i se propune farmacia ta","g_listed_page":"Apari când un client te caută în aplicație","c1_sub":"Sau îl lași la casă. Clientul (sau cineva din familie) scanează acasă, în liniște.","k_card":"Cartonaș A6","k_poster":"Afiș A5 + ușă","k_panel":"Raport lunar pe email","k_panel_scans":"Scanări","k_panel_picks":"Alegeri","k_panel_taps":"Apeluri","try_app":"Încearcă Pastil pe Google Play","who":"Publicat de NISICO TECHNOLOGIES SRL, CUI RO43922705, România. Independent de orice lanț sau distribuitor. Întrebări:","kit_tag":"CE PRIMEȘTI PE EMAIL","nokit":"Fără kit de tejghea. Apari doar când un client te caută în Pastil.","start_h":"Datele rămân private.","listed_q":"Vrei doar să fii găsit?","listed_row":"Listare gratuită: nume, adresă, program, Sună și Traseu, plus un afiș Pastil fără numele farmaciei.","listed_cta":"Listare gratuită","logo_btn":"+ Logo (opțional)","logo_note":"Logo-ul rămâne aici, în browser. Îl trimiți doar la înscriere, dacă vrei.","color_logo":"Culoarea din logo","cap_listed":"Listare gratuită: fără logo, culoare, site sau anunțuri.","c1_opt":"Opțional, o frază","qr_live":"Scanează acum cu un telefon Android: vezi Pastil în Google Play. Se folosește fără cont și fără număr de telefon.","og_title":"Pastil pentru farmacii: pacienții cronici revin","og_desc":"Clienții își aleg farmacia în Pastil și primesc amintiri când se termină pastilele. 3 luni gratuit, 0 lei azi.","og_badge":"3 luni gratuit · 0 lei azi","c_green":"Verde","c_red":"Roșu","c_blue":"Albastru","c_purple":"Mov","c_orange":"Portocaliu","ctr_code":"Cod farmacie:"},P={"_note":"Packages on nisico.eu/pastil/pharmacies/. Source of truth: apps/meds/design/offer/packages.json (prices approved by the owner 11 Dec 2026, #2703: RO Partner 599 RON/location/year excl. VAT). Show a price only once Pastil is live on Play in that country; until then priceOnRequest true (page: 3 months free, card saved, price on request). Founders: 3 months free, card at signup, no charge until the price is accepted, then locked 2 years.","trialMonths":3,"default":"partner","packages":[{"id":"listed","price":0,"branded":false,"card":false,"gets":["listed_find","calldir","listed_page"],"kit":false},{"id":"partner","price":null,"branded":true,"card":true,"gets":["qr_new","brand","ontime","notices","stats"],"kit":true},{"id":"chain","price":null,"branded":true,"card":false,"gets":["qr_new","brand","ontime","kit_each","stats_all"],"kit":true}],"priceOnRequest":true};
+const S={"title":"Pastil pentru farmacii: numele tău pe telefonul pacienților","desc":"Pastil le sună pacienților la fiecare doză și le arată farmacia ta când trebuie să cumpere din nou. Fondatori: 3 luni gratuit, 0 lei azi.","for":"pentru farmacii","cta":"Înscrie farmacia","h1":"Fii pe ecranul lor când e timpul să cumpere.","sub":"Pastil le sună pacienților la fiecare doză. Numele, logoul și culoarea farmaciei tale apar de fiecare dată când îl deschid.","trust_short":"0 lei azi. Prețul îl primești pe email; plătești doar dacă îl accepți.","try":"Vezi farmacia ta în Pastil","try_ph":"Numele farmaciei","color":"Culoare","pkg_listed":"Listare","pkg_listed_sub":"Clienții care te caută te găsesc","pkg_partner":"Partener","pkg_partner_sub":"Farmacia ta, în fața clientului","pkg_chain":"Lanț","g_calldir":"Sună și Traseu, dintr-o atingere","g_notices":"Anunțuri de program: sărbători, închideri","g_stats":"Raport lunar pe email: scanări, alegeri, apeluri","g_stats_all":"Un raport lunar pentru toate locațiile","faq_h":"Întrebări","q1":"Ce costă?","a1":"Partener: 3 luni gratuit, 0 lei azi. Salvezi un card; înainte de final primești prețul pe email, blocat 2 ani. Plătești doar dacă îl accepți. Dacă nu, treci pe listarea gratuită, iar clienții care te-au ales te păstrează. Nimeni nu poate cumpăra locul tău în telefonul clientului: clientul alege farmacia.","q2":"Pot renunța?","a2":"Oricând, din linkul din email. Fără penalități. Rămâi în listarea gratuită.","q3":"Clienții plătesc ceva?","a3":"Nu. Pastil e gratuit pentru ei.","q4":"De ce m-ar alege un client?","a4":"Pentru că te știe. Nimic nu e preselectat: QR-ul de la casă îi propune farmacia ta, iar el confirmă.","end_h":"Fii pe ecranul pacienților tăi. 3 luni gratuit.","demo_name":"Farmacia Exemplu","ph_call":"Sună","ph_dir":"Traseu","ph_hours":"L-V 08-22, S 09-14","ph_today":"Azi","ph_pills":"Medicamente","ph_pharm":"Farmacie","lang_other":"EN","footer":"NISICO TECHNOLOGIES SRL. Pastil nu oferă sfaturi medicale.","ph_addr":"Strada Exemplu 1, București","ph_msg":"Mesaj","ph_counter":"Arată la ghișeu","ph_settings":"Setări","states_label":"De la alarma zilnică la ghișeul tău","st_remind":"Amintirea","st_pharm":"Farmacia","st_counter":"Ghișeu","cap_remind":"Când pastilele sunt pe terminate, farmacia lui apare în aplicație.","cap_pharm":"Farmacia ta, așa cum o vede clientul. Scrie numele și alege culoarea.","cap_counter":"La ghișeu îți arată lista. Îl servești mai repede.","ph_date":"Joi, 10 dec.","ph_symptoms":"Simptome","ph_timebuy":"E timpul să cumperi","ph_alldone":"Gata pe azi!","ph_alldone_sub":"Ai luat toate medicamentele.","ph_list":"Lista de cumpărat","ph_show":"Arată acest ecran farmacistului","ph_ok":"Gata","pkg_h":"Ce primești","g_listed_find":"În lista de farmacii din Pastil: nume, adresă, program","g_brand":"Logo, nume și culoare pe ecranul clientului","g_ontime":"La timp: când i se termină pastilele, apare farmacia ta","g_kit_each":"QR și pagină pentru fiecare locație","chain_line":"Ai mai multe farmacii? O singură înscriere: QR, program și raport separat pentru fiecare locație.","chain_link":"Înscrie rețeaua","priv_phone_h":"Rămâne pe telefonul clientului","priv_p1":"Medicamentele și programul lui","priv_p2":"Farmacia pe care a ales-o","priv_p3":"Lista de cumpărat","priv_you_h":"Ce vezi tu","priv_y1":"Câte scanări a avut QR-ul tău","priv_y2":"De câte ori ai fost aleasă ca farmacie","priv_y3":"Câte atingeri pe Sună și Traseu","priv_note":"Doar totaluri lunare. Telefonul trimite un simplu „+1” pentru codul farmaciei, fără nume, medicamente sau ID de telefon.","q5":"Pot face reclamă la produse?","a5":"Nu. Pastil nu arată medicamente, oferte sau prețuri. Arăți cine ești: nume, logo, program, contact. Site-ul tău rămâne responsabilitatea ta.","privacy":"Confidențialitate","terms":"Termeni","ctr_offered":"Oferit gratuit de","ctr_card_h":"Pastilele tale, la timp.","ctr_scan":"Scanează și instalează gratuit","c1_say":"„Scanați codul și Pastil vă amintește de pastile.”","c3_ask":"Este farmacia ta?","c3_yes":"Da","c3_no":"Nu","g_qr_new":"QR cu numele tău: clientul scanează și i se propune farmacia ta","g_listed_page":"Apari când un client te caută în aplicație","k_card":"Cartonaș A6","k_poster":"Afiș A5 + ușă","k_panel":"Raport lunar pe email","k_panel_scans":"Scanări","k_panel_picks":"Alegeri","k_panel_taps":"Apeluri","try_app":"Încearcă Pastil pe Google Play","who":"Publicat de NISICO TECHNOLOGIES SRL, CUI RO43922705, România. Independent de orice lanț sau distribuitor. Întrebări:","kit_tag":"CE PRIMEȘTI PE EMAIL","nokit":"Fără kit de tejghea. Apari doar când un client te caută în Pastil.","start_h":"Datele rămân private.","listed_q":"Nu ești gata de Partener?","listed_row":"Listare gratuită: nume, adresă, program, Sună și Traseu.","listed_cta":"Listare gratuită","logo_btn":"+ Logo (opțional)","logo_note":"Logo-ul rămâne aici, în browser. Îl trimiți doar la înscriere, dacă vrei.","color_logo":"Culoarea din logo","cap_listed":"Listare gratuită: fără logo, culoare, site sau anunțuri.","c1_opt":"Opțional, o frază","qr_live":"Scanează acum cu un telefon Android: vezi Pastil în Google Play. Se folosește fără cont și fără număr de telefon.","og_title":"Pastil pentru farmacii: fii pe ecranul lor când e timpul să cumpere","og_desc":"Pastil sună la fiecare doză și le arată pacienților farmacia ta când se termină tratamentul. 3 luni gratuit.","og_badge":"3 luni gratuit · 0 lei azi","c_green":"Verde","c_red":"Roșu","c_blue":"Albastru","c_purple":"Mov","c_orange":"Portocaliu","cta_free":"Înscrie farmacia · 3 luni gratuit","st_open":"Pornire","st_alarm":"Alarma","st_buy":"Cumpără","cap_open":"La fiecare deschidere: numele și logoul farmaciei tale.","cap_alarm":"Pastil sună la ora dozei. Pacientul o bifează, iar Pastil vede când scade stocul.","cap_buy":"Când se termină, apare farmacia ta, cu Sună și Traseu.","ph_med":"Metformin 500 mg","ph_med2":"Atorvastatin 20 mg","ph_dose":"1 pastilă","ph_taken":"Am luat-o","ph_now":"Acum","qr_h":"QR-ul farmaciei tale, la casă.","qr_l1":"Clientul îl scanează. Pastil se instalează gratuit și îl întreabă: este farmacia ta?","qr_l2":"Pe iPhone, te alege din lista din aplicație.","qr_l3":"Primești pe email cartonașul și afișul, gata de printat.","off_h":"3 luni gratuit. 0 lei azi.","off_1":"Salvezi un card. Nu se încasează nimic.","off_2":"Înainte de final primești prețul pe email, blocat 2 ani.","off_3":"Plătești doar dacă îl accepți. Renunți oricând, dintr-un clic.","ben_h":"Ce câștigi","b1":"Numele, logoul și culoarea ta, la fiecare deschidere a aplicației","b2":"QR personalizat: pacienții tăi intră în Pastil cu farmacia ta","b3":"Când li se termină tratamentul, le apare farmacia ta","b4":"Vin cu lista gata făcută: îi servești mai repede","b5":"Raport lunar pe email: scanări, alegeri, apeluri","b6":"Pentru fondatori: îți facem logoul gratuit","chain_h":"Ai mai multe farmacii?","chain_p":"O singură înscriere: QR, program și raport separat pentru fiecare locație."};
 const $=(s)=>document.querySelector(s),$$=(s)=>[...document.querySelectorAll(s)];
-let pk=P.default,name="",color="#0b7a43";
+/* Visitor's language (owner, 11 Dec 2026): the country (time zone) or the browser language picks it on the first visit;
+   the EN/RO link is remembered. */
+try{const L=document.documentElement.lang,pick=localStorage.getItem("pastil-ph-lang"),nav=(navigator.language||"").slice(0,2).toLowerCase(),tz=Intl.DateTimeFormat().resolvedOptions().timeZone,want=pick||(tz==="Europe/Bucharest"||nav==="ro"?"ro":"en");
+ if(want!==L&&!new URLSearchParams(location.search).has("stay"))location.replace($(".lang").getAttribute("href")+location.search+location.hash);
+ $(".lang").addEventListener("click",()=>localStorage.setItem("pastil-ph-lang",$(".lang").getAttribute("hreflang")))}catch(e){}
+let name="",color="#0b7a43",logo="";
 const initials=(n)=>n.replace(/^(farmacia|pharmacy|apotheke|apteka|pharmacie)\s+/i,"").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase()||"FE";
 const lum=(h)=>{const n=parseInt(h.slice(1),16);const c=[n>>16,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
-const priceLine=(p)=>p.price===0?'<span class="free">'+S.price_free+'</span>':'<span class="free">'+S.trial+'</span>'+(p.price?S.then+" "+p.price+S.per_month:"<span>"+S.price_pending+"</span>");
-function joinHref(plan){const raw=$("[data-join]").getAttribute("href");if(raw.startsWith("mailto:")){const m=raw.split("?")[0];return m+"?subject="+encodeURIComponent("Pastil "+(S["pkg_"+(plan||pk)]||plan||pk)+(name.trim()?": "+name.trim():""))}const u=new URL(raw,location.href);u.search="";u.searchParams.set("plan",plan||pk);u.searchParams.set("lang",document.documentElement.lang);if(name.trim())u.searchParams.set("name",name.trim());return u.pathname+u.search}
-let logo="";
+function joinHref(plan){const raw=$("[data-join]").getAttribute("href");if(raw.startsWith("mailto:"))return raw;const u=new URL(raw,location.href);u.search="";u.searchParams.set("plan",plan||"partner");u.searchParams.set("lang",document.documentElement.lang);if(name.trim())u.searchParams.set("name",name.trim());return u.pathname+u.search}
 function setInitials(n){$$("[data-ini]").forEach(e=>{if(logo){e.innerHTML='<img alt="" src="'+logo+'">';e.classList.add("has")}else{e.textContent=initials(n);e.classList.remove("has")}})}
 function dominant(img){const c=document.createElement("canvas"),k=32;c.width=c.height=k;const x=c.getContext("2d");x.drawImage(img,0,0,k,k);const d=x.getImageData(0,0,k,k).data,b={};let best=null,bn=0;
  for(let i=0;i<d.length;i+=4){if(d[i+3]<200)continue;const r=d[i],g=d[i+1],bl=d[i+2],mx=Math.max(r,g,bl),mn=Math.min(r,g,bl);if(mx-mn<40||mx>235)continue;const key=(r>>5)+","+(g>>5)+","+(bl>>5);b[key]=(b[key]||0)+1;if(b[key]>bn){bn=b[key];best=[r,g,bl]}}
  return best?"#"+best.map(v=>v.toString(16).padStart(2,"0")).join(""):null}
 $("#lg").onchange=(e)=>{const f=e.target.files&&e.target.files[0];if(!f||!/^image\//.test(f.type)||f.size>5e6)return;if(logo)URL.revokeObjectURL(logo);logo=URL.createObjectURL(f);$(".lg-note").hidden=false;const im=new Image();im.onload=()=>{const c=dominant(im),sb=$("#sw-logo");if(c){sb.hidden=false;sb.style.background=c;sb.dataset.c=c;sb.click()}else paint()};im.src=logo};
 function paint(){
- const n=name.trim()||S.demo_name,r=document.documentElement.style,p=P.packages.find(x=>x.id===pk);
+ const n=name.trim()||S.demo_name,r=document.documentElement.style;
  r.setProperty("--brand",color);r.setProperty("--on",lum(color)>.45?"#10254a":"#fff");
  $$("[data-nm]").forEach(e=>e.textContent=n);setInitials(n);
- $$("[data-code]").forEach(e=>e.textContent=n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/^(farmacia|pharmacy)\s+/i,"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,10)||"EXEMPLU");
- $("#screen").classList.toggle("plain",!p.branded);
- $("#hero-price").innerHTML=$("#sb-price").innerHTML=priceLine(p);
- $$(".pkt button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===pk));
- if(!p.branded)$("#caption").textContent=S.cap_listed;
  $$("[data-join]").forEach(a=>a.href=joinHref(a.dataset.plan));
- 
 }
+/* The four moments play on their own until the visitor taps one (not with reduced motion). */
+const order=["open","alarm","buy","counter"];let auto=!matchMedia("(prefers-reduced-motion: reduce)").matches,timer=0;
 function show(v){$$(".view").forEach(e=>e.classList.toggle("on",e.dataset.v===v));$$(".states button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));$("#caption").textContent=S["cap_"+v]}
-$$(".states button").forEach(b=>b.onclick=()=>{show(b.dataset.v);paint()});
-$$(".pkt button").forEach(b=>b.onclick=()=>{pk=b.dataset.p;show($(".states [aria-selected=true]").dataset.v);paint()});
-$("#nm").oninput=(e)=>{name=e.target.value;paint()};
+function tick(){if(!auto)return;const cur=$(".states [aria-selected=true]").dataset.v;show(order[(order.indexOf(cur)+1)%order.length]);timer=setTimeout(tick,3200)}
+if(auto)timer=setTimeout(tick,3200);
+$$(".states button").forEach(b=>b.onclick=()=>{auto=false;clearTimeout(timer);show(b.dataset.v)});
+$("#nm").oninput=(e)=>{name=e.target.value;if(auto){auto=false;clearTimeout(timer);show("open")}paint()};
 $$(".sw button").forEach(b=>b.onclick=()=>{color=b.dataset.c;$$(".sw button").forEach(x=>x.setAttribute("aria-pressed",x===b));paint()});
-$$(".pk [data-price]").forEach(e=>e.innerHTML=priceLine(P.packages.find(x=>x.id===e.dataset.price)));
 paint();
 addEventListener("scroll",()=>$("header.top").classList.toggle("scrolled",scrollY>8),{passive:true});
-const buy=$(".hero .buy"),end=$(".end"),sb=$("#sbar");let seen={buy:true,end:false};
-const so=new IntersectionObserver(es=>{es.forEach(e=>{seen[e.target===end?"end":"buy"]=e.isIntersecting});const past=buy.getBoundingClientRect().bottom<0;sb.classList.toggle("on",past&&!seen.end&&!seen.buy&&document.activeElement!==$("#nm"))});
-so.observe(buy);so.observe(end);
+/* Sticky button (owner, 11 Dec): always there once the hero button is out of view, except while typing the name. */
+const buy=$(".hero .buy"),sb=$("#sbar");
+const so=new IntersectionObserver(([e])=>sb.classList.toggle("on",!e.isIntersecting&&e.boundingClientRect.top<0));so.observe(buy);
+$("#nm").addEventListener("focus",()=>sb.classList.add("typing"));$("#nm").addEventListener("blur",()=>sb.classList.remove("typing"));
 }
 </script>
 </body>

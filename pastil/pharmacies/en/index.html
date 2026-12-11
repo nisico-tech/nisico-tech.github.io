@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pastil for pharmacies: your pharmacy, in your customers' app</title>
-<meta name="description" content="Customers pick their pharmacy in Pastil. When their medicines run low, Pastil shows the pharmacy they picked. 3 months free, no contract.">
+<title>Pastil for pharmacies: your name on your patients' phones</title>
+<meta name="description" content="Pastil rings patients at every dose and shows your pharmacy when it is time to buy again. Founders: 3 months free, 0 today.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#2f6dae">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Pastil for pharmacies: regular patients come back">
-<meta property="og:description" content="Customers pick their pharmacy in Pastil and get reminded when their pills run low. 3 months free, nothing to pay today.">
+<meta property="og:title" content="Pastil for pharmacies: be on their screen when it's time to buy">
+<meta property="og:description" content="Pastil rings at every dose and shows patients your pharmacy when they run low. 3 months free.">
 <meta property="og:url" content="https://nisico.eu/pastil/pharmacies/en/">
 <meta property="og:image" content="https://nisico.eu/pastil/pharmacies/assets/og-en.png">
 <meta property="og:image:width" content="1200">
@@ -231,6 +231,30 @@ footer{color:var(--muted);font-size:.88rem;padding:0 0 2.5rem;display:flex;gap:1
  footer{padding-bottom:5rem}
 }
 @media (max-width:860px){.logo-btn{display:none!important}}
+/* 11 Dec 2026 owner feedback round: splash, alarm, offer, benefits, chain, sticky */
+button,a,summary{-webkit-tap-highlight-color:transparent}
+.ph-splash{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:0 18px}
+.ph-splash img{width:64px;height:64px;border-radius:16px}
+.ph-splash small{color:#55657e;font-size:11px;margin-top:14px}
+.ph-splash b{font-size:17px;font-weight:800;line-height:1.15}
+.ph-logo.xl{width:64px;height:64px;border-radius:18px;font-size:22px}
+.ph-alarm{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#2f6dae;color:#fff;margin:8px;border-radius:28px;text-align:center}
+.ph-ring{width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;margin-bottom:10px}
+.ph-alarm em{font-style:normal;font-size:34px;font-weight:800;letter-spacing:-.02em}
+.ph-alarm b{font-size:18px}.ph-alarm small{font-size:13px;opacity:.85}
+.ph-take{margin-top:22px;background:#fff;color:#10254a;border-radius:99px;padding:11px 28px;font-weight:800;font-size:13px}
+.ph-banner .ph-card{margin-top:6px;padding:9px}
+.jh{margin:0;font-weight:800;font-size:1.1rem;text-align:center}
+.qlines{list-style:none;margin:0;padding:0;display:grid;gap:1.2rem;font-size:1.05rem}
+.qlines li{color:var(--muted)}.qlines li b{display:block;color:var(--ink);font-size:1.15rem;line-height:1.35}
+.offer{background:var(--card);border:1.5px solid var(--blue);border-radius:28px;padding:2rem 1.6rem;box-shadow:0 12px 30px rgba(47,109,174,.12);max-width:44rem}
+.offer h2{margin-bottom:1rem}.offer ul{margin:0 0 1.5rem;padding-left:1.2rem;display:grid;gap:.5rem}
+.bens{max-width:44rem;font-size:1.08rem}
+.chainbox{background:var(--ink);color:#fff;border-radius:24px;padding:1.6rem;margin-top:1.5rem;max-width:44rem}
+.chainbox h3{margin:0 0 .4rem;font-size:1.35rem}.chainbox p{margin:0 0 1rem;color:#c9d5e8}
+.alt{margin:0 0 2rem}
+.sbar .btn{flex:1}
+.sbar.typing{transform:translateY(120%)!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -245,8 +269,8 @@ footer{color:var(--muted);font-size:.88rem;padding:0 0 2.5rem;display:flex;gap:1
 <main class="wrap">
 <section class="hero">
  <div class="copy">
-  <h1>Your regular patients come back to you.</h1>
-  <p class="lead">Pastil reminds them when their pills run low and shows the pharmacy they picked: you.</p>
+  <h1>Be on their screen when it's time to buy again.</h1>
+  <p class="lead">Pastil rings patients at every dose. Your pharmacy's name, logo and colour appear every time they open it.</p>
  </div>
  <div class="try">
   <label for="nm">See your pharmacy in Pastil</label>
@@ -260,39 +284,36 @@ footer{color:var(--muted);font-size:.88rem;padding:0 0 2.5rem;display:flex;gap:1
    <button style="background:#d9661f" data-c="#d9661f" aria-pressed="false" aria-label="Orange"></button>
    <button id="sw-logo" hidden aria-pressed="false" aria-label="Colour from your logo" title="Colour from your logo"></button>
   </div>
-  <div class="pkt" role="group" aria-label="What you get"><button data-p="partner" aria-pressed="true">Partner</button><button data-p="listed" aria-pressed="false">Free listing</button></div>
  </div>
  <div class="buy">
-  <p class="price" id="hero-price"></p>
-  <a class="btn" href="/pastil/pharmacies/join/" data-join>Join</a>
-  <p class="micro">5 minutes. The kit arrives by email, ready to print.</p>
+  <a class="btn" href="/pastil/pharmacies/join/" data-join>Sign up your pharmacy · 3 months free</a>
+  <p class="micro">0 today. We email you the price; you pay only if you accept it.</p>
  </div>
  <div class="stage">
-  <div class="states" role="tablist" aria-label="What the customer sees">
-   <button role="tab" data-v="remind" aria-selected="false">Reminder</button>
-   <button role="tab" data-v="pharm" aria-selected="true">Pharmacy</button>
-   <button role="tab" data-v="counter" aria-selected="false">At the counter</button>
+  <p class="jh">From the daily alarm to your counter</p>
+  <div class="states" role="tablist" aria-label="From the daily alarm to your counter">
+   <button role="tab" data-v="open" aria-selected="true">Opening</button>
+   <button role="tab" data-v="alarm" aria-selected="false">Alarm</button>
+   <button role="tab" data-v="buy" aria-selected="false">Buy</button>
+   <button role="tab" data-v="counter" aria-selected="false">Counter</button>
   </div>
   <div class="phone" aria-hidden="true"><div class="screen" id="screen">
-   <div class="view" data-v="remind">
+   <div class="view on" data-v="open">
     <div class="ph-status"><span>9:41</span><span>5G</span></div>
-    <div class="ph-title"><b>Thu, 10 Dec</b><span>Symptoms</span></div>
-    <div class="ph-banner"><b>Time to buy</b><p><strong>Blood pressure pill</strong>: 3 pills · 3 days left</p>
-     <div class="ph-chip"><span class="ph-logo s" data-ini>FE</span><span data-nm>Example Pharmacy</span><span style="color:#55657e;font-weight:600">· Mon-Fri 8-22, Sat 9-14</span></div></div>
+    <div class="ph-splash"><img src="../assets/pastil-512.png" alt="" width="64" height="64"><small>Offered free by</small><div class="ph-logo xl" data-ini>FE</div><b data-nm>Example Pharmacy</b></div>
+   </div>
+   <div class="view" data-v="alarm">
+    <div class="ph-status"><span>8:00</span><span>5G</span></div>
+    <div class="ph-alarm"><span class="ph-ring"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><em>08:00</em><b>Metformin 500 mg</b><small>1 tablet</small><span class="ph-take">Taken</span></div>
+   </div>
+   <div class="view" data-v="buy">
+    <div class="ph-status"><span>9:41</span><span>5G</span></div>
+    <div class="ph-title"><b>Thu, 10 Dec</b></div>
+    <div class="ph-banner"><b>Time to buy</b><p><strong>Metformin 500 mg</strong></p>
+     <div class="ph-card"><div class="ph-id"><div class="ph-logo" data-ini>FE</div><div><div class="ph-name" data-nm>Example Pharmacy</div><div class="ph-addr">1 Example Street, Bucharest<br>Mon-Fri 8-22, Sat 9-14</div></div></div>
+      <div class="ph-chips"><span>Call</span><span>Message</span><span>Directions</span></div></div></div>
     <div class="ph-done"><i><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><b>All done today!</b><small>You took all your medicines.</small></div>
     <div class="ph-nav"><span class="on"><i></i>Today</span><span><i></i>Medicines</span><span><i></i>Pharmacy</span><span><i></i>Settings</span></div>
-   </div>
-   <div class="view on" data-v="pharm">
-    <div class="ph-status"><span>9:41</span><span>5G</span></div>
-    <div class="ph-title"><b>Pharmacy</b><span>Send list</span></div>
-    <div class="ph-body">
-     <div class="ph-card"><div class="ph-id"><div class="ph-logo" data-ini>FE</div><div><div class="ph-name" data-nm>Example Pharmacy</div><div class="ph-addr">1 Example Street, Bucharest<br>Mon-Fri 8-22, Sat 9-14</div></div></div>
-      <div class="ph-chips"><span>Call</span><span class="br">Message</span><span>Directions</span><span class="br">Services</span><span>Show at counter</span></div></div>
-     <div class="ph-note br">Closed on 25 December</div>
-     <div class="ph-sec">TO BUY</div>
-     <div class="ph-card ph-low"><b>Blood pressure pill</b><small>3 pills · 3 days left</small></div>
-    </div>
-    <div class="ph-nav"><span><i></i>Today</span><span><i></i>Medicines</span><span class="on"><i></i>Pharmacy</span><span><i></i>Settings</span></div>
    </div>
    <div class="view" data-v="counter">
     <div class="ph-status"><span>9:41</span><span>5G</span></div>
@@ -300,17 +321,18 @@ footer{color:var(--muted);font-size:.88rem;padding:0 0 2.5rem;display:flex;gap:1
     <div class="ph-body">
      <div class="ph-id"><div class="ph-logo" data-ini>FE</div><div><div class="ph-name" data-nm>Example Pharmacy</div><div class="ph-addr">1 Example Street, Bucharest</div></div></div>
      <p class="ph-hint">Show this screen to the pharmacist</p>
-     <div class="ph-big"><b>Blood pressure pill</b><small>3 pills · 3 days left</small></div>
+     <div class="ph-big"><b>Metformin 500 mg</b></div>
+     <div class="ph-big"><b>Atorvastatin 20 mg</b></div>
     </div>
     <div class="ph-gata">Done</div>
    </div>
   </div></div>
-  <p class="caption" id="caption">Your pharmacy, as the customer sees it. Type the name, pick a colour.</p>
+  <p class="caption" id="caption">Every time they open it: your pharmacy's name and logo.</p>
  </div>
 </section>
 
 <section id="counter">
- <h2>At the counter: one code, three steps</h2>
+ <h2>Your pharmacy's QR, at the till.</h2>
  <div class="ctr">
   <div class="qcard">
    <div class="qb"><img src="../assets/pastil-512.png" alt="" width="34" height="34">Pastil</div>
@@ -318,24 +340,28 @@ footer{color:var(--muted);font-size:.88rem;padding:0 0 2.5rem;display:flex;gap:1
    <p class="big">Your pills, on time.</p>
    <div class="qr" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h33v33H0z"/><path stroke="#10254a" d="M0 0.5h7m1 0h1m2 0h1m1 0h1m3 0h5m1 0h1m2 0h7M0 1.5h1m5 0h1m1 0h1m1 0h2m1 0h1m2 0h2m4 0h2m2 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m3 0h1m1 0h1m5 0h1m3 0h3m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h3m3 0h2m1 0h1m5 0h2m1 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m2 0h1m2 0h3m4 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m2 0h2m3 0h1m2 0h5m2 0h1m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h1m2 0h1m3 0h1m1 0h4m1 0h2M0 8.5h1m1 0h2m1 0h3m2 0h1m3 0h1m1 0h4m1 0h1m1 0h1m2 0h1m2 0h1m1 0h2M1 9.5h1m1 0h3m1 0h2m1 0h1m1 0h1m3 0h1m1 0h3m2 0h2m1 0h2m1 0h4M1 10.5h2m2 0h3m1 0h1m2 0h1m1 0h1m5 0h1m1 0h3m1 0h4m1 0h2M2 11.5h1m1 0h1m4 0h1m2 0h5m1 0h1m1 0h1m6 0h1m1 0h1m1 0h1M2 12.5h1m2 0h2m4 0h1m3 0h3m1 0h2m1 0h4m1 0h3M2 13.5h4m2 0h1m1 0h4m1 0h2m2 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1M2 14.5h3m1 0h2m3 0h2m1 0h1m1 0h1m1 0h4m2 0h1m1 0h1m1 0h3M1 15.5h2m4 0h1m1 0h1m1 0h2m1 0h3m4 0h3m1 0h2m3 0h1M5 16.5h5m3 0h1m2 0h1m2 0h4m1 0h3m1 0h3M2 17.5h1m2 0h1m1 0h2m1 0h1m1 0h4m1 0h1m4 0h3m1 0h1m1 0h2m2 0h1M2 18.5h5m1 0h2m2 0h1m1 0h4m2 0h3m3 0h3m1 0h2M0 19.5h1m1 0h1m1 0h2m2 0h1m1 0h1m4 0h4m3 0h2m1 0h2m1 0h1m3 0h1M1 20.5h3m1 0h3m4 0h1m2 0h3m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3M0 21.5h3m6 0h2m3 0h1m1 0h5m1 0h3m1 0h1m2 0h1m2 0h1M2 22.5h2m1 0h3m1 0h3m2 0h1m1 0h1m1 0h1m1 0h5m1 0h2m2 0h3M1 23.5h1m2 0h1m2 0h7m4 0h1m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1M0 24.5h1m2 0h1m2 0h2m1 0h2m4 0h1m1 0h1m1 0h1m2 0h1m1 0h5m2 0h2M8 25.5h2m1 0h3m1 0h2m1 0h2m3 0h2m3 0h2m1 0h1M0 26.5h7m1 0h1m1 0h2m2 0h1m1 0h4m3 0h2m1 0h1m1 0h1M0 27.5h1m5 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h5m3 0h4M0 28.5h1m1 0h3m1 0h1m2 0h5m4 0h4m1 0h6m1 0h1m1 0h1M0 29.5h1m1 0h3m1 0h1m1 0h1m2 0h1m3 0h1m4 0h1m1 0h1m4 0h1m1 0h1m2 0h1M0 30.5h1m1 0h3m1 0h1m1 0h2m1 0h8m3 0h2m2 0h2m2 0h1M0 31.5h1m5 0h1m4 0h1m4 0h4m2 0h1m1 0h2m1 0h2m3 0h1M0 32.5h7m1 0h1m2 0h2m2 0h1m1 0h2m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1"/></svg>
 Scan and install for free</div>
-   <p class="qcode">Pharmacy code: <b data-code>EXEMPLU</b></p>
    <p class="qlive">Scan it now with an Android phone: see Pastil on Google Play. It works with no account and no phone number.</p>
   </div>
-  <ol class="csteps">
-   <li><span class="n">1</span><div><b>Hand the card over with the receipt</b><small>Or leave it at the till. The customer (or a family member) scans later, at home.</small><span class="quote"><small>Optional, one line</small>“Scan this and Pastil reminds you of your pills.”</span></div></li>
-   <li><span class="n">2</span><div><b>The customer scans the QR</b><small>Pastil installs for free and suggests your pharmacy. On iPhone the customer types the code from the card. No account.</small></div></li>
-   <li><span class="n">3</span><div><b>Confirms the pharmacy</b><span class="ask"><span><span data-nm>Example Pharmacy</span>. Is this your pharmacy?</span><i>Yes</i><u>No</u></span></div></li>
-  </ol>
+  <ul class="qlines">
+   <li><b>The customer scans it. Pastil installs free and asks: is this your pharmacy?</b><span class="ask"><span><span data-nm>Example Pharmacy</span>. Is this your pharmacy?</span><i>Yes</i><u>No</u></span></li>
+   <li>On iPhone, they pick you from the list in the app.</li>
+   <li>The counter card and poster come by email, ready to print.<span class="quote"><small>Optional, one line</small>“Scan this and Pastil reminds you of your pills.”</span></li>
+  </ul>
+ </div>
+</section>
+
+<section id="offer">
+ <div class="offer">
+  <h2>3 months free. 0 today.</h2>
+  <ul><li>You save a card. Nothing is charged.</li><li>Before the end we email you the price, locked for 2 years.</li><li>You pay only if you accept it. Leave anytime, in one click.</li></ul>
+  <a class="btn" href="/pastil/pharmacies/join/" data-join>Sign up your pharmacy · 3 months free</a>
  </div>
 </section>
 
 <section id="packages">
  <h2>What you get</h2>
- <div class="pks"><div class="pk rec" data-id="partner"><div class="pk-in"><div><h3>Partner</h3><p class="sub">Your pharmacy, in front of the customer</p><p class="price" data-price="partner"></p><ul class="gets"><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>QR with your name: the customer scans and is offered your pharmacy</span></li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Logo, name and colour on the customer's screen</span></li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>On time: when their pills run low, your pharmacy shows up</span></li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Opening-hours notices: holidays, closures</span></li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Monthly email report: scans, picks, calls</span></li></ul></div><div class="pkit" aria-label="WHAT YOU GET BY EMAIL"><span class="ktag">WHAT YOU GET BY EMAIL</span><figure><div class="mini-card" aria-hidden="true"><b>Pastil</b><small data-nm>Example Pharmacy</small><i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h33v33H0z"/><path stroke="#10254a" d="M0 0.5h7m1 0h1m2 0h1m1 0h1m3 0h5m1 0h1m2 0h7M0 1.5h1m5 0h1m1 0h1m1 0h2m1 0h1m2 0h2m4 0h2m2 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m3 0h1m1 0h1m5 0h1m3 0h3m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h3m3 0h2m1 0h1m5 0h2m1 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m2 0h1m2 0h3m4 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m2 0h2m3 0h1m2 0h5m2 0h1m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h1m2 0h1m3 0h1m1 0h4m1 0h2M0 8.5h1m1 0h2m1 0h3m2 0h1m3 0h1m1 0h4m1 0h1m1 0h1m2 0h1m2 0h1m1 0h2M1 9.5h1m1 0h3m1 0h2m1 0h1m1 0h1m3 0h1m1 0h3m2 0h2m1 0h2m1 0h4M1 10.5h2m2 0h3m1 0h1m2 0h1m1 0h1m5 0h1m1 0h3m1 0h4m1 0h2M2 11.5h1m1 0h1m4 0h1m2 0h5m1 0h1m1 0h1m6 0h1m1 0h1m1 0h1M2 12.5h1m2 0h2m4 0h1m3 0h3m1 0h2m1 0h4m1 0h3M2 13.5h4m2 0h1m1 0h4m1 0h2m2 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1M2 14.5h3m1 0h2m3 0h2m1 0h1m1 0h1m1 0h4m2 0h1m1 0h1m1 0h3M1 15.5h2m4 0h1m1 0h1m1 0h2m1 0h3m4 0h3m1 0h2m3 0h1M5 16.5h5m3 0h1m2 0h1m2 0h4m1 0h3m1 0h3M2 17.5h1m2 0h1m1 0h2m1 0h1m1 0h4m1 0h1m4 0h3m1 0h1m1 0h2m2 0h1M2 18.5h5m1 0h2m2 0h1m1 0h4m2 0h3m3 0h3m1 0h2M0 19.5h1m1 0h1m1 0h2m2 0h1m1 0h1m4 0h4m3 0h2m1 0h2m1 0h1m3 0h1M1 20.5h3m1 0h3m4 0h1m2 0h3m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3M0 21.5h3m6 0h2m3 0h1m1 0h5m1 0h3m1 0h1m2 0h1m2 0h1M2 22.5h2m1 0h3m1 0h3m2 0h1m1 0h1m1 0h1m1 0h5m1 0h2m2 0h3M1 23.5h1m2 0h1m2 0h7m4 0h1m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1M0 24.5h1m2 0h1m2 0h2m1 0h2m4 0h1m1 0h1m1 0h1m2 0h1m1 0h5m2 0h2M8 25.5h2m1 0h3m1 0h2m1 0h2m3 0h2m3 0h2m1 0h1M0 26.5h7m1 0h1m1 0h2m2 0h1m1 0h4m3 0h2m1 0h1m1 0h1M0 27.5h1m5 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h5m3 0h4M0 28.5h1m1 0h3m1 0h1m2 0h5m4 0h4m1 0h6m1 0h1m1 0h1M0 29.5h1m1 0h3m1 0h1m1 0h1m2 0h1m3 0h1m4 0h1m1 0h1m4 0h1m1 0h1m2 0h1M0 30.5h1m1 0h3m1 0h1m1 0h2m1 0h8m3 0h2m2 0h2m2 0h1M0 31.5h1m5 0h1m4 0h1m4 0h4m2 0h1m1 0h2m1 0h2m3 0h1M0 32.5h7m1 0h1m2 0h2m2 0h1m1 0h2m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1"/></svg>
-</i></div>A6 card</figure><figure><div class="mini-poster" aria-hidden="true"><b>Your pills, on time.</b><i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h33v33H0z"/><path stroke="#10254a" d="M0 0.5h7m1 0h1m2 0h1m1 0h1m3 0h5m1 0h1m2 0h7M0 1.5h1m5 0h1m1 0h1m1 0h2m1 0h1m2 0h2m4 0h2m2 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m3 0h1m1 0h1m5 0h1m3 0h3m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h3m3 0h2m1 0h1m5 0h2m1 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m2 0h1m2 0h3m4 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m2 0h2m3 0h1m2 0h5m2 0h1m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h1m2 0h1m3 0h1m1 0h4m1 0h2M0 8.5h1m1 0h2m1 0h3m2 0h1m3 0h1m1 0h4m1 0h1m1 0h1m2 0h1m2 0h1m1 0h2M1 9.5h1m1 0h3m1 0h2m1 0h1m1 0h1m3 0h1m1 0h3m2 0h2m1 0h2m1 0h4M1 10.5h2m2 0h3m1 0h1m2 0h1m1 0h1m5 0h1m1 0h3m1 0h4m1 0h2M2 11.5h1m1 0h1m4 0h1m2 0h5m1 0h1m1 0h1m6 0h1m1 0h1m1 0h1M2 12.5h1m2 0h2m4 0h1m3 0h3m1 0h2m1 0h4m1 0h3M2 13.5h4m2 0h1m1 0h4m1 0h2m2 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1M2 14.5h3m1 0h2m3 0h2m1 0h1m1 0h1m1 0h4m2 0h1m1 0h1m1 0h3M1 15.5h2m4 0h1m1 0h1m1 0h2m1 0h3m4 0h3m1 0h2m3 0h1M5 16.5h5m3 0h1m2 0h1m2 0h4m1 0h3m1 0h3M2 17.5h1m2 0h1m1 0h2m1 0h1m1 0h4m1 0h1m4 0h3m1 0h1m1 0h2m2 0h1M2 18.5h5m1 0h2m2 0h1m1 0h4m2 0h3m3 0h3m1 0h2M0 19.5h1m1 0h1m1 0h2m2 0h1m1 0h1m4 0h4m3 0h2m1 0h2m1 0h1m3 0h1M1 20.5h3m1 0h3m4 0h1m2 0h3m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3M0 21.5h3m6 0h2m3 0h1m1 0h5m1 0h3m1 0h1m2 0h1m2 0h1M2 22.5h2m1 0h3m1 0h3m2 0h1m1 0h1m1 0h1m1 0h5m1 0h2m2 0h3M1 23.5h1m2 0h1m2 0h7m4 0h1m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1M0 24.5h1m2 0h1m2 0h2m1 0h2m4 0h1m1 0h1m1 0h1m2 0h1m1 0h5m2 0h2M8 25.5h2m1 0h3m1 0h2m1 0h2m3 0h2m3 0h2m1 0h1M0 26.5h7m1 0h1m1 0h2m2 0h1m1 0h4m3 0h2m1 0h1m1 0h1M0 27.5h1m5 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h5m3 0h4M0 28.5h1m1 0h3m1 0h1m2 0h5m4 0h4m1 0h6m1 0h1m1 0h1M0 29.5h1m1 0h3m1 0h1m1 0h1m2 0h1m3 0h1m4 0h1m1 0h1m4 0h1m1 0h1m2 0h1M0 30.5h1m1 0h3m1 0h1m1 0h2m1 0h8m3 0h2m2 0h2m2 0h1M0 31.5h1m5 0h1m4 0h1m4 0h4m2 0h1m1 0h2m1 0h2m3 0h1M0 32.5h7m1 0h1m2 0h2m2 0h1m1 0h2m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1"/></svg>
-</i></div>A5 poster + door</figure><figure><div class="mini-panel" aria-hidden="true"><span>Scans<i style="--w:80%"></i></span><span>Picks<i style="--w:55%"></i></span><span>Calls<i style="--w:35%"></i></span></div>Monthly email report</figure></div></div><div class="acts"><a class="btn" href="/pastil/pharmacies/join/" data-join data-plan="partner">Join</a></div></div></div>
- <p class="chain">More than one pharmacy? One signup: a separate QR, hours and report for each location. <a href="/pastil/pharmacies/join/" data-join data-plan="chain">Sign up your chain</a></p>
- <div class="alt"><p><b>Just want to be found?</b> Free listing: name, address, hours, Call and Directions, plus a Pastil poster without your name.</p><a class="btn ghost sm" href="/pastil/pharmacies/join/" data-join data-plan="listed">Free listing</a></div>
+ <ul class="gets bens"><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your name, logo and colour every time they open the app</span></li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Personal QR: your patients join Pastil with your pharmacy</span></li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>When their medicine runs low, your pharmacy appears</span></li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>They arrive with a ready list: you serve them faster</span></li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Monthly email report: scans, times chosen, calls</span></li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>For founders: we make your logo, free</span></li></ul>
+ <div class="chainbox"><h3>More than one pharmacy?</h3><p>One signup: a QR, hours and report for each location.</p><a class="btn ghost sm" href="/pastil/pharmacies/join/" data-join data-plan="chain">Sign up your chain</a></div>
 </section>
 
 <section id="start">
@@ -360,52 +386,53 @@ Scan and install for free</div>
 </section>
 
 <div class="end">
- <h2>See your pharmacy in Pastil. 3 months free.</h2>
- <a class="btn" href="/pastil/pharmacies/join/" data-join>Join</a>
- <p class="micro">5 minutes. The kit arrives by email, ready to print.</p>
+ <h2>Be on your patients' screens. 3 months free.</h2>
+ <a class="btn" href="/pastil/pharmacies/join/" data-join>Sign up your pharmacy · 3 months free</a>
+ <p class="micro">0 today. We email you the price; you pay only if you accept it.</p>
 </div>
-<div class="sbar" id="sbar" aria-hidden="true"><span id="sb-price"></span><a class="btn sm" href="/pastil/pharmacies/join/" data-join tabindex="-1">Join</a></div>
+<div class="alt"><p><b>Not ready for Partner?</b> Free listing: name, address, hours, Call and Directions.</p><a class="btn ghost sm" href="/pastil/pharmacies/join/" data-join data-plan="listed">Free listing</a></div>
+<div class="sbar" id="sbar" aria-hidden="true"><a class="btn" href="/pastil/pharmacies/join/" data-join tabindex="-1">Sign up your pharmacy · 3 months free</a></div>
 <footer><span>NISICO TECHNOLOGIES SRL. Pastil gives no medical advice.</span><a href="/meds/privacy.html">Privacy</a><a href="/meds/terms.html">Terms</a></footer>
 </main>
 
 <script>
 {
-const S={"title":"Pastil for pharmacies: your pharmacy, in your customers' app","desc":"Customers pick their pharmacy in Pastil. When their medicines run low, Pastil shows the pharmacy they picked. 3 months free, no contract.","for":"for pharmacies","cta":"Join","h1":"Your regular patients come back to you.","sub":"Pastil reminds them when their pills run low and shows the pharmacy they picked: you.","trial":"3 months free","trust_short":"5 minutes. The kit arrives by email, ready to print.","try":"See your pharmacy in Pastil","try_ph":"Pharmacy name","color":"Colour","pkg_listed":"Listed","pkg_listed_sub":"Customers who look for you find you","pkg_partner":"Partner","pkg_partner_sub":"Your pharmacy, in front of the customer","pkg_chain":"Chain","price_free":"Free","per_month":" / location / year, excl. VAT","g_calldir":"Call and Directions in one tap","g_notices":"Opening-hours notices: holidays, closures","g_stats":"Monthly email report: scans, picks, calls","g_stats_all":"One monthly report for every location","faq_h":"Questions","q1":"What does it cost?","a1":"Listed is free, no card. Partner: 3 months free; you save a card, but pay nothing until you accept the price. The price is on request and you get it by email before the free period ends. Once accepted, the price stays locked for 2 years. If you do not accept it, you move to the free listing and customers who picked you keep you. Nobody can buy your place on the customer's phone: the customer picks the pharmacy.","q2":"Can I leave?","a2":"Anytime, from the email link. No penalty. You go back to the free listing.","q3":"Do customers pay anything?","a3":"No. Pastil is free for them.","q4":"Why would a customer pick me?","a4":"Because they know you. Nothing is pre-selected: the QR at your till suggests your pharmacy and the customer confirms.","end_h":"See your pharmacy in Pastil. 3 months free.","demo_name":"Example Pharmacy","ph_low":"Blood pressure pill","ph_low_sub":"3 pills · 3 days left","ph_call":"Call","ph_dir":"Directions","ph_hours":"Mon-Fri 8-22, Sat 9-14","ph_notice":"Closed on 25 December","ph_today":"Today","ph_pills":"Medicines","ph_pharm":"Pharmacy","lang_other":"RO","footer":"NISICO TECHNOLOGIES SRL. Pastil gives no medical advice.","ph_send":"Send list","ph_addr":"1 Example Street, Bucharest","ph_msg":"Message","ph_services":"Services","ph_counter":"Show at counter","ph_tobuy":"TO BUY","ph_settings":"Settings","then":"then","price_pending":"You save a card (0 today). Price on request; you pay nothing until you accept it.","states_label":"What the customer sees","st_remind":"Reminder","st_pharm":"Pharmacy","st_counter":"At the counter","cap_remind":"When their pills run low, their pharmacy shows up in the app.","cap_pharm":"Your pharmacy, as the customer sees it. Type the name, pick a colour.","cap_counter":"At the counter, the customer shows you the list. No prescriptions, nothing sent.","ph_date":"Thu, 10 Dec","ph_symptoms":"Symptoms","ph_timebuy":"Time to buy","ph_left":"3 pills · 3 days left","ph_alldone":"All done today!","ph_alldone_sub":"You took all your medicines.","ph_list":"Shopping list","ph_show":"Show this screen to the pharmacist","ph_ok":"Done","pkg_h":"What you get","g_listed_find":"In Pastil's pharmacy list: name, address, hours","g_brand":"Logo, name and colour on the customer's screen","g_ontime":"On time: when their pills run low, your pharmacy shows up","g_kit_each":"QR and page for every location","chain_line":"More than one pharmacy? One signup: a separate QR, hours and report for each location.","chain_link":"Sign up your chain","priv_phone_h":"Stays on the customer's phone","priv_p1":"Their medicines and schedule","priv_p2":"The pharmacy they picked","priv_p3":"Their shopping list","priv_you_h":"What you see","priv_y1":"How many times your QR was scanned","priv_y2":"How many times you were picked","priv_y3":"Taps on Call and Directions","priv_note":"Monthly totals only. The phone sends a bare \"+1\" for the pharmacy's code, with no name, medicine or phone ID.","q5":"Can I advertise products?","a5":"No. Pastil shows no medicines, offers or prices. You show who you are: name, logo, hours, contact. Your website stays your responsibility.","privacy":"Privacy","terms":"Terms","ctr_h":"At the counter: one code, three steps","ctr_offered":"Offered free by","ctr_card_h":"Your pills, on time.","ctr_scan":"Scan and install for free","c1":"Hand the card over with the receipt","c1_say":"“Scan this and Pastil reminds you of your pills.”","c2":"The customer scans the QR","c2_sub":"Pastil installs for free and suggests your pharmacy. On iPhone the customer types the code from the card. No account.","c3":"Confirms the pharmacy","c3_ask":"Is this your pharmacy?","c3_yes":"Yes","c3_no":"No","g_qr_new":"QR with your name: the customer scans and is offered your pharmacy","g_listed_page":"Show up when a customer searches for you in the app","c1_sub":"Or leave it at the till. The customer (or a family member) scans later, at home.","k_card":"A6 card","k_poster":"A5 poster + door","k_panel":"Monthly email report","k_panel_scans":"Scans","k_panel_picks":"Picks","k_panel_taps":"Calls","try_app":"Try Pastil on Google Play","who":"Published by NISICO TECHNOLOGIES SRL, VAT RO43922705, Romania. Independent of any chain or distributor. Questions:","kit_tag":"WHAT YOU GET BY EMAIL","nokit":"No counter kit. You only show up when a customer searches for you in Pastil.","start_h":"Data stays private.","listed_q":"Just want to be found?","listed_row":"Free listing: name, address, hours, Call and Directions, plus a Pastil poster without your name.","listed_cta":"Free listing","logo_btn":"+ Logo (optional)","logo_note":"Your logo stays here, in your browser. You send it only when you join, if you want.","color_logo":"Colour from your logo","cap_listed":"Free listing: no logo, colour, website or notices.","c1_opt":"Optional, one line","qr_live":"Scan it now with an Android phone: see Pastil on Google Play. It works with no account and no phone number.","og_title":"Pastil for pharmacies: regular patients come back","og_desc":"Customers pick their pharmacy in Pastil and get reminded when their pills run low. 3 months free, nothing to pay today.","og_badge":"3 months free · 0 today","c_green":"Green","c_red":"Red","c_blue":"Blue","c_purple":"Purple","c_orange":"Orange","ctr_code":"Pharmacy code:"},P={"_note":"Packages on nisico.eu/pastil/pharmacies/. Source of truth: apps/meds/design/offer/packages.json (prices approved by the owner 11 Dec 2026, #2703: RO Partner 599 RON/location/year excl. VAT). Show a price only once Pastil is live on Play in that country; until then priceOnRequest true (page: 3 months free, card saved, price on request). Founders: 3 months free, card at signup, no charge until the price is accepted, then locked 2 years.","trialMonths":3,"default":"partner","packages":[{"id":"listed","price":0,"branded":false,"card":false,"gets":["listed_find","calldir","listed_page"],"kit":false},{"id":"partner","price":null,"branded":true,"card":true,"gets":["qr_new","brand","ontime","notices","stats"],"kit":true},{"id":"chain","price":null,"branded":true,"card":false,"gets":["qr_new","brand","ontime","kit_each","stats_all"],"kit":true}],"priceOnRequest":true};
+const S={"title":"Pastil for pharmacies: your name on your patients' phones","desc":"Pastil rings patients at every dose and shows your pharmacy when it is time to buy again. Founders: 3 months free, 0 today.","for":"for pharmacies","cta":"Join","h1":"Be on their screen when it's time to buy again.","sub":"Pastil rings patients at every dose. Your pharmacy's name, logo and colour appear every time they open it.","trust_short":"0 today. We email you the price; you pay only if you accept it.","try":"See your pharmacy in Pastil","try_ph":"Pharmacy name","color":"Colour","pkg_listed":"Listed","pkg_listed_sub":"Customers who look for you find you","pkg_partner":"Partner","pkg_partner_sub":"Your pharmacy, in front of the customer","pkg_chain":"Chain","g_calldir":"Call and Directions in one tap","g_notices":"Opening-hours notices: holidays, closures","g_stats":"Monthly email report: scans, picks, calls","g_stats_all":"One monthly report for every location","faq_h":"Questions","q1":"What does it cost?","a1":"Listed is free, no card. Partner: 3 months free; you save a card, but pay nothing until you accept the price. The price is on request and you get it by email before the free period ends. Once accepted, the price stays locked for 2 years. If you do not accept it, you move to the free listing and customers who picked you keep you. Nobody can buy your place on the customer's phone: the customer picks the pharmacy.","q2":"Can I leave?","a2":"Anytime, from the email link. No penalty. You go back to the free listing.","q3":"Do customers pay anything?","a3":"No. Pastil is free for them.","q4":"Why would a customer pick me?","a4":"Because they know you. Nothing is pre-selected: the QR at your till suggests your pharmacy and the customer confirms.","end_h":"Be on your patients' screens. 3 months free.","demo_name":"Example Pharmacy","ph_call":"Call","ph_dir":"Directions","ph_hours":"Mon-Fri 8-22, Sat 9-14","ph_today":"Today","ph_pills":"Medicines","ph_pharm":"Pharmacy","lang_other":"RO","footer":"NISICO TECHNOLOGIES SRL. Pastil gives no medical advice.","ph_addr":"1 Example Street, Bucharest","ph_msg":"Message","ph_counter":"Show at counter","ph_settings":"Settings","states_label":"From the daily alarm to your counter","st_remind":"Reminder","st_pharm":"Pharmacy","st_counter":"Counter","cap_remind":"When their pills run low, their pharmacy shows up in the app.","cap_pharm":"Your pharmacy, as the customer sees it. Type the name, pick a colour.","cap_counter":"At the counter they show you the list. You serve them faster.","ph_date":"Thu, 10 Dec","ph_symptoms":"Symptoms","ph_timebuy":"Time to buy","ph_alldone":"All done today!","ph_alldone_sub":"You took all your medicines.","ph_list":"Shopping list","ph_show":"Show this screen to the pharmacist","ph_ok":"Done","pkg_h":"What you get","g_listed_find":"In Pastil's pharmacy list: name, address, hours","g_brand":"Logo, name and colour on the customer's screen","g_ontime":"On time: when their pills run low, your pharmacy shows up","g_kit_each":"QR and page for every location","chain_line":"More than one pharmacy? One signup: a separate QR, hours and report for each location.","chain_link":"Sign up your chain","priv_phone_h":"Stays on the customer's phone","priv_p1":"Their medicines and schedule","priv_p2":"The pharmacy they picked","priv_p3":"Their shopping list","priv_you_h":"What you see","priv_y1":"How many times your QR was scanned","priv_y2":"How many times you were picked","priv_y3":"Taps on Call and Directions","priv_note":"Monthly totals only. The phone sends a bare \"+1\" for the pharmacy's code, with no name, medicine or phone ID.","q5":"Can I advertise products?","a5":"No. Pastil shows no medicines, offers or prices. You show who you are: name, logo, hours, contact. Your website stays your responsibility.","privacy":"Privacy","terms":"Terms","ctr_offered":"Offered free by","ctr_card_h":"Your pills, on time.","ctr_scan":"Scan and install for free","c1_say":"“Scan this and Pastil reminds you of your pills.”","c3_ask":"Is this your pharmacy?","c3_yes":"Yes","c3_no":"No","g_qr_new":"QR with your name: the customer scans and is offered your pharmacy","g_listed_page":"Show up when a customer searches for you in the app","k_card":"A6 card","k_poster":"A5 poster + door","k_panel":"Monthly email report","k_panel_scans":"Scans","k_panel_picks":"Picks","k_panel_taps":"Calls","try_app":"Try Pastil on Google Play","who":"Published by NISICO TECHNOLOGIES SRL, VAT RO43922705, Romania. Independent of any chain or distributor. Questions:","kit_tag":"WHAT YOU GET BY EMAIL","nokit":"No counter kit. You only show up when a customer searches for you in Pastil.","start_h":"Data stays private.","listed_q":"Not ready for Partner?","listed_row":"Free listing: name, address, hours, Call and Directions.","listed_cta":"Free listing","logo_btn":"+ Logo (optional)","logo_note":"Your logo stays here, in your browser. You send it only when you join, if you want.","color_logo":"Colour from your logo","cap_listed":"Free listing: no logo, colour, website or notices.","c1_opt":"Optional, one line","qr_live":"Scan it now with an Android phone: see Pastil on Google Play. It works with no account and no phone number.","og_title":"Pastil for pharmacies: be on their screen when it's time to buy","og_desc":"Pastil rings at every dose and shows patients your pharmacy when they run low. 3 months free.","og_badge":"3 months free · 0 today","c_green":"Green","c_red":"Red","c_blue":"Blue","c_purple":"Purple","c_orange":"Orange","cta_free":"Sign up your pharmacy · 3 months free","st_open":"Opening","st_alarm":"Alarm","st_buy":"Buy","cap_open":"Every time they open it: your pharmacy's name and logo.","cap_alarm":"Pastil rings at dose time. The patient ticks it, and Pastil sees stock run low.","cap_buy":"When it runs low, your pharmacy appears, with Call and Directions.","ph_med":"Metformin 500 mg","ph_med2":"Atorvastatin 20 mg","ph_dose":"1 tablet","ph_taken":"Taken","ph_now":"Now","qr_h":"Your pharmacy's QR, at the till.","qr_l1":"The customer scans it. Pastil installs free and asks: is this your pharmacy?","qr_l2":"On iPhone, they pick you from the list in the app.","qr_l3":"The counter card and poster come by email, ready to print.","off_h":"3 months free. 0 today.","off_1":"You save a card. Nothing is charged.","off_2":"Before the end we email you the price, locked for 2 years.","off_3":"You pay only if you accept it. Leave anytime, in one click.","ben_h":"What you get","b1":"Your name, logo and colour every time they open the app","b2":"Personal QR: your patients join Pastil with your pharmacy","b3":"When their medicine runs low, your pharmacy appears","b4":"They arrive with a ready list: you serve them faster","b5":"Monthly email report: scans, times chosen, calls","b6":"For founders: we make your logo, free","chain_h":"More than one pharmacy?","chain_p":"One signup: a QR, hours and report for each location."};
 const $=(s)=>document.querySelector(s),$$=(s)=>[...document.querySelectorAll(s)];
-let pk=P.default,name="",color="#0b7a43";
+/* Visitor's language (owner, 11 Dec 2026): the country (time zone) or the browser language picks it on the first visit;
+   the EN/RO link is remembered. */
+try{const L=document.documentElement.lang,pick=localStorage.getItem("pastil-ph-lang"),nav=(navigator.language||"").slice(0,2).toLowerCase(),tz=Intl.DateTimeFormat().resolvedOptions().timeZone,want=pick||(tz==="Europe/Bucharest"||nav==="ro"?"ro":"en");
+ if(want!==L&&!new URLSearchParams(location.search).has("stay"))location.replace($(".lang").getAttribute("href")+location.search+location.hash);
+ $(".lang").addEventListener("click",()=>localStorage.setItem("pastil-ph-lang",$(".lang").getAttribute("hreflang")))}catch(e){}
+let name="",color="#0b7a43",logo="";
 const initials=(n)=>n.replace(/^(farmacia|pharmacy|apotheke|apteka|pharmacie)\s+/i,"").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase()||"FE";
 const lum=(h)=>{const n=parseInt(h.slice(1),16);const c=[n>>16,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
-const priceLine=(p)=>p.price===0?'<span class="free">'+S.price_free+'</span>':'<span class="free">'+S.trial+'</span>'+(p.price?S.then+" "+p.price+S.per_month:"<span>"+S.price_pending+"</span>");
-function joinHref(plan){const raw=$("[data-join]").getAttribute("href");if(raw.startsWith("mailto:")){const m=raw.split("?")[0];return m+"?subject="+encodeURIComponent("Pastil "+(S["pkg_"+(plan||pk)]||plan||pk)+(name.trim()?": "+name.trim():""))}const u=new URL(raw,location.href);u.search="";u.searchParams.set("plan",plan||pk);u.searchParams.set("lang",document.documentElement.lang);if(name.trim())u.searchParams.set("name",name.trim());return u.pathname+u.search}
-let logo="";
+function joinHref(plan){const raw=$("[data-join]").getAttribute("href");if(raw.startsWith("mailto:"))return raw;const u=new URL(raw,location.href);u.search="";u.searchParams.set("plan",plan||"partner");u.searchParams.set("lang",document.documentElement.lang);if(name.trim())u.searchParams.set("name",name.trim());return u.pathname+u.search}
 function setInitials(n){$$("[data-ini]").forEach(e=>{if(logo){e.innerHTML='<img alt="" src="'+logo+'">';e.classList.add("has")}else{e.textContent=initials(n);e.classList.remove("has")}})}
 function dominant(img){const c=document.createElement("canvas"),k=32;c.width=c.height=k;const x=c.getContext("2d");x.drawImage(img,0,0,k,k);const d=x.getImageData(0,0,k,k).data,b={};let best=null,bn=0;
  for(let i=0;i<d.length;i+=4){if(d[i+3]<200)continue;const r=d[i],g=d[i+1],bl=d[i+2],mx=Math.max(r,g,bl),mn=Math.min(r,g,bl);if(mx-mn<40||mx>235)continue;const key=(r>>5)+","+(g>>5)+","+(bl>>5);b[key]=(b[key]||0)+1;if(b[key]>bn){bn=b[key];best=[r,g,bl]}}
  return best?"#"+best.map(v=>v.toString(16).padStart(2,"0")).join(""):null}
 $("#lg").onchange=(e)=>{const f=e.target.files&&e.target.files[0];if(!f||!/^image\//.test(f.type)||f.size>5e6)return;if(logo)URL.revokeObjectURL(logo);logo=URL.createObjectURL(f);$(".lg-note").hidden=false;const im=new Image();im.onload=()=>{const c=dominant(im),sb=$("#sw-logo");if(c){sb.hidden=false;sb.style.background=c;sb.dataset.c=c;sb.click()}else paint()};im.src=logo};
 function paint(){
- const n=name.trim()||S.demo_name,r=document.documentElement.style,p=P.packages.find(x=>x.id===pk);
+ const n=name.trim()||S.demo_name,r=document.documentElement.style;
  r.setProperty("--brand",color);r.setProperty("--on",lum(color)>.45?"#10254a":"#fff");
  $$("[data-nm]").forEach(e=>e.textContent=n);setInitials(n);
- $$("[data-code]").forEach(e=>e.textContent=n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/^(farmacia|pharmacy)\s+/i,"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,10)||"EXEMPLU");
- $("#screen").classList.toggle("plain",!p.branded);
- $("#hero-price").innerHTML=$("#sb-price").innerHTML=priceLine(p);
- $$(".pkt button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===pk));
- if(!p.branded)$("#caption").textContent=S.cap_listed;
  $$("[data-join]").forEach(a=>a.href=joinHref(a.dataset.plan));
- 
 }
+/* The four moments play on their own until the visitor taps one (not with reduced motion). */
+const order=["open","alarm","buy","counter"];let auto=!matchMedia("(prefers-reduced-motion: reduce)").matches,timer=0;
 function show(v){$$(".view").forEach(e=>e.classList.toggle("on",e.dataset.v===v));$$(".states button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));$("#caption").textContent=S["cap_"+v]}
-$$(".states button").forEach(b=>b.onclick=()=>{show(b.dataset.v);paint()});
-$$(".pkt button").forEach(b=>b.onclick=()=>{pk=b.dataset.p;show($(".states [aria-selected=true]").dataset.v);paint()});
-$("#nm").oninput=(e)=>{name=e.target.value;paint()};
+function tick(){if(!auto)return;const cur=$(".states [aria-selected=true]").dataset.v;show(order[(order.indexOf(cur)+1)%order.length]);timer=setTimeout(tick,3200)}
+if(auto)timer=setTimeout(tick,3200);
+$$(".states button").forEach(b=>b.onclick=()=>{auto=false;clearTimeout(timer);show(b.dataset.v)});
+$("#nm").oninput=(e)=>{name=e.target.value;if(auto){auto=false;clearTimeout(timer);show("open")}paint()};
 $$(".sw button").forEach(b=>b.onclick=()=>{color=b.dataset.c;$$(".sw button").forEach(x=>x.setAttribute("aria-pressed",x===b));paint()});
-$$(".pk [data-price]").forEach(e=>e.innerHTML=priceLine(P.packages.find(x=>x.id===e.dataset.price)));
 paint();
 addEventListener("scroll",()=>$("header.top").classList.toggle("scrolled",scrollY>8),{passive:true});
-const buy=$(".hero .buy"),end=$(".end"),sb=$("#sbar");let seen={buy:true,end:false};
-const so=new IntersectionObserver(es=>{es.forEach(e=>{seen[e.target===end?"end":"buy"]=e.isIntersecting});const past=buy.getBoundingClientRect().bottom<0;sb.classList.toggle("on",past&&!seen.end&&!seen.buy&&document.activeElement!==$("#nm"))});
-so.observe(buy);so.observe(end);
+/* Sticky button (owner, 11 Dec): always there once the hero button is out of view, except while typing the name. */
+const buy=$(".hero .buy"),sb=$("#sbar");
+const so=new IntersectionObserver(([e])=>sb.classList.toggle("on",!e.isIntersecting&&e.boundingClientRect.top<0));so.observe(buy);
+$("#nm").addEventListener("focus",()=>sb.classList.add("typing"));$("#nm").addEventListener("blur",()=>sb.classList.remove("typing"));
 }
 </script>
 </body>
