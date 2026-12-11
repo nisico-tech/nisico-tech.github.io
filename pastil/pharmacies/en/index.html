@@ -429,9 +429,10 @@ $("#nm").oninput=(e)=>{name=e.target.value;if(auto){auto=false;clearTimeout(time
 $$(".sw button").forEach(b=>b.onclick=()=>{color=b.dataset.c;$$(".sw button").forEach(x=>x.setAttribute("aria-pressed",x===b));paint()});
 paint();
 addEventListener("scroll",()=>$("header.top").classList.toggle("scrolled",scrollY>8),{passive:true});
-/* Sticky button (owner, 11 Dec): always there once the hero button is out of view, except while typing the name. */
+/* Sticky button (owner, 11 Dec): always there unless the hero button itself is on screen, or while typing the name.
+   On phones the hero button sits under the phone, so the bar shows from the first screen. */
 const buy=$(".hero .buy"),sb=$("#sbar");
-const so=new IntersectionObserver(([e])=>sb.classList.toggle("on",!e.isIntersecting&&e.boundingClientRect.top<0));so.observe(buy);
+const so=new IntersectionObserver(([e])=>sb.classList.toggle("on",!e.isIntersecting));so.observe(buy);
 $("#nm").addEventListener("focus",()=>sb.classList.add("typing"));$("#nm").addEventListener("blur",()=>sb.classList.remove("typing"));
 }
 </script>
