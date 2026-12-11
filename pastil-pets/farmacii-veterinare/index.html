@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pastil Pets pentru farmacii veterinare</title>
+<meta name="description" content="Farmacia ta, în aplicația care le amintește stăpânilor de fiecare doză. Etichete QR, stoc, program. Farmacii fondatoare: 3 luni gratuit.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2f6dae">
+<link rel="canonical" href="https://nisico.eu/pastil-pets/farmacii-veterinare/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pastil Pets pentru farmacii veterinare">
+<meta property="og:description" content="Farmacia ta, în aplicația care le amintește stăpânilor de fiecare doză. Etichete QR, stoc, program. Farmacii fondatoare: 3 luni gratuit.">
+<meta property="og:url" content="https://nisico.eu/pastil-pets/farmacii-veterinare/">
+<meta property="og:image" content="https://nisico.eu/pastil-pets/assets/og-ro.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/pastil-pets/assets/pastil-512.png">
+<link rel="alternate" hreflang="ro" href="https://nisico.eu/pastil-pets/farmacii-veterinare/">
+<link rel="alternate" hreflang="en" href="https://nisico.eu/pastil-pets/vet-pharmacies/">
+<style>
+/* nisico.eu/pastil-pets/: the vet pharmacy page (Pastil Pets, RO first). Phones are the picked Kin Island mocks
+   (docs/apps/petmeds/research/2026-12-11/debate-3-ui/PICK.md), labelled as an app preview. No cookies. */
+:root{--blue:#2f6dae;--ink:#10254a;--muted:#46566f;--bg:#eef5fd;--card:#fff;--line:#dfe7f2;--ok:#1d8a5a;--amber:#fdebd0;--amberink:#8a4b00}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 1.25rem}
+header.top{position:sticky;top:0;z-index:5;background:rgba(238,245,253,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:.75rem;height:60px}
+.brand{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.15rem;text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:9px}
+.brand small{font-weight:600;color:var(--muted);font-size:.92rem}
+.sp{flex:1}
+.lang{font-weight:700;font-size:.95rem;text-decoration:none;color:var(--muted);padding:.75rem .7rem;min-height:44px;display:inline-flex;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.85rem 1.6rem;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;font-size:1.05rem;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{box-shadow:0 8px 20px rgba(47,109,174,.28)}
+.btn:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #9cc3ee;outline-offset:2px}
+.btn.sm{min-height:40px;padding:.5rem 1rem;font-size:.95rem}
+.tag{display:inline-block;background:#1d8a5a;color:#fff;border-radius:999px;padding:.12rem .6rem;font-size:.9em}
+section{padding:3.5rem 0}
+h1{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.06;letter-spacing:-.025em;margin:0 0 .9rem;text-wrap:balance}
+h2{font-size:clamp(1.5rem,3.2vw,2.1rem);letter-spacing:-.02em;line-height:1.1;margin:0 0 1.5rem;text-wrap:balance}
+.lead{font-size:1.15rem;color:var(--muted);margin:0 0 1rem;max-width:31rem}
+.soon{display:inline-block;background:var(--amber);color:var(--amberink);font-weight:700;border-radius:12px;padding:.5rem .8rem;margin:0 0 1.4rem}
+.micro{color:var(--muted);font-size:.97rem;margin:.6rem 0 0}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;padding-top:2.5rem}
+.phones{display:flex;gap:1rem;justify-content:center;align-items:flex-start}
+.phones figure{margin:0;text-align:center;flex:0 1 250px}
+.phones figure:last-child{margin-top:2.5rem}
+.phones img{width:100%;height:auto;display:block;border-radius:30px;border:8px solid #0d1626;box-shadow:0 24px 50px rgba(16,37,74,.2);background:#0d1626}
+.phones figcaption{font-size:.9rem;color:var(--muted);margin-top:.6rem}
+.pvlabel{display:block;text-align:center;font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem}
+.gets{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.gets li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.1rem 1.2rem}
+.gets b{display:flex;align-items:center;gap:.5rem;font-size:1.05rem}
+.gets svg{width:24px;height:24px;flex:none}
+.gets span{display:block;color:var(--muted);font-size:.97rem;margin-top:.3rem}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;counter-reset:n}
+.steps li{counter-increment:n;display:grid;grid-template-columns:40px 1fr;gap:.8rem}
+.steps li::before{content:counter(n);width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:grid;place-items:center}
+.steps b{display:block;font-size:1.1rem}.steps span{color:var(--muted);font-size:.97rem}
+.offer{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:2rem;max-width:44rem}
+.offer ul{margin:0 0 1.5rem;padding-left:1.2rem;display:grid;gap:.5rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.2rem 1rem;margin-bottom:.6rem;max-width:44rem}
+summary{font-weight:700;cursor:pointer;min-height:48px;display:flex;align-items:center}
+details p{margin:0 0 .9rem;color:var(--muted)}
+.end{text-align:center;padding:3rem 0 4rem}
+.who{color:var(--muted);font-size:.95rem;margin-top:1.2rem}
+footer{border-top:1px solid var(--line);padding:1.5rem 0 6rem;color:var(--muted);font-size:.92rem;display:flex;gap:1.2rem;flex-wrap:wrap}
+.sbar{position:fixed;left:0;right:0;bottom:0;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);border-top:1px solid var(--line);display:none;justify-content:center;z-index:6}
+.sbar.on{display:flex}
+@media (max-width:860px){.hero{grid-template-columns:1fr;gap:2rem}.gets,.steps{grid-template-columns:1fr}.phones figure{flex-basis:46%}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="brand" href="/pastil-pets/farmacii-veterinare/"><img src="/pastil-pets/assets/pastil-512.png" alt="" width="32" height="32">Pastil Pets <small>pentru farmacii veterinare</small></a>
+ <span class="sp"></span>
+ <a class="lang" href="/pastil-pets/vet-pharmacies/" hreflang="en" lang="en">EN</a>
+</div></header>
+<main class="wrap">
+<section class="hero">
+ <div>
+  <h1>Farmacia ta, pe telefonul fiecărui stăpân.</h1>
+  <p class="lead">Pastil Pets le amintește de fiecare doză și le arată farmacia ta când tratamentul se termină.</p>
+  <p class="soon">Aplicația se lansează în curând în România. Rezervă-ți locul acum.</p>
+  <div class="buy"><a class="btn" href="/pastil-pets/farmacii-veterinare/inscriere/" data-join>Rezervă locul <span class="tag">3 luni gratuit</span></a>
+  <p class="micro">0 lei azi. Fără date despre clienți.</p></div>
+ </div>
+ <div>
+  <span class="pvlabel">Previzualizare aplicație</span>
+  <div class="phones">
+   <figure><img src="/pastil-pets/assets/today-ro-540.webp" srcset="/pastil-pets/assets/today-ro-540.webp 540w, /pastil-pets/assets/today-ro.webp 1080w" sizes="(max-width:860px) 46vw, 250px" width="540" height="1170" alt="Ecranul Azi din Pastil Pets: dozele lui Max și farmacia Vet Exemplu"><figcaption>Azi: dozele zilei și farmacia ta, când se termină ceva.</figcaption></figure>
+   <figure><img src="/pastil-pets/assets/refill-ro-540.webp" srcset="/pastil-pets/assets/refill-ro-540.webp 540w, /pastil-pets/assets/refill-ro.webp 1080w" sizes="(max-width:860px) 46vw, 250px" width="540" height="1170" alt="Ecranul Cumpără din Pastil Pets: farmacia Vet Exemplu, deschisă, cu Sună și Traseu" loading="lazy"><figcaption>Cumpără: farmacia ta, cu Sună și Traseu.</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section id="gets">
+ <h2>Ce primești</h2>
+ <ul class="gets">
+  <li><b><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Numele și logoul tău</b><span>Pe cardul de cumpărare al stăpânului, cu programul, Sună și Traseu.</span></li>
+  <li><b><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Etichete QR pentru cutii</b><span>Lipești eticheta la vânzare. Stăpânul scanează și medicamentul apare completat.</span></li>
+  <li><b><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>În stoc / Lipsă</b><span>Marchezi ce ai. Stăpânul știe înainte să vină.</span></li>
+  <li><b><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Scanări</b><span>Lunar: câte etichete s-au scanat.</span></li>
+  <li><b><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Fără date despre clienți</b><span>Nu vezi și nu primim nume, animale sau tratamente.</span></li>
+  <li><b><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Fără reclamă</b><span>Pastil Pets nu promovează medicamente. Arăți cine ești și ce ai.</span></li>
+ </ul>
+</section>
+
+<section id="how">
+ <h2>Cum funcționează</h2>
+ <ol class="steps">
+  <li><div><b>Te înscrii</b><span>5 minute: CUI, autorizația DSVSA, logo, program.</span></div></li>
+  <li><div><b>Primești etichetele</b><span>La lansare: etichete QR și afiș, gata de printat.</span></div></li>
+  <li><div><b>Lipești, ei revin</b><span>Stăpânul scanează, Pastil Pets îi amintește doza și îl trimite la tine când se termină.</span></div></li>
+ </ol>
+</section>
+
+<section id="offer">
+ <div class="offer">
+  <h2>Farmacii fondatoare: 3 luni gratuit.</h2>
+  <ul><li>0 lei azi. Cele 3 luni încep la lansare.</li><li>Prețul: la cerere. Ți-l spunem înainte de lansare.</li><li>La lansare salvezi un card. Nu se încasează nimic până nu accepți prețul.</li></ul>
+  <a class="btn" href="/pastil-pets/farmacii-veterinare/inscriere/" data-join>Rezervă locul</a>
+ </div>
+</section>
+
+<section id="faq">
+ <h2>Întrebări</h2>
+ <details><summary>Când se lansează?</summary><p>În curând, întâi în România. Îți scriem înainte, iar cele 3 luni gratuite încep abia atunci.</p></details>
+ <details><summary>Ce costă?</summary><p>La cerere, cât timp aplicația nu e lansată. Farmaciile fondatoare au 3 luni gratuit. Plătești doar dacă accepți prețul.</p></details>
+ <details><summary>Ce date vedeți?</summary><p>Doar totaluri: câte etichete s-au scanat. Medicamentele și animalele stăpânului rămân pe telefonul lui.</p></details>
+ <details><summary>Trebuie să am logo?</summary><p>Nu. Fără logo, apar inițialele farmaciei.</p></details>
+ <details><summary>Pot renunța?</summary><p>Oricând, cu un email. Fără penalități.</p></details>
+ <details><summary>Stăpânii plătesc ceva?</summary><p>Nu. Pastil Pets e gratuit pentru ei.</p></details>
+</section>
+
+<div class="end">
+ <h2>Rezervă locul farmaciei tale.</h2>
+ <a class="btn" href="/pastil-pets/farmacii-veterinare/inscriere/" data-join>Rezervă locul <span class="tag">3 luni gratuit</span></a>
+ <p class="who">Publicat de NISICO TECHNOLOGIES SRL, România. Întrebări: <a href="mailto:support@nisico.eu">support@nisico.eu</a></p>
+</div>
+<div class="sbar" id="sbar"><a class="btn" href="/pastil-pets/farmacii-veterinare/inscriere/" data-join>Rezervă locul <span class="tag">3 luni gratuit</span></a></div>
+<footer><span>NISICO TECHNOLOGIES SRL. Pastil Pets nu oferă sfaturi veterinare.</span><a href="/pastil-pets/farmacii-veterinare/confidentialitate/">Confidențialitate</a></footer>
+</main>
+<script>
+// Funnel counter for the Pastil Pets vet pharmacy page and form (owner, 11 Dec 2026: "how many visit, click to enrol,
+// drop off"). Inlined into both pages by build.mjs. PostHog EU, our shared NISICO project, with the public client key
+// (not a secret). No cookies, no storage, no PostHog script, no person profiles, no field values: only the event name,
+// the step, the language, the UTM tags of our emails and the email's 6-letter reference code. A random visit id lives
+// in memory and travels to the form in the join link (?v=). Off with Do Not Track, Global Privacy Control or ?notrack=1.
+(function () {
+  const KEY = "phc_o2WNA6fD5cdziXQKShLePBB7hks4zf89K3nF94uW3wpz", HOST = "https://eu.i.posthog.com";
+  const q = new URLSearchParams(location.search);
+  const off = !KEY || navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || q.get("notrack") === "1";
+  const rand = function () { const a = new Uint8Array(9); crypto.getRandomValues(a); return Array.from(a, function (b) { return (b % 36).toString(36); }).join("") + Date.now().toString(36); };
+  const v = /^[a-z0-9]{12,24}$/.test(q.get("v") || "") ? q.get("v") : rand();
+  const carry = {};
+  ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) { const x = q.get(k); if (x && /^[\w.-]{1,40}$/.test(x)) carry[k] = x; });
+  if (/^[a-z0-9]{6}$/.test(q.get("r") || "")) carry.r = q.get("r");
+  function track(event, props) {
+    if (off) return;
+    const p = { app: "petmeds_vet_site", lang: document.documentElement.lang, page: location.pathname, $current_url: location.origin + location.pathname, $process_person_profile: false };
+    Object.keys(carry).forEach(function (k) { p[k === "r" ? "ref" : k] = carry[k]; });
+    Object.keys(props || {}).forEach(function (k) { p[k] = props[k]; });
+    try {
+      fetch(HOST + "/i/v0/e/", { method: "POST", keepalive: true, mode: "no-cors", headers: { "content-type": "text/plain" }, body: JSON.stringify({ api_key: KEY, event: event, distinct_id: v, properties: p, timestamp: new Date().toISOString() }) }).catch(function () {});
+    } catch { /* never break the page */ }
+  }
+  /** The join link keeps the visit id and the email's tags, so one funnel spans page and form. */
+  function link(href) {
+    const u = new URL(href, location.href);
+    u.searchParams.set("v", v);
+    Object.keys(carry).forEach(function (k) { u.searchParams.set(k, carry[k]); });
+    return u.pathname + u.search;
+  }
+  window.ppTrack = { track: track, link: link, off: off };
+})();
+
+{
+const T=window.ppTrack,$$=(s)=>[...document.querySelectorAll(s)];
+T.track("page_view");
+$$("[data-join]").forEach((a,i)=>{a.href=T.link(a.getAttribute("href"));a.addEventListener("click",()=>T.track("join_click",{place:a.closest(".hero")?"hero":a.closest("#offer")?"offer":a.closest("#sbar")?"bar":"end"}))});
+const lang=document.querySelector(".lang");lang.href=T.link(lang.getAttribute("href"));
+const sb=document.getElementById("sbar"),hero=document.querySelector(".hero .buy");
+new IntersectionObserver(([e])=>sb.classList.toggle("on",!e.isIntersecting&&scrollY>200)).observe(hero);
+}
+</script>
+</body>
+</html>

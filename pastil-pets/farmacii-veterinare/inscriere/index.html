@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rezervă locul farmaciei · Pastil Pets</title><meta name="description" content="3 pași, 5 minute. Farmacii fondatoare: 3 luni gratuit de la lansare."><meta name="robots" content="noindex">
+<meta name="theme-color" content="#2f6dae"><link rel="icon" href="/pastil-pets/assets/pastil-512.png"><link rel="stylesheet" href="/pastil-pets/assets/join.css"></head><body>
+<header class="bar"><a class="brandbar" href="/pastil-pets/farmacii-veterinare/"><img src="/pastil-pets/assets/pastil-512.png" alt="" width="36" height="36">Pastil Pets</a></header>
+<main id="join"><noscript>JavaScript is needed for this form. support@nisico.eu</noscript></main>
+<footer class="foot">NISICO TECHNOLOGIES SRL · <a href="/pastil-pets/farmacii-veterinare/confidentialitate/">Confidențialitate</a></footer>
+<script>// Funnel counter for the Pastil Pets vet pharmacy page and form (owner, 11 Dec 2026: "how many visit, click to enrol,
+// drop off"). Inlined into both pages by build.mjs. PostHog EU, our shared NISICO project, with the public client key
+// (not a secret). No cookies, no storage, no PostHog script, no person profiles, no field values: only the event name,
+// the step, the language, the UTM tags of our emails and the email's 6-letter reference code. A random visit id lives
+// in memory and travels to the form in the join link (?v=). Off with Do Not Track, Global Privacy Control or ?notrack=1.
+(function () {
+  const KEY = "phc_o2WNA6fD5cdziXQKShLePBB7hks4zf89K3nF94uW3wpz", HOST = "https://eu.i.posthog.com";
+  const q = new URLSearchParams(location.search);
+  const off = !KEY || navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || q.get("notrack") === "1";
+  const rand = function () { const a = new Uint8Array(9); crypto.getRandomValues(a); return Array.from(a, function (b) { return (b % 36).toString(36); }).join("") + Date.now().toString(36); };
+  const v = /^[a-z0-9]{12,24}$/.test(q.get("v") || "") ? q.get("v") : rand();
+  const carry = {};
+  ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) { const x = q.get(k); if (x && /^[\w.-]{1,40}$/.test(x)) carry[k] = x; });
+  if (/^[a-z0-9]{6}$/.test(q.get("r") || "")) carry.r = q.get("r");
+  function track(event, props) {
+    if (off) return;
+    const p = { app: "petmeds_vet_site", lang: document.documentElement.lang, page: location.pathname, $current_url: location.origin + location.pathname, $process_person_profile: false };
+    Object.keys(carry).forEach(function (k) { p[k === "r" ? "ref" : k] = carry[k]; });
+    Object.keys(props || {}).forEach(function (k) { p[k] = props[k]; });
+    try {
+      fetch(HOST + "/i/v0/e/", { method: "POST", keepalive: true, mode: "no-cors", headers: { "content-type": "text/plain" }, body: JSON.stringify({ api_key: KEY, event: event, distinct_id: v, properties: p, timestamp: new Date().toISOString() }) }).catch(function () {});
+    } catch { /* never break the page */ }
+  }
+  /** The join link keeps the visit id and the email's tags, so one funnel spans page and form. */
+  function link(href) {
+    const u = new URL(href, location.href);
+    u.searchParams.set("v", v);
+    Object.keys(carry).forEach(function (k) { u.searchParams.set(k, carry[k]); });
+    return u.pathname + u.search;
+  }
+  window.ppTrack = { track: track, link: link, off: off };
+})();
+</script>
+<script type="application/json" id="join-strings">{"title":"Rezervă locul farmaciei","lead":"3 pași, 5 minute. Farmacii fondatoare: 3 luni gratuit de la lansare.","demo_note":"Formular în test: nimic nu pleacă din browser până nu trimiți tu emailul.","steps":["Farmacia","Ce văd stăpânii","Contact"],"next":"Continuă","back":"Înapoi","send":"Rezervă locul","optional":"opțional","required":"Completează câmpul.","cui":"CUI","cui_hint":"Fără RO. Îl verificăm la ANAF înainte de activare.","bad_cui":"CUI-ul nu este valid (cifra de control).","name":"Numele farmaciei, cum îl văd clienții","address":"Adresa","city":"Localitatea","phone":"Telefon pentru clienți","bad_phone":"Număr de telefon invalid.","asv":"Nr. autorizației sanitar-veterinare","asv_hint":"De pe autorizația de funcționare emisă de DSVSA (Ord. ANSVSA 83/2014).","bad_asv":"Scrie numărul de pe autorizație.","logo":"Logo","logo_add":"Adaugă logo","logo_change":"Schimbă","logo_remove":"Șterge","logo_hint":"Fără logo, apar inițialele. Logoul rămâne în browser până trimiți.","hours":"Program","weekdays":"L-V","sat":"Sâm","sun":"Dum","closed":"Închis","hours_needed":"Completează cel puțin o zi.","products":"Produse vândute des","products_hint":"10-20 produse, câte unul pe rând. Lista completă (CSV) o poți trimite după lansare.","see":"Așa apari în Pastil Pets","open_until":"Deschis · până la {t}","call":"Sună","dir":"Traseu","person":"Numele tău","email":"Email","bad_email":"Adresă de email invalidă.","consent":"Datele sunt corecte și sunt de acord să fiu contactat despre lansare.","consent_needed":"Bifează pentru a continua.","offer":"0 lei azi. La lansare salvezi un card; nu se încasează nimic până nu accepți prețul.","done_title":"Mai e un pas: trimite-ne emailul.","done_lead":"Formularul e în test, deci nu putem salva încă. Apasă butonul: se deschide emailul cu datele completate. Logoul îl atașezi tu, dacă vrei.","done_btn":"Deschide emailul","done_alt":"Nu se deschide? Scrie la support@nisico.eu.","mail_subject":"Rezervare Pastil Pets: {name}","privacy_link":"Confidențialitate","who":"NISICO TECHNOLOGIES SRL ·"}</script>
+<script type="module" src="/pastil-pets/assets/join.js"></script></body></html>

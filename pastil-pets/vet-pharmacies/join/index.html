@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reserve your pharmacy's place · Pastil Pets</title><meta name="description" content="3 steps, 5 minutes. Founding pharmacies: 3 months free from launch."><meta name="robots" content="noindex">
+<meta name="theme-color" content="#2f6dae"><link rel="icon" href="/pastil-pets/assets/pastil-512.png"><link rel="stylesheet" href="/pastil-pets/assets/join.css"></head><body>
+<header class="bar"><a class="brandbar" href="/pastil-pets/vet-pharmacies/"><img src="/pastil-pets/assets/pastil-512.png" alt="" width="36" height="36">Pastil Pets</a></header>
+<main id="join"><noscript>JavaScript is needed for this form. support@nisico.eu</noscript></main>
+<footer class="foot">NISICO TECHNOLOGIES SRL · <a href="/pastil-pets/vet-pharmacies/privacy/">Privacy</a></footer>
+<script>// Funnel counter for the Pastil Pets vet pharmacy page and form (owner, 11 Dec 2026: "how many visit, click to enrol,
+// drop off"). Inlined into both pages by build.mjs. PostHog EU, our shared NISICO project, with the public client key
+// (not a secret). No cookies, no storage, no PostHog script, no person profiles, no field values: only the event name,
+// the step, the language, the UTM tags of our emails and the email's 6-letter reference code. A random visit id lives
+// in memory and travels to the form in the join link (?v=). Off with Do Not Track, Global Privacy Control or ?notrack=1.
+(function () {
+  const KEY = "phc_o2WNA6fD5cdziXQKShLePBB7hks4zf89K3nF94uW3wpz", HOST = "https://eu.i.posthog.com";
+  const q = new URLSearchParams(location.search);
+  const off = !KEY || navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || q.get("notrack") === "1";
+  const rand = function () { const a = new Uint8Array(9); crypto.getRandomValues(a); return Array.from(a, function (b) { return (b % 36).toString(36); }).join("") + Date.now().toString(36); };
+  const v = /^[a-z0-9]{12,24}$/.test(q.get("v") || "") ? q.get("v") : rand();
+  const carry = {};
+  ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) { const x = q.get(k); if (x && /^[\w.-]{1,40}$/.test(x)) carry[k] = x; });
+  if (/^[a-z0-9]{6}$/.test(q.get("r") || "")) carry.r = q.get("r");
+  function track(event, props) {
+    if (off) return;
+    const p = { app: "petmeds_vet_site", lang: document.documentElement.lang, page: location.pathname, $current_url: location.origin + location.pathname, $process_person_profile: false };
+    Object.keys(carry).forEach(function (k) { p[k === "r" ? "ref" : k] = carry[k]; });
+    Object.keys(props || {}).forEach(function (k) { p[k] = props[k]; });
+    try {
+      fetch(HOST + "/i/v0/e/", { method: "POST", keepalive: true, mode: "no-cors", headers: { "content-type": "text/plain" }, body: JSON.stringify({ api_key: KEY, event: event, distinct_id: v, properties: p, timestamp: new Date().toISOString() }) }).catch(function () {});
+    } catch { /* never break the page */ }
+  }
+  /** The join link keeps the visit id and the email's tags, so one funnel spans page and form. */
+  function link(href) {
+    const u = new URL(href, location.href);
+    u.searchParams.set("v", v);
+    Object.keys(carry).forEach(function (k) { u.searchParams.set(k, carry[k]); });
+    return u.pathname + u.search;
+  }
+  window.ppTrack = { track: track, link: link, off: off };
+})();
+</script>
+<script type="application/json" id="join-strings">{"title":"Reserve your pharmacy's place","lead":"3 steps, 5 minutes. Founding pharmacies: 3 months free from launch.","demo_note":"Form in test: nothing leaves your browser until you send the email yourself.","steps":["Pharmacy","What owners see","Contact"],"next":"Continue","back":"Back","send":"Reserve my place","optional":"optional","required":"Fill in this field.","cui":"Tax ID (CUI)","cui_hint":"Without RO. We check it with ANAF before activation.","bad_cui":"This CUI is not valid (control digit).","name":"Pharmacy name, as customers see it","address":"Address","city":"Town","phone":"Phone for customers","bad_phone":"Invalid phone number.","asv":"Sanitary-veterinary authorisation no.","asv_hint":"From the operating authorisation issued by the DSVSA (ANSVSA Order 83/2014).","bad_asv":"Type the number on the authorisation.","logo":"Logo","logo_add":"Add logo","logo_change":"Change","logo_remove":"Remove","logo_hint":"Without a logo, your initials show. The logo stays in your browser until you send.","hours":"Hours","weekdays":"Mon-Fri","sat":"Sat","sun":"Sun","closed":"Closed","hours_needed":"Fill in at least one day.","products":"Products you sell often","products_hint":"10-20 products, one per line. The full list (CSV) can follow after launch.","see":"How you appear in Pastil Pets","open_until":"Open · until {t}","call":"Call","dir":"Directions","person":"Your name","email":"Email","bad_email":"Invalid email address.","consent":"The details are correct and I agree to be contacted about the launch.","consent_needed":"Tick to continue.","offer":"Nothing to pay today. At launch you save a card; nothing is charged until you accept the price.","done_title":"One more step: send us the email.","done_lead":"The form is in test, so it cannot save yet. Press the button: your email opens with the details filled in. Attach your logo if you like.","done_btn":"Open the email","done_alt":"Does not open? Write to support@nisico.eu.","mail_subject":"Pastil Pets reservation: {name}","privacy_link":"Privacy","who":"NISICO TECHNOLOGIES SRL ·"}</script>
+<script type="module" src="/pastil-pets/assets/join.js"></script></body></html>
