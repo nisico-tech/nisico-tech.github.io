@@ -114,3 +114,5 @@ input[readonly],select:disabled{background:var(--bg);color:var(--muted);border-s
 .lead2{margin:0 0 1rem;line-height:1.5}
 .see{margin:1.25rem 0 .25rem;color:var(--ink,#10254a);font-weight:600}
 .link[data-send]{margin-top:.25rem}
+
+.storeline{text-align:center;margin:1.25rem 1rem 0;font-weight:600}
