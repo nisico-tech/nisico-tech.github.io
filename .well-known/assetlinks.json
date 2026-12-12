@@ -11,5 +11,20 @@
         "DA:E1:87:87:F1:4E:D0:7A:B2:27:68:19:FF:B6:A4:BB:5D:09:01:02:67:12:75:B2:69:CA:4E:24:A1:63:67:12"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "eu.nisico.pets",
+      "sha256_cert_fingerprints": [
+        "BE:A8:6D:A1:6E:4A:BD:5B:A7:F2:34:D2:16:08:96:48:9F:97:FA:D1:D8:6E:4C:1D:78:86:BA:20:65:86:74:B6",
+        "2E:85:1A:0B:95:38:97:8E:5F:09:6A:55:30:5C:1C:AF:93:04:00:BC:38:15:38:78:FF:58:18:A9:C6:7D:0D:C0",
+        "61:96:5C:90:89:E8:0B:E8:13:55:D4:1F:F2:E6:B0:D2:C1:9E:FB:4F:50:4F:94:31:59:49:B0:3B:63:E6:07:53",
+        "19:5B:DA:FE:17:4D:42:20:7D:EF:FA:98:37:07:76:9F:4C:6B:C6:86:73:DC:70:4A:5F:06:F1:9F:91:9B:22:28"
+      ]
+    }
   }
 ]
