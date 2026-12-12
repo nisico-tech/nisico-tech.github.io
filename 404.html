@@ -6,6 +6,16 @@
 <meta name="color-scheme" content="light dark">
 <title>Page not found - NISICO TECHNOLOGIES</title>
 <link rel="stylesheet" href="/assets/site.css">
+<script>
+/* Pastil Pets stickers (https://nisico.eu/v/<id>/<pack>?s=<shop>): GitHub Pages has no wildcard routes, so every /v/ link
+   lands here. Until Android App Links open the app, a scanned sticker goes to the Play listing. Nothing is logged. */
+(function () {
+  var m = /^\/v\/([^/]+)\/([^/]+)\/?$/.exec(location.pathname);
+  if (!m) return;
+  var ref = "utm_source=sticker&utm_medium=qr&utm_content=" + encodeURIComponent(m[1] + "/" + m[2]);
+  location.replace("https://play.google.com/store/apps/details?id=eu.nisico.pets&referrer=" + encodeURIComponent(ref));
+})();
+</script>
 </head>
 <body>
 <header>
