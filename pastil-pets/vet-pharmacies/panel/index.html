@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pharmacy panel (Demo) · Pastil Pets</title>
+<meta name="description" content="The Pastil Pets panel for vet pharmacies (demo).">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#2f6dae">
+<link rel="icon" href="/pastil-pets/assets/pastil-512.png">
+<link rel="alternate" hreflang="ro" href="/pastil-pets/farmacii-veterinare/panou/">
+<style>
+:root{--blue:#2f6dae;--ink:#10254a;--muted:#5e6d84;--bg:#eef5fd;--card:#fff;--line:#dfe7f2;--ok:#1d8a5a;--okbg:#e3f3ea;--amber:#fdebd0;--amberink:#8a4b00;--red:#b3261e;--redbg:#fbe4e2}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input{font:inherit;color:inherit}
+.app{max-width:480px;margin:0 auto;min-height:100vh;padding:0 16px 96px}
+.top{display:flex;align-items:center;gap:10px;padding:12px 0;position:sticky;top:0;background:var(--bg);z-index:5}
+.tile{width:40px;height:40px;flex:none;border-radius:12px;background:var(--amber);color:var(--amberink);display:grid;place-items:center;font-weight:800;overflow:hidden}
+.tile img{width:100%;height:100%;object-fit:cover}.tile.lg{width:56px;height:56px;border-radius:14px;font-size:1.15rem}
+.top b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:1.05rem}
+.badge{background:var(--ink);color:#fff;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:700;letter-spacing:.02em}
+.lang{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-weight:700;font-size:.85rem;text-decoration:none;color:var(--blue)}
+h1{font-size:1.5rem;line-height:1.2;margin:8px 0 4px}h2{font-size:1.05rem;margin:18px 0 8px}
+.lead{color:var(--muted);margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--blue);color:#fff;font-weight:700;font-size:1.02rem;cursor:pointer;margin:14px 0 6px;text-decoration:none}
+.btn:disabled{background:#a9bfd8;cursor:default}
+.ghost{display:block;width:100%;min-height:44px;border:0;background:none;color:var(--blue);font-weight:700;cursor:pointer}
+.btn:focus-visible,.ghost:focus-visible,.chip:focus-visible,input:focus-visible,.seg button:focus-visible,nav a:focus-visible{outline:3px solid #9cc3ee;outline-offset:2px}
+label.f{display:block;margin:10px 0 4px;font-size:.88rem;color:var(--muted);font-weight:600}
+input[type=text],input[type=email],input[type=tel],input[type=search]{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff}
+.row{display:flex;align-items:center;gap:10px}.grow{flex:1;min-width:0}
+.muted{color:var(--muted);font-size:.9rem}.small{font-size:.82rem}
+.tag{display:inline-block;background:var(--amber);color:var(--amberink);border-radius:999px;padding:1px 8px;font-size:.75rem;font-weight:700}
+.tag.ok{background:var(--okbg);color:var(--ok)}
+.steps{list-style:none;padding:0;margin:0}.steps li{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.steps li:first-child{border-top:0}
+.tick{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center}
+.tick.on{background:var(--ok);border-color:var(--ok)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tiles .card{margin:0}.big{font-size:1.9rem;font-weight:800;line-height:1.1}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;padding:8px 14px;min-height:40px;cursor:pointer;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.seg.stock button[aria-pressed=true][data-v=out]{background:var(--red)}
+.hours{display:grid;grid-template-columns:7.5em 1fr;gap:6px 10px;align-items:center}
+.list{list-style:none;padding:0;margin:0}.list li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.list li:first-child{border-top:0}
+.pname{font-weight:700;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}.chips.scroll .chip{flex:none}
+.card>.list>li:first-child{padding-top:0}.card>.list>li:last-child{padding-bottom:0}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;font-size:.9rem}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.num{width:64px!important;text-align:center}
+.results{margin-top:6px}.results.card{padding:4px 14px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:120px;margin:8px 0 4px}
+.bars div{flex:1;background:#9cc3ee;border-radius:6px 6px 0 0;position:relative}.bars div.cur{background:repeating-linear-gradient(45deg,#9cc3ee 0 6px,#c7dcf3 6px 12px)}
+.bars span{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:.78rem;font-weight:700}
+.blabels{display:flex;gap:8px}.blabels span{flex:1;text-align:center;font-size:.75rem;color:var(--muted)}
+.dark{background:var(--ink);color:#fff;border-color:var(--ink)}.dark p{margin:4px 0 0;color:#c9d6ea}
+.kv{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}.kv:first-child{border-top:0}
+table{width:100%;border-collapse:collapse;font-size:.88rem}td,th{text-align:left;padding:7px 4px;border-top:1px solid var(--line)}th{color:var(--muted);font-weight:600}td.n,th.n{text-align:right}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:6}
+nav .in{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr)}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 10px;font-size:.7rem;color:var(--muted);text-decoration:none;font-weight:600}
+nav a[aria-current=page]{color:var(--blue)}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:.9rem;opacity:0;transition:opacity .22s;pointer-events:none;max-width:90vw;z-index:9}
+.toast.on{opacity:1}
+[hidden]{display:none!important}
+.screen{animation:in .22s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen{animation:none}.toast{transition:none}}
+.dock{position:sticky;bottom:64px;background:var(--bg);padding:10px 0 2px;z-index:4;font-size:.92rem}.dock .btn{margin:8px 0 0}
+.foot{text-align:center;color:var(--muted);font-size:.8rem;margin:20px 0}
+.foot a{color:var(--muted)}
+/* Sticker label: 63.5 x 33.9 mm, same markup on screen (scaled) and in print. */
+.label{width:63.5mm;height:33.9mm;background:#fff;display:flex;align-items:center;gap:1.6mm;padding:1.6mm 2mm 1.6mm 1.6mm;overflow:hidden;color:#10254a;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.label .qr{width:29mm;height:29mm;flex:none}.label .qr svg{width:100%;height:100%;display:block}
+.label .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:.7mm;line-height:1.12}
+.label .mk{display:flex;align-items:center;gap:1mm;font-weight:800;font-size:7.5pt}.label .mk svg{width:3.6mm;height:3.6mm}
+.label .ln{font-size:6pt;color:#46566f}
+.label .nm{font-weight:800;font-size:8.6pt;overflow-wrap:anywhere;max-height:2.3em;overflow:hidden}
+.label .pk{font-size:7.5pt;font-weight:600}
+.label .sh{font-size:5.6pt;color:#5e6d84;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lwrap{border:1px dashed #b8c6da;border-radius:6px;display:inline-block;transform-origin:0 0}
+.sheetview{position:fixed;inset:0;background:#55657c;z-index:20;overflow:auto;padding:12px}
+.sheetview .bar{position:sticky;top:0;display:flex;gap:8px;max-width:480px;margin:0 auto 10px}
+.sheetview .bar .btn{margin:0}
+.page{width:210mm;height:297mm;background:#fff;margin:0 auto 12px;position:relative;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.page .label{position:absolute}
+.sheetscale{transform-origin:0 0}
+#sheet{display:none}
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}.app,nav,.toast,.sheetview{display:none!important}
+  #sheet{display:block}#sheet .page{margin:0;box-shadow:none;break-after:page}#sheet .page:last-child{break-after:auto}
+}
+</style></head>
+<body>
+<div class="app" id="app"></div>
+<nav id="nav" hidden><div class="in" id="navin"></div></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="sheet" aria-hidden="true"></div>
+<script type="application/json" id="panel-data">{"lang":"en","strings":{"title":"Pharmacy panel","desc":"The Pastil Pets panel for vet pharmacies (demo).","demo":"Demo","demo_data":"demo data","demo_note":"Demo: nothing leaves your browser.","lang_other":"RO","tab_home":"Home","tab_listing":"Listing","tab_stock":"Stock","tab_stickers":"Stickers","tab_reach":"Reach","tab_plan":"Account","si_h":"Pharmacy panel","si_lead":"No password. We email you a link.","si_email":"Email","si_send":"Email me a link","si_sent_h":"Check your email","si_sent_p":"The link works for 15 minutes.","si_open":"Open the link (demo)","si_again":"Send it again","home_live":"Listed in Pastil Pets","home_next":"Next step","step_listing":"Check your listing","step_stock":"Mark your stock","step_stickers":"Print your first sticker sheet","step_plan":"Answer the price","step_done":"All set","go_listing":"Check your listing","go_stock":"Mark your stock","go_stickers":"Print stickers","go_plan":"Open your account","go_more":"Print more stickers","tile_scans":"Scans this month","tile_installs":"Installs from QR","ls_h":"Listing","ls_preview":"What customers see","ls_open":"Open now","ls_name":"Name","ls_branch":"Address","ls_hours":"Hours","ls_wd":"Mon-Fri","ls_sat":"Saturday","ls_sun":"Sunday","ls_phone":"Phone","ls_emerg":"Emergency vet","yes":"Yes","no":"No","ls_logo":"Upload logo","ls_logo_note":"No logo shows your initials. The colour stays Pastil Pets amber.","ls_save":"Save","ls_saved":"Saved. Customers see it within 24 h.","st_h":"Stock","st_lead":"In stock or out only. No prices.","st_search":"Search the RO catalogue","st_mine":"Your products","st_in":"In stock","st_out":"Out","st_out_note":"Out expires in 48 h unless you renew it.","st_save":"Publish stock","st_saved":"Published. Customers see it with the next refresh.","st_add":"Add","sk_h":"Box stickers","sk_lead":"Stick it on the box you sold. The customer scans and gets a reminder.","sk_search":"Search a product","sk_top":"Top 20","sk_picked":"Picked","sk_packs":"Packs","sk_count":"pcs","sk_none":"Pick a product from the Top 20 or search.","sk_sum":"{n} stickers · {p} A4 sheets (3x8, 63.5x33.9 mm)","sk_pdf":"Download PDF (A4)","sk_preview":"Preview","sk_close":"Close","sk_line":"Scan for a reminder","sk_rule":"On the sticker: product, pack and pharmacy only. No price, no advertising.","rc_h":"Reach","rc_never":"We never see who.","rc_never_p":"Monthly numbers only. Under 5 shows as \"under 5\".","rc_months":"Sticker scans per month","rc_so_far":"so far","rc_sticker_scans":"Sticker scans","rc_counter_scans":"Counter QR scans","rc_installs":"Play installs from QR","rc_per":"Per sticker","rc_printed":"printed","rc_scans":"scans","rc_inst":"installs","rc_under5":"under 5","rc_csv":"Export CSV","pl_h":"Account","pl_founder":"Founder","pl_free":"0 lei until launch plus 3 months","pl_price_label":"Price","pl_price_req":"On request. You get it by email before the free months end.","pl_t1":"3 months free from launch.","pl_t2":"Your card is saved; nothing is charged.","pl_t3":"You pay only after you accept the price.","pl_t4":"The accepted price stays locked for 2 years.","pl_t5":"No answer: you stay listed free and the card is deleted.","pl_card":"Change card","pl_leave":"Leave Pastil Pets","pl_demo_toast":"Demo: nothing is saved.","pl_location":"1 location","help":"Help: support@nisico.eu","species_dog":"dog","species_cat":"cat","rx":"Rx"},"top20":["eu-urpl-100355438","eu-urpl-100307451","eu-urpl-100358483","eu-urpl-100397201","ro-icbmv-18302","eu-urpl-100360238","eu-urpl-100219066","eu-urpl-100355415","ro-icbmv-19960","ro-icbmv-19377","ro-icbmv-17719","eu-urpl-100360907","eu-urpl-100304091","eu-urpl-100360764","ro-icbmv-17421","eu-urpl-100213141","eu-urpl-100356538","ro-icbmv-20841","eu-urpl-100285991","ro-icbmv-19363"],"demo":{"shop":"Vet Exemplu","branch":"Cluj-Napoca, Str. Exemplu 1","code":"VEX-101","phone":"0264 000 000","email":"contact@vet-exemplu.ro"},"pricePublic":false,"otherHref":"/pastil-pets/farmacii-veterinare/panou/","otherLang":"ro","catalogUrl":"/pastil-pets/assets/panel-catalog-ro.json","reach":{"months":[{"n":8,"ro":"iul","en":"Jul"},{"n":14,"ro":"aug","en":"Aug"},{"n":22,"ro":"sep","en":"Sep"},{"n":27,"ro":"oct","en":"Oct"},{"n":33,"ro":"nov","en":"Nov"},{"n":19,"ro":"dec","en":"Dec"}],"thisMonth":19,"counter":12,"installsLast":9,"perSticker":[{"id":"eu-urpl-100355438","pack":"3 tablets","printed":72,"scans":21,"installs":6},{"id":"eu-urpl-100307451","pack":"1 tablet","printed":48,"scans":14,"installs":3},{"id":"eu-urpl-100360238","pack":"3 pipettes","printed":48,"scans":11,"installs":2},{"id":"eu-urpl-100304091","pack":"20 tablets","printed":24,"scans":6,"installs":0},{"id":"eu-urpl-100213141","pack":"30 tablets","printed":24,"scans":3,"installs":1}]}}</script>
+<script type="module" src="/pastil-pets/assets/panel.js"></script>
+</body></html>
