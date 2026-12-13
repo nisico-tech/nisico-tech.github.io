@@ -124,3 +124,4 @@ input[readonly],select:disabled{background:var(--bg);color:var(--muted);border-s
 .addr-list li:hover,.addr-list li:focus{background:#eef4fb}
 .plans.yn.eq{grid-template-columns:1fr 1fr}
 .colornote{display:flex;align-items:center;gap:.6rem}.colornote .dot{width:1.1rem;height:1.1rem;border-radius:50%;flex:none}
+.refno{margin:0;background:#e3f3ea;border-radius:14px;padding:.8rem 1rem;font-weight:700}.refno b{font-size:1.2rem;letter-spacing:.06em}

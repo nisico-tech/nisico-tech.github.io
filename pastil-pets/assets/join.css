@@ -124,18 +124,28 @@ input[readonly],select:disabled{background:var(--bg);color:var(--muted);border-s
 .addr-list li:hover,.addr-list li:focus{background:#eef4fb}
 .plans.yn.eq{grid-template-columns:1fr 1fr}
 .colornote{display:flex;align-items:center;gap:.6rem}.colornote .dot{width:1.1rem;height:1.1rem;border-radius:50%;flex:none}
-/* Additions to the Pastil join form style for the vet form (Kin Island Refill card). */
+.refno{margin:0;background:#e3f3ea;border-radius:14px;padding:.8rem 1rem;font-weight:700}.refno b{font-size:1.2rem;letter-spacing:.06em}
+/* Partner form additions on top of ../meds/join/join.css (vet, supplement shop, doctor forms). */
 #join{max-width:40rem}
 textarea{font:inherit;color:inherit;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:.75rem .85rem;width:100%;resize:vertical}
 .err textarea{border-color:var(--bad)}
 .logo-row{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
 .logo-thumb{width:56px;height:56px;object-fit:contain;border-radius:12px;background:#fff;border:1px solid var(--line)}
 .btn.sm{min-height:40px;padding:.45rem 1rem;font-size:.95rem}
-.sum{margin:0;background:var(--bg);border-radius:14px;padding:.8rem 1rem;font-weight:600}
+.sub{margin:0;font-size:1rem}
 .vp{display:flex;align-items:center;gap:.8rem;background:#fff;border:1px solid var(--line);border-radius:20px;padding:1rem;box-shadow:0 8px 24px rgba(16,37,74,.08)}
 .vp-tile{width:56px;height:56px;flex:none;border-radius:14px;background:#fdebd0;color:#8a4b00;display:grid;place-items:center;font-weight:800;font-size:1.15rem;overflow:hidden}
 .vp-tile.has{background:#fff;border:1px solid var(--line)}.vp-tile img{width:100%;height:100%;object-fit:contain}
-.vp-txt{flex:1;display:grid;min-width:0}.vp-txt b{font-size:1.1rem;overflow-wrap:anywhere}.vp-open{color:#1d7a46;font-weight:700;font-size:.95rem}
+.vp-txt{flex:1;display:grid;min-width:0}.vp-txt small{color:var(--muted);font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+.vp-txt b{font-size:1.1rem;overflow-wrap:anywhere}.vp-open{color:#1d7a46;font-weight:700;font-size:.95rem}.vp-sub{color:var(--muted);font-size:.95rem}
 .vp-btn{width:44px;height:44px;flex:none;border-radius:50%;background:#dde9f7;color:#2f6dae;display:grid;place-items:center}
 .donepage{grid-template-columns:1fr!important}.donepage .done-main{display:grid;gap:1rem}
+.ref{margin:0;background:#e3f3ea;border-radius:14px;padding:.8rem 1rem;font-weight:700}.ref b{font-size:1.25rem;letter-spacing:.06em}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .foot{max-width:40rem;margin:0 auto;padding:0 1rem 2rem;color:var(--muted);font-size:.85rem}.foot a{color:var(--blue)}
+.vp-doc{display:grid;gap:.7rem}.vp-row{display:flex;align-items:center;gap:.8rem}
+.vp-end{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:.7rem;font-size:.92rem;color:var(--muted)}
+.vp-pill{background:#2f6dae;color:#fff;font-weight:700;border-radius:999px;padding:.45rem .9rem}
+.searching{color:var(--muted);font-size:.85rem}
+.hr input[type=time]{font-size:.9rem;padding:.35rem .3rem}
+.hr select{min-height:44px;padding:.35rem .4rem;font-size:.95rem}
