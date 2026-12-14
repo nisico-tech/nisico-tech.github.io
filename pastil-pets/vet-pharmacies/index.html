@@ -44,6 +44,12 @@ section{padding:3.5rem 0}
 h1{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.06;letter-spacing:-.025em;margin:0 0 .9rem;text-wrap:balance}
 h2{font-size:clamp(1.5rem,3.2vw,2.1rem);letter-spacing:-.02em;line-height:1.1;margin:0 0 1.5rem;text-wrap:balance}
 .lead{font-size:1.15rem;color:var(--muted);margin:0 0 1rem;max-width:31rem}
+.try{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1rem;margin:0 0 1.4rem;max-width:34rem}
+.try label{display:block;font-weight:700;margin:0 0 .5rem}
+.tryrow{display:flex;gap:.5rem;flex-wrap:wrap}.tryrow input{flex:1 1 12rem;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem;font:inherit}
+.tryrow input[aria-invalid=true]{border-color:#b3261e}.tryrow .btn{flex:none;margin:0}
+.tryout{display:flex;gap:1rem;align-items:center;margin-top:1rem}.tryout[hidden]{display:none}.tqr{width:150px;height:150px;flex:none}.tqr svg{width:100%;height:100%;display:block}.tryout p{margin:0 0 .4rem}
+@media (max-width:520px){.tryrow .btn{width:100%}.tryout{flex-direction:column;align-items:flex-start}}
 .soon{display:inline-block;background:#e3f3ea;color:var(--ok);font-weight:700;border-radius:12px;padding:.5rem .8rem;margin:0 0 1.4rem}
 .micro{color:var(--muted);font-size:.97rem;margin:.6rem 0 0}
 .hero{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;padding-top:2.5rem}
@@ -89,6 +95,11 @@ footer{border-top:1px solid var(--line);padding:1.5rem 0 6rem;color:var(--muted)
   <h1>Your pharmacy, on every pet owner's phone.</h1>
   <p class="lead">Pastil Pets reminds them of every dose and shows your pharmacy when the treatment runs low.</p>
   <p class="soon">The app is on Google Play. Sign-up is open.</p>
+  <form class="try" id="try" novalidate>
+   <label for="tryname">See the app with your name</label>
+   <div class="tryrow"><input id="tryname" name="name" type="text" maxlength="40" autocomplete="organization" placeholder="Your pharmacy or clinic name" required><button class="btn" type="submit">Show the QR</button></div>
+   <div class="tryout" id="tryout" hidden><div class="tqr"></div><div><p>Scan it with your phone. Pastil Pets opens with your name and sample data. Nothing is saved.</p><p class="micro"><a href="#">On your phone? Open here</a></p></div></div>
+  </form>
   <div class="buy"><a class="btn" href="/pastil-pets/vet-pharmacies/join/" data-join>Sign up <span class="tag">3 months free</span></a>
   <p class="micro">Nothing to pay today. No card. No customer data.</p>
   <p class="micro"><a href="https://play.google.com/store/apps/details?id=eu.nisico.pets&hl=en">The app on Google Play</a> · <a href="/pastil-pets/vet-pharmacies/panel/">The panel (demo)</a></p></div>
@@ -189,5 +200,6 @@ const sb=document.getElementById("sbar"),hero=document.querySelector(".hero .buy
 new IntersectionObserver(([e])=>sb.classList.toggle("on",!e.isIntersecting&&scrollY>200)).observe(hero);
 }
 </script>
+<script type="module" src="/pastil-pets/assets/preview.js"></script>
 </body>
 </html>
