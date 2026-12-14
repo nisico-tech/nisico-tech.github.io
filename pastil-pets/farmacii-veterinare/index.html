@@ -16,7 +16,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/pastil-pets/assets/pastil-512.png">
+<link rel="icon" href="/pastil-pets/assets/pets-512.png">
 <link rel="alternate" hreflang="ro" href="https://nisico.eu/pastil-pets/farmacii-veterinare/">
 <link rel="alternate" hreflang="en" href="https://nisico.eu/pastil-pets/vet-pharmacies/">
 <style>
@@ -30,8 +30,8 @@ a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 1.25rem}
 header.top{position:sticky;top:0;z-index:5;background:rgba(238,245,253,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:.75rem;height:60px}
-.brand{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.15rem;text-decoration:none}
-.brand img{width:32px;height:32px;border-radius:9px}
+.brand{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.15rem;text-decoration:none;white-space:nowrap}
+.brand img{width:32px;height:32px;flex:none;border-radius:9px}
 .brand small{font-weight:600;color:var(--muted);font-size:.92rem}
 .sp{flex:1}
 .lang{font-weight:700;font-size:.95rem;text-decoration:none;color:var(--muted);padding:.75rem .7rem;min-height:44px;display:inline-flex;align-items:center}
@@ -39,7 +39,7 @@ header.top{position:sticky;top:0;z-index:5;background:rgba(238,245,253,.92);back
 .btn:hover{box-shadow:0 8px 20px rgba(47,109,174,.28)}
 .btn:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #9cc3ee;outline-offset:2px}
 .btn.sm{min-height:40px;padding:.5rem 1rem;font-size:.95rem}
-.tag{display:inline-block;background:#1d8a5a;color:#fff;border-radius:999px;padding:.12rem .6rem;font-size:.9em}
+.tag{display:inline-block;white-space:nowrap;background:#1d8a5a;color:#fff;border-radius:999px;padding:.12rem .6rem;font-size:.9em}
 section{padding:3.5rem 0}
 h1{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.06;letter-spacing:-.025em;margin:0 0 .9rem;text-wrap:balance}
 h2{font-size:clamp(1.5rem,3.2vw,2.1rem);letter-spacing:-.02em;line-height:1.1;margin:0 0 1.5rem;text-wrap:balance}
@@ -73,12 +73,13 @@ footer{border-top:1px solid var(--line);padding:1.5rem 0 6rem;color:var(--muted)
 .sbar{position:fixed;left:0;right:0;bottom:0;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);border-top:1px solid var(--line);display:none;justify-content:center;z-index:6}
 .sbar.on{display:flex}
 @media (max-width:860px){.hero{grid-template-columns:1fr;gap:2rem}.gets,.steps{grid-template-columns:1fr}.phones figure{flex-basis:46%}}
+@media (max-width:520px){.brand small{display:none}.buy .btn{width:100%;padding:.85rem 1rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
- <a class="brand" href="/pastil-pets/farmacii-veterinare/"><img src="/pastil-pets/assets/pastil-512.png" alt="" width="32" height="32">Pastil Pets <small>pentru farmacii veterinare</small></a>
+ <a class="brand" href="/pastil-pets/farmacii-veterinare/"><img src="/pastil-pets/assets/pets-512.png" alt="" width="32" height="32">Pastil Pets <small>pentru farmacii veterinare</small></a>
  <span class="sp"></span>
  <a class="lang" href="/pastil-pets/vet-pharmacies/" hreflang="en" lang="en">EN</a>
 </div></header>
@@ -87,10 +88,10 @@ footer{border-top:1px solid var(--line);padding:1.5rem 0 6rem;color:var(--muted)
  <div>
   <h1>Farmacia ta, pe telefonul fiecărui stăpân.</h1>
   <p class="lead">Pastil Pets le amintește de fiecare doză și le arată farmacia ta când tratamentul se termină.</p>
-  <p class="soon">Aplicația e în Google Play, în România. Programul pentru farmacii pornește în curând: rezervă-ți locul acum.</p>
+  <p class="soon">Aplicația e în Google Play. Programul pentru farmacii pornește în curând.</p>
   <div class="buy"><a class="btn" href="/pastil-pets/farmacii-veterinare/inscriere/" data-join>Rezervă locul <span class="tag">3 luni gratuit</span></a>
   <p class="micro">0 lei azi. Fără date despre clienți.</p>
-  <p class="micro"><a href="/pastil-pets/farmacii-veterinare/panou/">Vezi panoul (demo)</a></p></div>
+  <p class="micro"><a href="https://play.google.com/store/apps/details?id=eu.nisico.pets&hl=ro">Aplicația în Google Play</a> · <a href="/pastil-pets/farmacii-veterinare/panou/">Panoul (demo)</a></p></div>
  </div>
  <div>
   <span class="pvlabel">Previzualizare aplicație</span>
@@ -117,7 +118,7 @@ footer{border-top:1px solid var(--line);padding:1.5rem 0 6rem;color:var(--muted)
  <h2>Cum funcționează</h2>
  <ol class="steps">
   <li><div><b>Te înscrii</b><span>5 minute: CUI, autorizația DSVSA, program.</span></div></li>
-  <li><div><b>Primești etichetele</b><span>La lansare: etichete QR și afiș, gata de printat.</span></div></li>
+  <li><div><b>Primești etichetele</b><span>La pornirea programului: etichete QR și afiș, gata de printat.</span></div></li>
   <li><div><b>Lipești, ei revin</b><span>Stăpânul scanează, Pastil Pets îi amintește doza și îl trimite la tine când se termină.</span></div></li>
  </ol>
 </section>
@@ -125,7 +126,7 @@ footer{border-top:1px solid var(--line);padding:1.5rem 0 6rem;color:var(--muted)
 <section id="offer">
  <div class="offer">
   <h2>Farmacii fondatoare: 3 luni gratuit.</h2>
-  <ul><li>0 lei azi. Cele 3 luni încep la lansare.</li><li>Prețul: la cerere. Ți-l spunem înainte de lansare.</li><li>La lansare salvezi un card. Nu se încasează nimic până nu accepți prețul.</li></ul>
+  <ul><li>0 lei azi. Cele 3 luni încep la pornirea programului.</li><li>Prețul: la cerere. Ți-l spunem înainte de pornire.</li><li>La pornire salvezi un card. Nu se încasează nimic până nu accepți prețul.</li></ul>
   <a class="btn" href="/pastil-pets/farmacii-veterinare/inscriere/" data-join>Rezervă locul</a>
  </div>
 </section>
