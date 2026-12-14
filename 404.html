@@ -12,7 +12,10 @@
 (function () {
   var m = /^\/v\/([^/]+)\/([^/]+)\/?$/.exec(location.pathname);
   if (!m) return;
-  var ref = "utm_source=sticker&utm_medium=qr&utm_content=" + encodeURIComponent(m[1] + "/" + m[2]);
+  /* Counter QR (owner 14 Dec 2026, the only QR for now): /v/f/<pharmacy-slug>; the app saves that pharmacy. */
+  var ref = m[1] === "f" && /^[a-z0-9-]{2,40}$/.test(m[2])
+    ? "utm_source=pharmacy&utm_medium=qr&utm_campaign=" + m[2]
+    : "utm_source=sticker&utm_medium=qr&utm_content=" + encodeURIComponent(m[1] + "/" + m[2]);
   location.replace("https://play.google.com/store/apps/details?id=eu.nisico.pets&referrer=" + encodeURIComponent(ref));
 })();
 </script>
