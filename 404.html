@@ -25,22 +25,29 @@
   // Instant partner (16 Dec 2026): a signed counter QR carries ?n=<name>&u=<YYYYMMDD>&g=<signature>; a fresh install
   // gets them through the Play referrer (utm_content=<name>, utm_term=<u>.<g>), the app checks the signature.
   var q = new URLSearchParams(location.search), qn = q.get("n"), qu = q.get("u"), qg = q.get("g");
-  var signed = m[1] === "f" && qn && /^\d{8}$/.test(qu || "") && /^[A-Za-z0-9_-]{86}$/.test(qg || "");
-  var ref = m[1] === "f" && /^[a-z0-9-]{2,40}$/.test(m[2])
-    ? "utm_source=pharmacy&utm_medium=qr&utm_campaign=" + m[2] + (signed ? "&utm_content=" + encodeURIComponent(qn.slice(0, 60)) + "&utm_term=" + qu + "." + qg + ["p", "a", "h"].map(function (k) { var v = q.get(k); return v ? "&p" + k + "=" + encodeURIComponent(v.slice(0, 90)) : ""; }).join("") : "")
+  // Pastil Vita shops (16 Dec 2026): /v/m/<slug> is the same signed counter QR for the Vita app (it also carries d=
+  // discount code, w= web shop). The Vita app has no verified links yet, so Chrome opens it by its own scheme.
+  var vita = m[1] === "m", counter = m[1] === "f" || vita;
+  var signed = counter && qn && /^\d{8}$/.test(qu || "") && /^[A-Za-z0-9_-]{86}$/.test(qg || "");
+  var ref = counter && /^[a-z0-9-]{2,40}$/.test(m[2])
+    ? "utm_source=pharmacy&utm_medium=qr&utm_campaign=" + m[2] + (signed ? "&utm_content=" + encodeURIComponent(qn.slice(0, 60)) + "&utm_term=" + qu + "." + qg + ["p", "a", "h", "d", "w"].map(function (k) { var v = q.get(k); return v ? "&p" + k + "=" + encodeURIComponent(v.slice(0, 120)) : ""; }).join("") : "")
     : name
     ? "utm_source=preview&utm_medium=qr&utm_content=" + encodeURIComponent(name)
     : "utm_source=sticker&utm_medium=qr&utm_content=" + encodeURIComponent(m[1] + "/" + m[2]);
-  var play = "https://play.google.com/store/apps/details?id=eu.nisico.pets&referrer=" + encodeURIComponent(ref);
-  var open = "intent://nisico.eu" + location.pathname + (signed ? location.search : "") + "#Intent;scheme=https;package=eu.nisico.pets;S.browser_fallback_url=" + encodeURIComponent(play) + ";end";
-  window.ppLinks = { play: play, open: open, name: name };
+  var pkg = vita ? "eu.nisico.supplements" : "eu.nisico.pets";
+  var play = "https://play.google.com/store/apps/details?id=" + pkg + "&referrer=" + encodeURIComponent(ref);
+  var open = vita
+    ? "intent://v/f/" + m[2] + (signed ? location.search : "") + "#Intent;scheme=pastilvita;package=" + pkg + ";S.browser_fallback_url=" + encodeURIComponent(play) + ";end"
+    : "intent://nisico.eu" + location.pathname + (signed ? location.search : "") + "#Intent;scheme=https;package=" + pkg + ";S.browser_fallback_url=" + encodeURIComponent(play) + ";end";
+  window.ppLinks = { play: play, open: open, name: name, vita: vita };
   if (/Android/i.test(navigator.userAgent)) location.replace(open);
   // iPhone / iPad (debate round 4, 16 Dec 2026): no dead end at the Play page. A partner preview opens the web demo; a
   // counter QR shows the pharmacy itself (name, Call, Directions, save to contacts) and says iPhone comes soon.
   // Nothing is sent or counted from here.
   else if (/iPhone|iPad|iPod|Macintosh.*Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent))) {
     if (name) { location.replace("/pastil-pets/demo/?n=" + encodeURIComponent(name)); return; }
-    if (m[1] === "f") window.ppIos = { name: (qn || "").slice(0, 60), phone: (q.get("p") || "").slice(0, 30), addr: (q.get("a") || "").slice(0, 90), hours: (q.get("h") || "").slice(0, 90) };
+    if (counter) window.ppIos = { vita: vita, name: (qn || "").slice(0, 60), phone: (q.get("p") || "").slice(0, 30), addr: (q.get("a") || "").slice(0, 90), hours: (q.get("h") || "").slice(0, 90), code: vita && /^[A-Za-z0-9-]{2,20}$/.test(q.get("d") || "") ? q.get("d").toUpperCase() : "" };
+    // The web shop link stays in the app only (it checks the signature); this page shows no link from the URL.
     else location.replace(play);
   }
   else location.replace(play);
@@ -60,9 +67,14 @@
 <p id="iosaddr" style="margin:.2rem 0 0;color:#4b5d66"></p>
 <p id="ioshours" style="margin:.2rem 0 0;color:#4b5d66"></p>
 <p style="display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0 0"><a id="ioscall" style="flex:1;text-align:center;padding:.8rem;border-radius:.8rem;background:#2F6DAE;color:#fff;font-weight:700;text-decoration:none">Sună</a><a id="iosmap" style="flex:1;text-align:center;padding:.8rem;border-radius:.8rem;border:2px solid #2F6DAE;color:#2F6DAE;font-weight:700;text-decoration:none">Traseu</a></p>
+<p id="ioscode" hidden style="margin:1rem 0 0;padding:.7rem;border:2px dashed #2D6464;border-radius:.8rem;text-align:center">Cod de reducere: <b id="ioscodev" style="font-size:1.2rem;letter-spacing:.05em"></b><br><span style="color:#4b5d66;font-size:.9rem">Spuneți-l la casă.</span></p>
 <p style="margin:.6rem 0 0"><a id="iosvcf" href="#" style="display:block;text-align:center;padding:.8rem;border-radius:.8rem;border:2px solid #2F6DAE;color:#2F6DAE;font-weight:700;text-decoration:none">Salvează în contacte</a></p>
 </div>
+<<<<<<< Updated upstream
 <p style="margin:1.2rem 0 0">Poți salva farmacia în contacte. Mementourile Pastil Pets pentru iPhone sunt în pregătire; pe Android aplicația e deja disponibilă.</p>
+=======
+<p id="iostxt" style="margin:1.2rem 0 0">Aplicația Pastil Pets, cu mementouri pentru fiecare doză, e acum pe Android. Versiunea pentru iPhone vine curând.</p>
+>>>>>>> Stashed changes
 </div>
 <header>
 <p class="brand">NISICO TECHNOLOGIES</p>
@@ -72,7 +84,13 @@
 <script>
 if (window.ppIos) {
   var I = window.ppIos, $ = function (i) { return document.getElementById(i); };
-  document.title = (I.name || "Pastil Pets") + " · Pastil Pets";
+  var brand = I.vita ? "Pastil Vita" : "Pastil Pets";
+  document.title = (I.name || brand) + " · " + brand;
+  document.querySelector("#ppios > p").textContent = brand;
+  if (I.vita) {
+    $("iostxt").textContent = "Pastil Vita vă amintește suplimentele și vă arată magazinul când se termină cutia. E acum pe Android; versiunea pentru iPhone vine curând.";
+    if (I.code) { $("ioscodev").textContent = I.code; $("ioscode").hidden = false; }
+  }
   $("ppios").hidden = false; document.querySelector("header").hidden = true;
   $("iosname").textContent = I.name; $("iosaddr").textContent = I.addr; $("ioshours").textContent = I.hours;
   var tel = I.phone.replace(/[^0-9+]/g, "");
@@ -81,8 +99,8 @@ if (window.ppIos) {
   var esc = function (v) { return String(v).replace(/[\\,;]/g, function (c) { return "\\" + c; }); };
   var card = ["BEGIN:VCARD", "VERSION:3.0", "FN:" + esc(I.name), "ORG:" + esc(I.name)].concat(tel ? ["TEL;TYPE=WORK:" + tel] : [], I.addr ? ["ADR;TYPE=WORK:;;" + esc(I.addr) + ";;;;"] : [], I.hours ? ["NOTE:" + esc(I.hours)] : [], ["END:VCARD"]).join("\r\n");
   $("iosvcf").href = URL.createObjectURL(new Blob([card], { type: "text/vcard" }));
-  $("iosvcf").download = (I.name || "farmacie").replace(/[^\w .-]/g, "") + ".vcf";
-} else if (window.ppLinks) { document.getElementById("pp").hidden = false; document.getElementById("ppopen").href = ppLinks.open; document.getElementById("ppplay").href = ppLinks.play; document.querySelector("header").hidden = true; }
+  $("iosvcf").download = (I.name || (I.vita ? "magazin" : "farmacie")).replace(/[^\w .-]/g, "") + ".vcf";
+} else if (window.ppLinks) { if (ppLinks.vita) document.querySelector("#pp > p").textContent = "Pastil Vita"; document.getElementById("pp").hidden = false; document.getElementById("ppopen").href = ppLinks.open; document.getElementById("ppplay").href = ppLinks.play; document.querySelector("header").hidden = true; }
 </script>
 </body>
 </html>
