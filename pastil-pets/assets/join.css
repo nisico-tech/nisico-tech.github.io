@@ -155,3 +155,5 @@ textarea{font:inherit;color:inherit;background:#fff;border:1.5px solid var(--lin
 .donepage .pay h2,.donepage .next h2{font-size:1.15rem;margin:0 0 .4rem}.donepage .pay .price{font-size:1.35rem;font-weight:800;margin:.2rem 0 .5rem}
 .donepage .pay ul{margin:.2rem 0 1rem;padding-left:1.2rem}.donepage .pay .btn{display:block;text-align:center}
 .donepage .next{background:#e3f3ea;border-radius:16px;padding:1rem 1.2rem;margin:1rem 0}.donepage .next ol{margin:.3rem 0 .5rem;padding-left:1.3rem;font-weight:700}
+.donepage .dqr{max-width:16rem;margin:.6rem auto}.donepage .dqr svg{width:100%;height:auto;display:block}
+@media print{body *{visibility:hidden}.dqr-box,.dqr-box *{visibility:visible}.dqr-box{position:absolute;inset:0;border:0}.dqr-box .btn{display:none}}
