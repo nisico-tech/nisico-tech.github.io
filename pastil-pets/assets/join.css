@@ -157,3 +157,9 @@ textarea{font:inherit;color:inherit;background:#fff;border:1.5px solid var(--lin
 .donepage .next{background:#e3f3ea;border-radius:16px;padding:1rem 1.2rem;margin:1rem 0}.donepage .next ol{margin:.3rem 0 .5rem;padding-left:1.3rem;font-weight:700}
 .donepage .dqr{max-width:16rem;margin:.6rem auto}.donepage .dqr svg{width:100%;height:auto;display:block}
 @media print{body *{visibility:hidden}.dqr-box,.dqr-box *{visibility:visible}.dqr-box{position:absolute;inset:0;border:0}.dqr-box .btn{display:none}}
+.staff{font-style:italic;margin:.2rem 0 .8rem}.poster{display:none}
+@media print{@page{size:A5;margin:12mm}body:has(.poster) *{visibility:hidden;transform:none!important;animation:none!important;filter:none!important;contain:none!important}body:has(.poster) .dqr-box{display:none}body:has(.poster) #join>.donepage{display:block!important}
+body:has(.poster) .poster,body:has(.poster) .poster *{visibility:visible}
+.poster{display:flex;position:fixed;inset:0;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#14213d;font-family:system-ui,sans-serif}
+.poster .pk{font-size:14pt;margin:0 0 4mm;font-weight:700}.poster h2{font-size:24pt;line-height:1.15;margin:0 0 8mm;max-width:110mm}
+.poster .pq{width:85mm;height:85mm}.poster .pq svg{width:100%;height:100%}.poster .pn{font-size:18pt;font-weight:700;margin:6mm 0 2mm}.poster .ps{font-size:11pt;margin:0}}
