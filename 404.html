@@ -27,26 +27,27 @@
   var q = new URLSearchParams(location.search), qn = q.get("n"), qu = q.get("u"), qg = q.get("g");
   // Pastil Vita shops (16 Dec 2026): /v/m/<slug> is the same signed counter QR for the Vita app (it also carries d=
   // discount code, w= web shop). The Vita app has no verified links yet, so Chrome opens it by its own scheme.
-  var vita = m[1] === "m", counter = m[1] === "f" || vita;
+  // Pastil (human pharmacies, 16 Dec 2026): /v/h/<slug> is the same signed counter QR for the Pastil app (scheme meds).
+  var vita = m[1] === "m", human = m[1] === "h", counter = m[1] === "f" || vita || human;
   var signed = counter && qn && /^\d{8}$/.test(qu || "") && /^[A-Za-z0-9_-]{86}$/.test(qg || "");
   var ref = counter && /^[a-z0-9-]{2,40}$/.test(m[2])
     ? "utm_source=pharmacy&utm_medium=qr&utm_campaign=" + m[2] + (signed ? "&utm_content=" + encodeURIComponent(qn.slice(0, 60)) + "&utm_term=" + qu + "." + qg + ["p", "a", "h", "d", "w"].map(function (k) { var v = q.get(k); return v ? "&p" + k + "=" + encodeURIComponent(v.slice(0, 120)) : ""; }).join("") : "")
     : name
     ? "utm_source=preview&utm_medium=qr&utm_content=" + encodeURIComponent(name)
     : "utm_source=sticker&utm_medium=qr&utm_content=" + encodeURIComponent(m[1] + "/" + m[2]);
-  var pkg = vita ? "eu.nisico.supplements" : "eu.nisico.pets";
+  var pkg = vita ? "eu.nisico.supplements" : human ? "eu.nisico.meds" : "eu.nisico.pets";
   var play = "https://play.google.com/store/apps/details?id=" + pkg + "&referrer=" + encodeURIComponent(ref);
-  var open = vita
-    ? "intent://v/f/" + m[2] + (signed ? location.search : "") + "#Intent;scheme=pastilvita;package=" + pkg + ";S.browser_fallback_url=" + encodeURIComponent(play) + ";end"
+  var open = vita || human
+    ? "intent://v/f/" + m[2] + (signed ? location.search : "") + "#Intent;scheme=" + (vita ? "pastilvita" : "meds") + ";package=" + pkg + ";S.browser_fallback_url=" + encodeURIComponent(play) + ";end"
     : "intent://nisico.eu" + location.pathname + (signed ? location.search : "") + "#Intent;scheme=https;package=" + pkg + ";S.browser_fallback_url=" + encodeURIComponent(play) + ";end";
-  window.ppLinks = { play: play, open: open, name: name, vita: vita };
+  window.ppLinks = { play: play, open: open, name: name, vita: vita, human: human };
   if (/Android/i.test(navigator.userAgent)) location.replace(open);
   // iPhone / iPad (debate round 4, 16 Dec 2026): no dead end at the Play page. A partner preview opens the web demo; a
   // counter QR shows the pharmacy itself (name, Call, Directions, save to contacts) and says iPhone comes soon.
   // Nothing is sent or counted from here.
   else if (/iPhone|iPad|iPod|Macintosh.*Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent))) {
     if (name) { location.replace("/pastil-pets/demo/?n=" + encodeURIComponent(name)); return; }
-    if (counter) window.ppIos = { vita: vita, name: (qn || "").slice(0, 60), phone: (q.get("p") || "").slice(0, 30), addr: (q.get("a") || "").slice(0, 90), hours: (q.get("h") || "").slice(0, 90), code: vita && /^[A-Za-z0-9-]{2,20}$/.test(q.get("d") || "") ? q.get("d").toUpperCase() : "" };
+    if (counter) window.ppIos = { vita: vita, human: human, name: (qn || "").slice(0, 60), phone: (q.get("p") || "").slice(0, 30), addr: (q.get("a") || "").slice(0, 90), hours: (q.get("h") || "").slice(0, 90), code: vita && /^[A-Za-z0-9-]{2,20}$/.test(q.get("d") || "") ? q.get("d").toUpperCase() : "" };
     // The web shop link stays in the app only (it checks the signature); this page shows no link from the URL.
     else location.replace(play);
   }
@@ -80,9 +81,10 @@
 <script>
 if (window.ppIos) {
   var I = window.ppIos, $ = function (i) { return document.getElementById(i); };
-  var brand = I.vita ? "Pastil Vita" : "Pastil Pets";
+  var brand = I.vita ? "Pastil Vita" : I.human ? "Pastil" : "Pastil Pets";
   document.title = (I.name || brand) + " · " + brand;
   document.querySelector("#ppios > p").textContent = brand;
+  if (I.human) $("iostxt").textContent = "Pastil vă amintește de fiecare doză și vă arată farmacia când se termină cutia. Vine întâi pe Android; versiunea pentru iPhone vine curând.";
   if (I.vita) {
     $("iostxt").textContent = "Pastil Vita vă amintește suplimentele și vă arată magazinul când se termină cutia. E acum pe Android; versiunea pentru iPhone vine curând.";
     if (I.code) { $("ioscodev").textContent = I.code; $("ioscode").hidden = false; }
@@ -96,7 +98,7 @@ if (window.ppIos) {
   var card = ["BEGIN:VCARD", "VERSION:3.0", "FN:" + esc(I.name), "ORG:" + esc(I.name)].concat(tel ? ["TEL;TYPE=WORK:" + tel] : [], I.addr ? ["ADR;TYPE=WORK:;;" + esc(I.addr) + ";;;;"] : [], I.hours ? ["NOTE:" + esc(I.hours)] : [], ["END:VCARD"]).join("\r\n");
   $("iosvcf").href = URL.createObjectURL(new Blob([card], { type: "text/vcard" }));
   $("iosvcf").download = (I.name || (I.vita ? "magazin" : "farmacie")).replace(/[^\w .-]/g, "") + ".vcf";
-} else if (window.ppLinks) { if (ppLinks.vita) document.querySelector("#pp > p").textContent = "Pastil Vita"; document.getElementById("pp").hidden = false; document.getElementById("ppopen").href = ppLinks.open; document.getElementById("ppplay").href = ppLinks.play; document.querySelector("header").hidden = true; }
+} else if (window.ppLinks) { if (ppLinks.vita || ppLinks.human) document.querySelector("#pp > p").textContent = ppLinks.vita ? "Pastil Vita" : "Pastil"; document.getElementById("pp").hidden = false; document.getElementById("ppopen").href = ppLinks.open; document.getElementById("ppplay").href = ppLinks.play; document.querySelector("header").hidden = true; }
 </script>
 </body>
 </html>
