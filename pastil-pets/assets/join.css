@@ -149,3 +149,9 @@ textarea{font:inherit;color:inherit;background:#fff;border:1.5px solid var(--lin
 .searching{color:var(--muted);font-size:.85rem}
 .hr input[type=time]{font-size:.9rem;padding:.35rem .3rem}
 .hr select{min-height:44px;padding:.35rem .4rem;font-size:.95rem}
+
+/* Payment and next steps on the done page (owner 16 Dec 2026). */
+.donepage .pay{background:#fff;border:2px solid #2f6dae;border-radius:16px;padding:1.1rem 1.2rem;margin:1rem 0}
+.donepage .pay h2,.donepage .next h2{font-size:1.15rem;margin:0 0 .4rem}.donepage .pay .price{font-size:1.35rem;font-weight:800;margin:.2rem 0 .5rem}
+.donepage .pay ul{margin:.2rem 0 1rem;padding-left:1.2rem}.donepage .pay .btn{display:block;text-align:center}
+.donepage .next{background:#e3f3ea;border-radius:16px;padding:1rem 1.2rem;margin:1rem 0}.donepage .next ol{margin:.3rem 0 .5rem;padding-left:1.3rem;font-weight:700}

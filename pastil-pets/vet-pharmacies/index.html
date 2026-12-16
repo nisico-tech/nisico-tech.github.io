@@ -48,7 +48,7 @@ h2{font-size:clamp(1.5rem,3.2vw,2.1rem);letter-spacing:-.02em;line-height:1.1;ma
 .try label{display:block;font-weight:700;margin:0 0 .5rem}
 .tryrow{display:flex;gap:.5rem;flex-wrap:wrap}.tryrow input{flex:1 1 12rem;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem;font:inherit}
 .tryrow input[aria-invalid=true]{border-color:#b3261e}.tryrow .btn{flex:none;margin:0}
-.tryout{display:flex;gap:1rem;align-items:center;margin-top:1rem}.tryout[hidden]{display:none}.tqr{width:150px;height:150px;flex:none}.tqr svg{width:100%;height:100%;display:block}.tryout p{margin:0 0 .4rem}
+.tryout{display:flex;flex-direction:column;gap:.9rem;margin-top:1rem}.tryout[hidden]{display:none}.trydl{display:flex;width:100%;box-sizing:border-box;justify-content:center;font-size:1.1rem}.tryqr{display:flex;gap:1rem;align-items:center}.tqr{width:132px;height:132px;flex:none}.tqr svg{width:100%;height:100%;display:block}.tryout p{margin:0}
 @media (max-width:520px){.tryrow .btn{width:100%}.tryout{flex-direction:column;align-items:flex-start}}
 .soon{display:inline-block;background:#e3f3ea;color:var(--ok);font-weight:700;border-radius:12px;padding:.5rem .8rem;margin:0 0 1.4rem}
 .micro{color:var(--muted);font-size:.97rem;margin:.6rem 0 0}
@@ -98,10 +98,10 @@ footer{border-top:1px solid var(--line);padding:1.5rem 0 6rem;color:var(--muted)
   <form class="try" id="try" novalidate>
    <label for="tryname">See the app with your name</label>
    <div class="tryrow"><input id="tryname" name="name" type="text" maxlength="60" autocomplete="organization" placeholder="Your pharmacy or clinic name" required><button class="btn" type="submit">Show the QR</button></div>
-   <div class="tryout" id="tryout" hidden><div class="tqr"></div><div><p>Scan it with your phone. Pastil Pets opens with your name and sample data. Nothing is saved.</p><p class="micro"><a href="#">On your phone? Open here</a></p></div></div>
+   <div class="tryout" id="tryout" hidden><a class="btn trydl" id="trydl" href="#">Download the demo app</a><div class="tryqr"><div class="tqr"></div><p class="micro">Or scan the QR with your phone. Pastil Pets opens with your name and sample data.</p></div></div>
   </form>
   <div class="buy"><a class="btn" href="/pastil-pets/vet-pharmacies/join/" data-join>Sign up <span class="tag">3 months free</span></a>
-  <p class="micro">Nothing to pay today. No card. No customer data.</p>
+  <p class="micro">Nothing to pay today. 3 months free. No customer data.</p>
   <p class="micro"><a href="https://play.google.com/store/apps/details?id=eu.nisico.pets&hl=en">The app on Google Play</a> · <a href="/pastil-pets/vet-pharmacies/panel/">The panel (demo)</a></p></div>
  </div>
  <div>
@@ -137,7 +137,7 @@ footer{border-top:1px solid var(--line);padding:1.5rem 0 6rem;color:var(--muted)
 <section id="offer">
  <div class="offer">
   <h2>Founding pharmacies and clinics: 3 months free.</h2>
-  <ul><li>Nothing to pay today, no card. The 3 months start when you appear in the app.</li><li>Price: 399 lei a year + VAT, per location, after the 3 free months. Locked for 2 years.</li><li>You pay only if you accept the price. Otherwise you leave the programme with nothing to pay.</li></ul>
+  <ul><li>Nothing to pay today. You save a card when you sign up; the 3 months start when you appear in the app.</li><li>Price: 399 lei a year + VAT, per location, after the 3 free months. Locked for 2 years.</li><li>The first charge comes after the 3 months, with an email 2 days before. Leave any time, no penalties.</li></ul>
   <a class="btn" href="/pastil-pets/vet-pharmacies/join/" data-join>Sign up</a>
  </div>
 </section>
