@@ -49,6 +49,10 @@ h2{font-size:clamp(1.5rem,3.2vw,2.1rem);letter-spacing:-.02em;line-height:1.1;ma
 .tryrow{display:flex;gap:.5rem;flex-wrap:wrap}.tryrow input{flex:1 1 12rem;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem;font:inherit}
 .tryrow input[aria-invalid=true]{border-color:#b3261e}.tryrow .btn{flex:none;margin:0}
 .tryout{display:flex;flex-direction:column;gap:.9rem;margin-top:1rem}.tryout[hidden],.try button[hidden]{display:none}.trydl{display:flex;width:100%;box-sizing:border-box;justify-content:center;font-size:1.1rem}.tryqr{display:flex;gap:1rem;align-items:center}.tqr{width:132px;height:132px;flex:none}.tqr svg{width:100%;height:100%;display:block}.tryout p{margin:0}
+.btn.quiet{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+dialog.demo{overflow:visible;padding:0;border:0;border-radius:28px;background:#14213d;box-shadow:0 20px 60px rgba(0,0,0,.35)}dialog.demo::backdrop{background:rgba(10,20,40,.55)}
+dialog.demo iframe{display:block;width:390px;height:min(820px,88vh);border:0;border-radius:22px;margin:10px;background:#fff}
+dialog.demo button{position:absolute;top:-14px;right:-14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#14213d;font-size:1.4rem;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 @media (max-width:520px){.tryrow .btn{width:100%}.tryout{flex-direction:column;align-items:flex-start}}
 .soon{display:inline-block;background:#e3f3ea;color:var(--ok);font-weight:700;border-radius:12px;padding:.5rem .8rem;margin:0 0 1.4rem}
 .micro{color:var(--muted);font-size:.97rem;margin:.6rem 0 0}
@@ -98,7 +102,7 @@ footer{border-top:1px solid var(--line);padding:1.5rem 0 6rem;color:var(--muted)
   <form class="try" id="try" novalidate>
    <label for="tryname">Vezi aplicația cu numele tău</label>
    <div class="tryrow"><input id="tryname" name="name" type="text" maxlength="60" autocomplete="organization" placeholder="Numele farmaciei sau clinicii" required><button class="btn" type="submit">Arată QR-ul</button></div>
-   <div class="tryout" id="tryout" hidden><a class="btn trydl" id="trydl" href="#">Descarcă aplicația demo</a><div class="tryqr"><div class="tqr"></div><p class="micro">Sau scanează QR-ul cu telefonul. Pastil Pets se deschide cu numele tău și date exemplu.</p></div></div>
+   <div class="tryout" id="tryout" hidden><a class="btn trydl" id="tryweb" href="#">Încearcă demo-ul aici</a><a class="btn quiet trydl" id="trydl" href="#">Descarcă aplicația demo</a><div class="tryqr"><div class="tqr"></div><p class="micro">Sau scanează QR-ul cu telefonul. Pastil Pets se deschide cu numele tău și date exemplu.</p></div></div>
   </form>
   <div class="buy"><a class="btn" href="/pastil-pets/farmacii-veterinare/inscriere/" data-join>Înscrie-te <span class="tag">3 luni gratuit</span></a>
   <p class="micro">Gratuit, fără obligații. Dacă vă place și merge: 399 lei/an + TVA pe locație, după 3 luni.</p>
@@ -202,6 +206,7 @@ const sb=document.getElementById("sbar"),hero=document.querySelector(".hero .buy
 new IntersectionObserver(([e])=>sb.classList.toggle("on",!e.isIntersecting&&scrollY>200)).observe(hero);
 }
 </script>
+<dialog class="demo" id="demo" aria-label="Încearcă demo-ul aici"><button type="button" data-close aria-label="Închide">×</button><iframe title="Încearcă demo-ul aici" loading="lazy"></iframe></dialog>
 <script type="module" src="/pastil-pets/assets/preview.js"></script>
 </body>
 </html>
