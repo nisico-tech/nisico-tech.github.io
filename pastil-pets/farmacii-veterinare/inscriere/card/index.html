@@ -7,7 +7,7 @@ textarea{min-height:8rem}.btn{display:block;width:100%;margin-top:1rem;backgroun
 .quiet{background:none;border:2px solid #2f6dae;color:#2f6dae}.ok{background:#e3f3ea;border-radius:14px;padding:1rem}.next{background:#fff;border-radius:14px;padding:1rem 1.2rem;margin:1rem 0}.next ol{font-weight:700;padding-left:1.3rem}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}.chip{font:inherit;font-size:.95rem;padding:.55rem .9rem;border-radius:999px;border:1.5px solid #b9c9dc;background:#fff;color:inherit;min-height:44px}.chip[aria-pressed="true"]{background:#2f6dae;border-color:#2f6dae;color:#fff}
 a{color:#2f6dae}.bar{display:flex;align-items:center;gap:.6rem;font-weight:800}.bar img{border-radius:9px}</style></head><body><main><a class="bar" href="/pastil-pets/farmacii-veterinare/" style="text-decoration:none;color:inherit"><img src="/pastil-pets/assets/pets-512.png" alt="" width="32" height="32">Pastil Pets</a>
-<h1>Continuă cu Pastil Pets</h1><p class="price"><b>399 lei/an + TVA, după cele 3 luni gratuite</b></p><ul><li>Azi nu plătești nimic.</li><li>Prima plată vine după 3 luni, cu email cu 2 zile înainte.</li><li>Poți renunța oricând, dintr-un email.</li></ul>
+<h1>Continuă cu Pastil Pets</h1><p class="price"><b>399 lei/an + TVA, după cele 3 luni gratuite</b></p><ul><li>Azi nu plătești nimic.</li><li>Prima plată vine la sfârșitul celor 3 luni gratuite, cu email cu 2 zile înainte.</li><li>Poți renunța oricând, dintr-un email.</li></ul>
 <a class="btn" id="go" href="#" aria-disabled="true">Continuă</a><p id="st">Pregătim pagina Stripe…</p><p>Cardul îl introduci pe pagina Stripe, nu la noi.</p>
 <p id="no" hidden>Linkul nu mai e valabil sau cardul e deja salvat. Scrie-ne și te ajutăm: <a href="mailto:support@nisico.eu">support@nisico.eu</a></p></main><script>// Funnel counter for the Pastil Pets vet pharmacy page and form (owner, 11 Dec 2026: "how many visit, click to enrol,
 // drop off"). Inlined into both pages by build.mjs. PostHog EU, our shared NISICO project, with the public client key
@@ -42,7 +42,7 @@ a{color:#2f6dae}.bar{display:flex;align-items:center;gap:.6rem;font-weight:800}.
   window.ppTrack = { track: track, link: link, off: off };
 })();
 </script><script>(function(){var T=window.ppTrack||{track:function(){}},q=new URLSearchParams(location.search),ref=(q.get("ref")||"").toUpperCase(),tok=(q.get("t")||"").toLowerCase(),go=document.getElementById("go"),st=document.getElementById("st");
-function none(){st.hidden=true;go.hidden=true;document.getElementById("no").hidden=false;T.track("card_link",{ok:false})}
+function none(){st.hidden=true;go.style.display="none";document.getElementById("no").hidden=false;T.track("card_link",{ok:false})}
 go.addEventListener("click",function(e){if(go.getAttribute("aria-disabled")==="true")e.preventDefault();else T.track("pay_click",{line:"vet"})});
 if(!/^VT-[A-Z0-9]{6}$/.test(ref)||!/^[a-f0-9]{32}$/.test(tok))return none();
 fetch("https://gugomttjtdbmkthzgtfu.supabase.co/functions/v1/business-signup/pay",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({ref:ref,t:tok})}).then(function(r){return r.json()})
