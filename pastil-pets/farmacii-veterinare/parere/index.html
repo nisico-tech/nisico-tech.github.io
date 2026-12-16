@@ -5,10 +5,12 @@ main{max-width:34rem;margin:0 auto;padding:1.5rem 1.25rem 3rem}h1{font-size:1.6r
 input,textarea{width:100%;box-sizing:border-box;font:inherit;padding:.75rem;border:1.5px solid #b9c9dc;border-radius:12px;background:#fff;color:inherit}
 textarea{min-height:8rem}.btn{display:block;width:100%;margin-top:1rem;background:#2f6dae;color:#fff;border:0;border-radius:14px;padding:.9rem;font:inherit;font-weight:700;text-align:center;text-decoration:none;min-height:52px;box-sizing:border-box}
 .quiet{background:none;border:2px solid #2f6dae;color:#2f6dae}.ok{background:#e3f3ea;border-radius:14px;padding:1rem}.next{background:#fff;border-radius:14px;padding:1rem 1.2rem;margin:1rem 0}.next ol{font-weight:700;padding-left:1.3rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}.chip{font:inherit;font-size:.95rem;padding:.55rem .9rem;border-radius:999px;border:1.5px solid #b9c9dc;background:#fff;color:inherit;min-height:44px}.chip[aria-pressed="true"]{background:#2f6dae;border-color:#2f6dae;color:#fff}
 a{color:#2f6dae}.bar{display:flex;align-items:center;gap:.6rem;font-weight:800}.bar img{border-radius:9px}</style></head><body><main><a class="bar" href="/pastil-pets/farmacii-veterinare/" style="text-decoration:none;color:inherit"><img src="/pastil-pets/assets/pets-512.png" alt="" width="32" height="32">Pastil Pets</a>
 <h1>Ce nu-ți place?</h1><p>Spune-ne în câteva cuvinte ce ai schimba. Citim fiecare răspuns.</p>
 <form id="fb" novalidate><label for="n">Numele farmaciei sau clinicii</label><input id="n" name="n" maxlength="60" autocomplete="organization" required>
-<label for="t">Ce nu-ți place sau ce ai schimba</label><textarea id="t" name="t" maxlength="600" required></textarea>
+<div class="chips" role="group"><button type="button" class="chip" aria-pressed="false">Prețul</button><button type="button" class="chip" aria-pressed="false">Nu am timp de încă un lucru</button><button type="button" class="chip" aria-pressed="false">Clienții mei nu folosesc aplicații</button><button type="button" class="chip" aria-pressed="false">Nu am încredere încă</button></div>
+<label for="t">Ce nu-ți place sau ce ai schimba</label><textarea id="t" name="t" maxlength="600"></textarea>
 <input type="text" name="website_url" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
 <button class="btn" type="submit">Trimite</button><p id="e" role="alert" hidden>Nu s-a trimis. Încearcă din nou sau scrie la support@nisico.eu.</p></form>
 <div id="ok" class="ok" hidden><p><b>Mulțumim! Ne ajută mult.</b></p></div>
@@ -46,6 +48,7 @@ a{color:#2f6dae}.bar{display:flex;align-items:center;gap:.6rem;font-weight:800}.
 })();
 </script><script>(function(){var T=window.ppTrack||{track:function(){},link:function(u){return u}},q=new URLSearchParams(location.search),f=document.getElementById("fb"),n=document.getElementById("n");
 T.track("page_view",{page:"feedback"});var g=(q.get("n")||"").trim().slice(0,60);if(g){n.value=g;var j=document.getElementById("j");j.href=j.getAttribute("href")+"?n="+encodeURIComponent(g);}
-f.addEventListener("submit",function(e){e.preventDefault();var t=f.t.value.trim();if(n.value.trim().length<2){return n.focus()}if(!t){return f.t.focus()}if(f.website_url.value){return}
+document.querySelectorAll(".chip").forEach(function(c){c.addEventListener("click",function(){c.setAttribute("aria-pressed",c.getAttribute("aria-pressed")==="true"?"false":"true")})});
+f.addEventListener("submit",function(e){e.preventDefault();var picked=[].slice.call(document.querySelectorAll('.chip[aria-pressed="true"]')).map(function(c){return c.textContent});var t=picked.concat(f.t.value.trim()?[f.t.value.trim()]:[]).join(" | ").slice(0,600);if(n.value.trim().length<2){return n.focus()}if(!t){return f.t.focus()}if(f.website_url.value){return}
 fetch("https://gugomttjtdbmkthzgtfu.supabase.co/functions/v1/business-signup/feedback",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:n.value.trim(),liked:false,note:t,app:"vet",lang:"ro"})})
 .then(function(r){if(!r.ok)throw r;f.hidden=true;document.getElementById("ok").hidden=false;T.track("feedback_sent")}).catch(function(){document.getElementById("e").hidden=false});});})();</script></body></html>
