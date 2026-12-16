@@ -7,29 +7,45 @@
 <title>Page not found - NISICO TECHNOLOGIES</title>
 <link rel="stylesheet" href="/assets/site.css">
 <script>
-/* Pastil Pets stickers (https://nisico.eu/v/<id>/<pack>?s=<shop>): GitHub Pages has no wildcard routes, so every /v/ link
-   lands here. Until Android App Links open the app, a scanned sticker goes to the Play listing. Nothing is logged. */
+/* Pastil Pets links (https://nisico.eu/v/<id>/<pack>): GitHub Pages has no wildcard routes, so every /v/ link that a
+   browser opens lands here (the app opens /v/ links itself when Android hands them over). Nothing is logged.
+   Counter QR (owner 14 Dec 2026): /v/f/<pharmacy-slug>; the app saves that pharmacy.
+   Partner preview (owner 14 Dec 2026): /v/p/<business name>; the app opens sample pets with that name, saves nothing.
+   Owner 16 Dec 2026 bug: a QR opened inside a browser (camera, Lens, in-app browsers) went to Play even with the app
+   installed, and Play's "Open" carries no name. On Android we now ask Chrome to open the app itself (intent:// with
+   the Pets package); without the app, Chrome follows the fallback to Play with the referrer, as before. Buttons below
+   cover browsers that block the automatic jump. */
 (function () {
   var m = /^\/v\/([^/]+)\/([^/]+)\/?$/.exec(location.pathname);
   if (!m) return;
-  /* Counter QR (owner 14 Dec 2026, the only QR for now): /v/f/<pharmacy-slug>; the app saves that pharmacy. */
-  /* Partner preview (owner 14 Dec 2026): /v/p/<business name>; the app opens sample pets with that name, saves nothing. */
   var name = "";
-  if (m[1] === "p") { try { name = decodeURIComponent(m[2]).slice(0, 40); } catch (e) { name = ""; } }
+  if (m[1] === "p") { try { name = decodeURIComponent(m[2]).slice(0, 60); } catch (e) { name = ""; } }
   var ref = m[1] === "f" && /^[a-z0-9-]{2,40}$/.test(m[2])
     ? "utm_source=pharmacy&utm_medium=qr&utm_campaign=" + m[2]
     : name
     ? "utm_source=preview&utm_medium=qr&utm_content=" + encodeURIComponent(name)
     : "utm_source=sticker&utm_medium=qr&utm_content=" + encodeURIComponent(m[1] + "/" + m[2]);
-  location.replace("https://play.google.com/store/apps/details?id=eu.nisico.pets&referrer=" + encodeURIComponent(ref));
+  var play = "https://play.google.com/store/apps/details?id=eu.nisico.pets&referrer=" + encodeURIComponent(ref);
+  var open = "intent://nisico.eu" + location.pathname + "#Intent;scheme=https;package=eu.nisico.pets;S.browser_fallback_url=" + encodeURIComponent(play) + ";end";
+  window.ppLinks = { play: play, open: open, name: name };
+  if (/Android/i.test(navigator.userAgent)) location.replace(open);
+  else location.replace(play);
 })();
 </script>
 </head>
 <body>
+<div id="pp" hidden style="max-width:30rem;margin:2rem auto;padding:0 1rem;font:16px/1.5 system-ui,sans-serif">
+<p style="font-weight:700;font-size:1.2rem">Pastil Pets</p>
+<p><a id="ppopen" href="#" style="display:block;text-align:center;padding:.9rem;border-radius:.8rem;background:#2F6DAE;color:#fff;font-weight:700;text-decoration:none">Deschide în aplicație</a></p>
+<p><a id="ppplay" href="#" style="display:block;text-align:center;padding:.9rem;border-radius:.8rem;border:2px solid #2F6DAE;color:#2F6DAE;font-weight:700;text-decoration:none">Descarcă din Google Play</a></p>
+</div>
 <header>
 <p class="brand">NISICO TECHNOLOGIES</p>
 <h1>Page not found</h1>
 <p class="lead">This page does not exist. Go to the <a href="/">home page</a> to find support, privacy and data deletion pages for each app.</p>
 </header>
+<script>
+if (window.ppLinks) { document.getElementById("pp").hidden = false; document.getElementById("ppopen").href = ppLinks.open; document.getElementById("ppplay").href = ppLinks.play; document.querySelector("header").hidden = true; }
+</script>
 </body>
 </html>
