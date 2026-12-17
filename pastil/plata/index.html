@@ -1,0 +1,59 @@
+<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plata · Pastil</title><meta name="robots" content="noindex"><meta name="theme-color" content="#2f6dae"><link rel="icon" href="/pastil/parteneri/assets/pastil-512.png">
+<style>body{margin:0;background:#eef5fd;color:#10254a;font:1.0625rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:34rem;margin:0 auto;padding:1.5rem 1.25rem 3rem}h1{font-size:1.6rem;margin:.6rem 0 .3rem}a{color:#2f6dae}
+.btn{display:block;width:100%;margin-top:1rem;background:#2f6dae;color:#fff;border-radius:14px;padding:.9rem;font-weight:700;text-align:center;text-decoration:none;min-height:52px;box-sizing:border-box}
+.next{background:#fff;border-radius:14px;padding:1rem 1.2rem;margin:1rem 0}.next ol{font-weight:700;padding-left:1.3rem}.bar{display:flex;align-items:center;gap:.6rem;font-weight:800;text-decoration:none;color:inherit}.bar img{border-radius:9px}.tabs{display:flex;gap:.5rem;margin:1rem 0}.tabs button{flex:1;padding:.7rem;border-radius:12px;border:2px solid #c9dcf2;background:#fff;font:inherit;font-weight:700;color:#10254a}
+.tabs button[aria-pressed=true]{border-color:#2f6dae;background:#e6f0fb}label{display:block;font-weight:600;margin-top:.7rem}input{width:100%;box-sizing:border-box;padding:.75rem;border:1px solid #b9cde6;border-radius:10px;font:inherit;background:#fff}
+.row{display:flex;gap:.6rem}.row>div{flex:1}.test{background:#fff4d6;border-radius:10px;padding:.5rem .8rem;font-size:.9rem;font-weight:600}.price{font-size:1.5rem;font-weight:800;margin:.3rem 0}
+button.btn{border:0;font:inherit;font-weight:700;cursor:pointer}.ghost{background:#fff!important;color:#2f6dae!important;border:2px solid #2f6dae!important}</style></head><body><main><span class="bar">NISICO</span>
+<div id="app"><p id="st">…</p></div></main><script>// Funnel counter for the Pastil partner pages and forms (copy of ../petmeds/vet-pharmacies/track.js, same rules).
+// (not a secret). No cookies, no storage, no PostHog script, no person profiles, no field values: only the event name,
+// the step, the language, the UTM tags of our emails and the email's 6-letter reference code. A random visit id lives
+// in memory and travels to the form in the join link (?v=). Off with Do Not Track, Global Privacy Control or ?notrack=1.
+(function () {
+  const KEY = "phc_o2WNA6fD5cdziXQKShLePBB7hks4zf89K3nF94uW3wpz", HOST = "https://eu.i.posthog.com";
+  const q = new URLSearchParams(location.search);
+  const off = !KEY || navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || q.get("notrack") === "1";
+  const rand = function () { const a = new Uint8Array(9); crypto.getRandomValues(a); return Array.from(a, function (b) { return (b % 36).toString(36); }).join("") + Date.now().toString(36); };
+  const v = /^[a-z0-9]{12,24}$/.test(q.get("v") || "") ? q.get("v") : rand();
+  const carry = {};
+  ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) { const x = q.get(k); if (x && /^[\w.-]{1,40}$/.test(x)) carry[k] = x; });
+  if (/^[a-z0-9]{6}$/.test(q.get("r") || "")) carry.r = q.get("r");
+  function track(event, props) {
+    if (off) return;
+    const p = { app: "pastil_partner_site", line: document.documentElement.dataset.line || "", lang: document.documentElement.lang, page: location.pathname, $current_url: location.origin + location.pathname, $process_person_profile: false };
+    Object.keys(carry).forEach(function (k) { p[k === "r" ? "ref" : k] = carry[k]; });
+    Object.keys(props || {}).forEach(function (k) { p[k] = props[k]; });
+    try {
+      fetch(HOST + "/i/v0/e/", { method: "POST", keepalive: true, mode: "no-cors", headers: { "content-type": "text/plain" }, body: JSON.stringify({ api_key: KEY, event: event, distinct_id: v, properties: p, timestamp: new Date().toISOString() }) }).catch(function () {});
+    } catch { /* never break the page */ }
+  }
+  /** The join link keeps the visit id and the email's tags, so one funnel spans page and form. */
+  function link(href) {
+    const u = new URL(href, location.href);
+    u.searchParams.set("v", v);
+    Object.keys(carry).forEach(function (k) { u.searchParams.set(k, carry[k]); });
+    return u.pathname + u.search;
+  }
+  window.ppTrack = { track: track, link: link, off: off };
+})();
+</script><script>(function(){var S={"ro":{"h":"Plata abonamentului","y":"lei/an + TVA","card":"Card","op":"Transfer bancar (OP)","num":"Număr card","exp":"Expiră (LL/AA)","cvc":"CVC","holder":"Nume pe card","save":"Salvează cardul","note":"Nu se încasează nimic acum. Factura vine pe email cu 2 zile înainte de scadență și doar cu „da”-ul dvs.","opNote":"Primiți pe email factura proformă, cu datele pentru OP.","opBtn":"Trimite-mi factura proformă","ok":"Gata. V-am trimis confirmarea pe email.","later":"Trimite-mi acum și emailurile următoare (raportul de luni și cele de pe parcurs)","sentN":"Trimise: {n} emailuri.","test":"MOD TEST: plată simulată, nimic nu se încasează.","none":"Linkul nu mai e valid. Scrieți-ne:","saved":"Cardul e deja salvat.","stripe":"Continuă la plata securizată","wait":"Se încarcă…","err":"Nu a mers. Încercați din nou."},"en":{"h":"Your plan payment","y":"lei/year + VAT","card":"Card","op":"Bank transfer","num":"Card number","exp":"Expiry (MM/YY)","cvc":"CVC","holder":"Name on card","save":"Save card","note":"Nothing is charged now. The invoice comes by email 2 days before it is due, and only with your yes.","opNote":"You get the pro forma invoice by email, with the transfer details.","opBtn":"Send me the pro forma invoice","ok":"Done. We emailed you the confirmation.","later":"Send me the later emails now too (the Monday report and the ones along the way)","sentN":"Sent: {n} emails.","test":"TEST MODE: simulated payment, nothing is charged.","none":"This link is no longer valid. Write to us:","saved":"Your card is already saved.","stripe":"Continue to secure payment","wait":"Loading…","err":"That did not work. Please try again."}},A="https://gugomttjtdbmkthzgtfu.supabase.co/functions/v1/business-signup",q=new URLSearchParams(location.search),ref=(q.get("ref")||"").toUpperCase(),tok=(q.get("t")||"").toLowerCase(),
+app=document.getElementById("app"),T=window.ppTrack||{track:function(){}},L=S[(navigator.language||"ro").slice(0,2)==="en"?"en":"ro"];
+function post(a,b){return fetch(A+"/"+a,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+function e(t,a,h){var n=document.createElement(t);for(var k in a||{})n.setAttribute(k,a[k]);if(h!=null)n.textContent=h;return n}
+function none(){app.innerHTML="";var p=e("p",{},L.none+" ");p.appendChild(e("a",{href:"mailto:support@nisico.eu"},"support@nisico.eu"));app.appendChild(p)}
+function done(j){app.innerHTML="";app.appendChild(e("h1",{},L.ok));var b=e("button",{class:"btn ghost",type:"button"},L.later),r=e("p");app.appendChild(b);app.appendChild(r);
+b.onclick=function(){b.disabled=true;post("testmails",{ref:ref,t:tok}).then(function(x){r.textContent=L.sentN.replace("{n}",x.sent)}).catch(function(){r.textContent=L.err;b.disabled=false})}}
+function mock(j){var f=e("div"),tabs=e("div",{class:"tabs"}),bc=e("button",{type:"button","aria-pressed":"true"},L.card),bo=e("button",{type:"button","aria-pressed":"false"},L.op),pc=e("div"),po=e("div",{hidden:""}),msg=e("p");
+tabs.appendChild(bc);tabs.appendChild(bo);[[L.num,"4242 4242 4242 4242","cc-number"],[L.holder,j.name,"cc-name"]].forEach(function(x){pc.appendChild(e("label",{},x[0]));pc.appendChild(e("input",{value:x[1],autocomplete:x[2],inputmode:x[2]==="cc-number"?"numeric":"text"}))});
+var row=e("div",{class:"row"});[[L.exp,"12/30"],[L.cvc,"123"]].forEach(function(x){var d=e("div");d.appendChild(e("label",{},x[0]));d.appendChild(e("input",{value:x[1],inputmode:"numeric"}));row.appendChild(d)});pc.appendChild(row);
+var sc=e("button",{class:"btn",type:"button"},L.save);pc.appendChild(sc);pc.appendChild(e("p",{},L.note));po.appendChild(e("p",{},L.opNote));var so=e("button",{class:"btn",type:"button"},L.opBtn);po.appendChild(so);
+bc.onclick=function(){bc.setAttribute("aria-pressed","true");bo.setAttribute("aria-pressed","false");pc.hidden=false;po.hidden=true};bo.onclick=function(){bo.setAttribute("aria-pressed","true");bc.setAttribute("aria-pressed","false");po.hidden=false;pc.hidden=true};
+function pay(m,b){b.disabled=true;msg.textContent=L.wait;post("mockpay",{ref:ref,t:tok,method:m}).then(function(){T.track("mock_pay",{method:m,kind:j.kind});done(j)}).catch(function(){msg.textContent=L.err;b.disabled=false})}
+sc.onclick=function(){pay("card",sc)};so.onclick=function(){pay("transfer",so)};[tabs,pc,po,msg].forEach(function(n){f.appendChild(n)});app.appendChild(f)}
+if(!/^(VT|VI|FA)-[A-Z0-9]{6}$/.test(ref)||!/^[a-f0-9]{32}$/.test(tok))return none();
+post("account",{ref:ref,t:tok}).then(function(j){if(!j.found)return none();if(j.lang==="en"||j.lang==="ro")L=S[j.lang];document.title=L.h+" · "+j.brand;
+app.innerHTML="";app.appendChild(e("h1",{},L.h+" · "+j.brand));app.appendChild(e("p",{},j.name));if(j.price)app.appendChild(e("p",{class:"price"},j.price+" "+L.y));
+if(j.test){app.insertBefore(e("p",{class:"test"},L.test),app.firstChild);return mock(j)}if(j.cardSaved)return app.appendChild(e("p",{},L.saved));
+post("pay",{ref:ref,t:tok}).then(function(p){var u=p&&p.pay;if(!u||!/^https:\/\/checkout\.stripe\.com\//.test(u))return none();var a=e("a",{class:"btn",href:u},L.stripe);app.appendChild(a);app.appendChild(e("p",{},L.note))}).catch(none)}).catch(none);})();</script></body></html>
