@@ -180,3 +180,13 @@ body:has(.poster) .poster,body:has(.poster) .poster *{visibility:visible}
 .p3{-webkit-print-color-adjust:exact;print-color-adjust:exact;display:flex;flex-direction:column;align-items:center;text-align:center;color:#14213d;font-family:system-ui,sans-serif;background:#fff}
 .poster.p3{display:none}
 @media print{body:has(.poster.p3) .poster.p3{display:flex;justify-content:flex-start;padding:0}body:has(.poster.p3) *:not(:has(.poster.p3)):not(.poster.p3):not(.poster.p3 *){display:none!important}}
+/* R30-23: on a phone you cannot scan your own screen; a button opens the test link instead. R30-17: the link to send. */
+.kit-tap{display:none}.kit .kit-tap .btn{margin:.4rem 0;background:#fff;color:#2f6dae;border:2px solid #2f6dae;box-sizing:border-box}
+@media (pointer:coarse) and (max-width:820px){.kit-scan{display:none}.kit-tap{display:block}}.kit-touch .kit-scan{display:none}.kit-touch .kit-tap{display:block}
+.kit-link{background:#eef4fb;border-radius:12px;padding:.7rem .9rem;margin:.8rem 0}.kit-link p{margin:.2rem 0}
+.kit-link-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.kit-link-row input{flex:1 1 14rem;min-width:0;padding:.6rem;border:1px solid #b9c4d2;border-radius:10px;font:inherit;font-size:.95rem;background:#fff}
+.kit .kit-link-row .btn{width:auto;margin:0;flex:none;padding:.6rem 1rem}.kit-link-st{font-size:.85rem;color:#1d8a5a}
+.kit-prev{width:min(288px,100%)}
+/* R30-14: the poster preview's real-size page (148 mm) must not widen the done page past the phone (it needed a zoom-out). */
+.donepage .done-main{grid-template-columns:minmax(0,1fr)}.kit{min-width:0}.kit-prev{contain:inline-size}
+.donepage .ref b{white-space:nowrap}

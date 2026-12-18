@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pastil Pets pentru farmacii și clinici veterinare</title>
-<meta name="description" content="Farmacia sau clinica dvs., în aplicația care le amintește stăpânilor de fiecare doză. QR la ghișeu. Fondatori: 3 luni gratuit.">
+<meta name="description" content="Farmacia sau clinica ta, în aplicația care le amintește stăpânilor de fiecare doză. QR la ghișeu.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#2f6dae">
 <link rel="canonical" href="https://nisico.eu/pastil-pets/farmacii-veterinare/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pastil Pets pentru farmacii și clinici veterinare">
-<meta property="og:description" content="Farmacia sau clinica dvs., în aplicația care le amintește stăpânilor de fiecare doză. QR la ghișeu. Fondatori: 3 luni gratuit.">
+<meta property="og:description" content="Farmacia sau clinica ta, în aplicația care le amintește stăpânilor de fiecare doză. QR la ghișeu.">
 <meta property="og:url" content="https://nisico.eu/pastil-pets/farmacii-veterinare/">
 <meta property="og:image" content="https://nisico.eu/pastil-pets/assets/og-ro.png">
 <meta property="og:image:width" content="1200">
@@ -85,6 +85,11 @@ footer{border-top:1px solid var(--line);padding:1.5rem 0 6rem;color:var(--muted)
 @media (max-width:860px){.hero{grid-template-columns:1fr;gap:2rem}.gets,.steps{grid-template-columns:1fr}.phones figure{flex-basis:46%}}
 @media (max-width:520px){.brand small{display:none}.buy .btn{width:100%;padding:.85rem 1rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.sb{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}.sb.c{justify-content:center}
+.sb a{display:inline-flex;align-items:center;gap:.6rem;background:#000;color:#fff;border:1px solid #a6a6a6;border-radius:10px;padding:.4rem 1.05rem .4rem .8rem;min-height:56px;text-decoration:none;text-align:left;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.sb a:focus-visible{outline:3px solid #9cc3ee;outline-offset:2px}.sb small{display:block;font-size:.66rem;letter-spacing:.03em;line-height:1.1}.sb b{display:block;font-size:1.3rem;font-weight:600;line-height:1.05;letter-spacing:-.01em}
+.sb.sm a{min-height:44px;padding:.3rem .85rem .3rem .65rem;border-radius:8px}.sb.sm b{font-size:1.05rem}.sb.sm svg{width:20px;height:22px}
+.buy .sb{margin-top:.4rem}
 </style>
 </head>
 <body>
@@ -96,72 +101,73 @@ footer{border-top:1px solid var(--line);padding:1.5rem 0 6rem;color:var(--muted)
 <main class="wrap">
 <section class="hero">
  <div>
-  <h1>Farmacia dvs., pe telefonul stăpânilor care o scanează.</h1>
-  <p class="lead">Pastil Pets le amintește de fiecare doză și le arată farmacia dvs. când tratamentul se termină.</p>
+  <h1>Farmacia ta pe telefonul stăpânilor care o scanează.</h1>
+  <p class="lead">Pastil Pets le amintește de fiecare doză și le arată farmacia ta când tratamentul se termină.</p>
   <form class="try" id="try" novalidate>
-   <label for="tryname">Vedeți aplicația cu numele dvs.</label>
-   <div class="tryrow"><input id="tryname" name="name" type="text" maxlength="60" autocomplete="organization" placeholder="Numele farmaciei sau clinicii" required><button class="btn" type="submit">Vedeți demo-ul</button></div>
-   <div class="tryout" id="tryout" hidden><a class="btn trydl" id="tryweb" href="#">Încercați demo-ul aici</a><a class="btn quiet trydl" id="trydl" href="#">Descarcă aplicația demo</a><div class="tryqr"><div class="tqr"></div><p class="micro">Sau scanați QR-ul cu telefonul. Pastil Pets se deschide cu numele dvs. și date exemplu.</p></div></div>
+   <label for="tryname">Vezi aplicația cu numele tău</label>
+   <div class="tryrow"><input id="tryname" name="name" type="text" maxlength="60" autocomplete="organization" placeholder="Numele farmaciei sau clinicii" required><button class="btn" type="submit">Vezi demo-ul</button></div>
+   <div class="tryout" id="tryout" hidden><a class="btn trydl" id="tryweb" href="#">Încearcă demo-ul aici</a><a class="btn quiet trydl" id="trydl" href="#">Descarcă aplicația demo</a><div class="tryqr"><div class="tqr"></div><p class="micro">Sau scanează QR-ul cu telefonul. Pastil Pets se deschide cu numele tău și date exemplu.</p></div></div>
   </form>
-  <div class="buy"><a class="btn" href="/pastil-pets/farmacii-veterinare/inscriere/" data-join>Înscrieți farmacia <span class="tag">3 luni gratuit</span></a>
-  <p class="micro">Gratuit, fără obligații. Primele 3 luni sunt gratuite, din ziua primului client instalat. Dacă vă place și merge, continuați cu 199 lei/an + TVA, doar dacă vreți. Sub 10 clienți din QR? Încă 3 luni gratuite, automat.</p>
-  <p class="micro">Aveți mai multe farmacii? Scrieți-ne pentru un singur cont și o singură factură: <a href="mailto:support@nisico.eu">support@nisico.eu</a></p>
-  <p class="micro"><a href="https://play.google.com/store/apps/details?id=eu.nisico.pets&hl=ro">Aplicația în Google Play</a> · <a href="/pastil-pets/farmacii-veterinare/panou/">Panoul (demo)</a></p></div>
+  <div class="buy"><a class="btn" href="/pastil-pets/farmacii-veterinare/inscriere/" data-join>Înscrie farmacia gratuit</a>
+  <p class="micro">Gratuit, fără obligații. Dacă îți place și merge, continui doar dacă vrei.</p>
+  <p class="micro">Ai mai multe farmacii? Scrie-ne pentru un singur cont și o singură factură: <a href="mailto:support@nisico.eu">support@nisico.eu</a></p>
+  <p class="micro">Aplicația pentru stăpâni:</p><div class="sb sm"><a class="sb-play" href="https://play.google.com/store/apps/details?id=eu.nisico.pets&amp;hl=ro" rel="noopener"><svg viewBox="0 0 24 26" width="26" height="28" aria-hidden="true"><path fill="#00d7fe" d="M1.1 1.1 13.6 13 1.1 24.9c-.4-.3-.6-.8-.6-1.4V2.5c0-.6.2-1.1.6-1.4z"/><path fill="#00f076" d="M17.8 8.9 13.6 13 1.1 1.1c.4-.4 1.1-.5 1.8-.1z"/><path fill="#ffc900" d="M17.8 17.1 13.6 13l4.2-4.1 4.9 2.8c1.2.7 1.2 2 0 2.7z"/><path fill="#ff3a44" d="M17.8 17.1 2.9 25c-.7.4-1.4.3-1.8-.1L13.6 13z"/></svg><span><small>DISPONIBIL PE</small><b>Google Play</b></span></a></div>
+  <p class="micro"><a href="/pastil-pets/farmacii-veterinare/panou/">Panoul (demo)</a></p></div>
  </div>
  <div>
   <span class="pvlabel">Previzualizare aplicație</span>
   <div class="phones">
-   <figure><img src="/pastil-pets/assets/today-ro-540.webp" srcset="/pastil-pets/assets/today-ro-540.webp 540w, /pastil-pets/assets/today-ro.webp 1080w" sizes="(max-width:860px) 46vw, 250px" width="540" height="1170" alt="Ecranul Azi din Pastil Pets: dozele lui Max și farmacia Vet Exemplu"><figcaption>Azi: dozele zilei și farmacia dvs., când se termină ceva.</figcaption></figure>
-   <figure><img src="/pastil-pets/assets/refill-ro-540.webp" srcset="/pastil-pets/assets/refill-ro-540.webp 540w, /pastil-pets/assets/refill-ro.webp 1080w" sizes="(max-width:860px) 46vw, 250px" width="540" height="1170" alt="Ecranul Cumpără din Pastil Pets: farmacia Vet Exemplu, deschisă, cu Sună și Traseu" loading="lazy"><figcaption>Farmacie: farmacia dvs., cu Sună și Traseu.</figcaption></figure>
+   <figure><img src="/pastil-pets/assets/today-ro-540.webp" srcset="/pastil-pets/assets/today-ro-540.webp 540w, /pastil-pets/assets/today-ro.webp 1080w" sizes="(max-width:860px) 46vw, 250px" width="540" height="1170" alt="Ecranul Azi din Pastil Pets: dozele lui Max și farmacia Vet Exemplu"><figcaption>Azi: dozele zilei și farmacia ta, când se termină ceva.</figcaption></figure>
+   <figure><img src="/pastil-pets/assets/refill-ro-540.webp" srcset="/pastil-pets/assets/refill-ro-540.webp 540w, /pastil-pets/assets/refill-ro.webp 1080w" sizes="(max-width:860px) 46vw, 250px" width="540" height="1170" alt="Ecranul Cumpără din Pastil Pets: farmacia Vet Exemplu, deschisă, cu Sună și Traseu" loading="lazy"><figcaption>Farmacie: farmacia ta, cu Sună și Traseu.</figcaption></figure>
   </div>
  </div>
 </section>
 
 <section id="gets">
- <h2>Ce primiți</h2>
+ <h2>Ce primești</h2>
  <ul class="gets">
-  <li><b><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Cifrele dvs., în fiecare săptămână</b><span>Pe email: scanări ale QR-ului, instalări din el, clienți care au deschis aplicația, apăsări pe Sună și Traseu, clienți care spun că au cumpărat din nou de la dvs.</span></li>
-  <li><b><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Numele dvs. în aplicație</b><span>Pe ecranul Farmacie al stăpânului și la mementoul de vaccin sau control, cu programul, Sună și Traseu.</span></li>
-  <li><b><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>QR la ghișeu</b><span>Stăpânul scanează QR-ul de la ghișeu și farmacia dvs. e salvată în aplicația lui. Când se termină tratamentul, îl trimitem la dvs.</span></li>
-  <li><b><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>În curând: În stoc / Lipsă</b><span>Marcați ce aveți. Stăpânul știe înainte să vină.</span></li>
-  <li><b><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Fără nume de clienți</b><span>Numărăm scanări, instalări și câteva apăsări în aplicație, plus răspunsul la „Luat de la dvs.?” și numărul cutiilor adăugate. Nu vedeți și nu primim nume, animale sau medicamente; primiți doar totaluri.</span></li>
+  <li><b><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Cifrele tale, în fiecare săptămână</b><span>Pe email: scanări ale QR-ului, instalări din el, clienți care au deschis aplicația, apăsări pe Sună și Traseu, clienți care spun că au cumpărat din nou de la tine.</span></li>
+  <li><b><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Numele tău în aplicație</b><span>Pe ecranul Farmacie al stăpânului și la mementoul de vaccin sau control, cu programul, Sună și Traseu.</span></li>
+  <li><b><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>QR la ghișeu</b><span>Stăpânul scanează QR-ul de la ghișeu și farmacia ta e salvată în aplicația lui. Când se termină tratamentul, îl trimitem la tine.</span></li>
+  <li><b><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>În curând: În stoc / Lipsă</b><span>Marchezi ce ai. Stăpânul știe înainte să vină.</span></li>
+  <li><b><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Fără nume de clienți</b><span>Numărăm scanări, instalări și câteva apăsări în aplicație, plus răspunsul la „Luat de la farmacie?” și numărul cutiilor adăugate. Nu vezi și nu primim nume, animale sau medicamente; primești doar totaluri.</span></li>
  </ul>
 </section>
 
 <section id="how">
  <h2>Cum funcționează</h2>
  <ol class="steps">
-  <li><div><b>Vă înscrieți</b><span>Un minut, un ecran.</span></div></li>
-  <li><div><b>Primiți afișul</b><span>Afișul A5 cu numele dvs., pe loc: îl tipăriți, îl salvați ca PDF sau îl trimiteți pe WhatsApp.</span></div></li>
-  <li><div><b>Îl puneți lângă terminalul de card</b><span>Stăpânul scanează, Pastil Pets îi amintește doza; când tratamentul se apropie de final, îi arată farmacia dvs.</span></div></li>
+  <li><div><b>Te înscrii</b><span>Un minut, un ecran.</span></div></li>
+  <li><div><b>Primești afișul</b><span>Afișul A5 cu numele tău, pe loc: îl tipărești sau îl salvezi ca PDF.</span></div></li>
+  <li><div><b>Îl pui lângă terminalul de card</b><span>Stăpânul scanează, Pastil Pets îi amintește doza; când tratamentul se apropie de final, îi arată farmacia ta.</span></div></li>
  </ol>
 </section>
 
 <section id="offer">
  <div class="offer">
   <h2>Farmacii și clinici fondatoare</h2>
-  <ul><li>Primele 3 luni sunt gratuite, din ziua primului client instalat. Fără card, fără contract.</li><li>Apoi 199 lei/an + TVA/locație (sub 17 lei pe lună), doar dacă vreți să continuați; preț blocat 2 ani. Sub 10 clienți din QR? Încă 3 luni gratuite, automat.</li><li>Fără acordul dvs., nu facturăm nimic. Plătiți prin OP (transfer bancar) sau card, cu factură pe CUI.</li></ul>
-  <a class="btn" href="/pastil-pets/farmacii-veterinare/inscriere/" data-join>Înscrieți farmacia</a>
+  <ul><li>Primele 3 luni sunt gratuite, din ziua primului client instalat. Fără card, fără contract.</li><li>Apoi 199 lei/an + TVA/locație (sub 17 lei pe lună), doar dacă vrei să continui; preț blocat 2 ani. Sub 10 clienți din QR? Încă 3 luni gratuite, automat.</li><li>Fără acordul tău, nu facturăm nimic. Plătești prin OP (transfer bancar) sau card, cu factură pe CUI.</li></ul>
+  <a class="btn" href="/pastil-pets/farmacii-veterinare/inscriere/" data-join>Înscrie farmacia gratuit</a>
  </div>
 </section>
 
 <section id="faq">
  <h2>Întrebări</h2>
- <details><summary>Ce date vedeți?</summary><p>Un raport pe email în fiecare săptămână, doar cu totaluri: scanări ale QR-ului, instalări din el, clienți care au deschis aplicația, apăsări pe Sună și Traseu, clienți care spun în aplicație că au cumpărat din nou de la dvs. Fără nume și fără date despre animale sau medicamente: acestea rămân pe telefonul stăpânului.</p></details>
+ <details><summary>Ce date vezi?</summary><p>Un raport pe email în fiecare săptămână, doar cu totaluri: scanări ale QR-ului, instalări din el, clienți care au deschis aplicația, apăsări pe Sună și Traseu, clienți care spun în aplicație că au cumpărat din nou de la tine. Fără nume și fără date despre animale sau medicamente: acestea rămân pe telefonul stăpânului.</p></details>
  <details><summary>Pot renunța?</summary><p>Oricând, cu un email. Fără penalități.</p></details>
  <details><summary>Stăpânii plătesc ceva?</summary><p>Nu. Pastil Pets e gratuit pentru ei.</p></details>
- <details><summary>Cineva folosește numele farmaciei mele?</summary><p>Scrieți-ne la support@nisico.eu. Oprim acel QR printr-o actualizare a aplicației, de obicei în cel mult o zi.</p></details>
- <details><summary>Ce se întâmplă dacă nu ajung la 10 clienți?</summary><p>Primiți încă 3 luni gratuite, automat, fără să faceți nimic. Dacă nici după 6 luni nu ajungeți la 10, scoatem numele dvs. din aplicație și nu datorați nimic.</p></details>
- <details><summary>Ce se întâmplă dacă nu continui?</summary><p>Clienții păstrează aplicația și mementourile. Doar cardul „E timpul să cumpărați” nu vă mai arată pe dvs.</p></details>
- <details><summary>Merge și pe iPhone?</summary><p>Aplicația e acum pe Android; pe iPhone vine curând. Până atunci, un client cu iPhone care scanează QR-ul vede fișa farmaciei dvs.: Sună, Traseu și Salvează în contacte, plus lista de așteptare.</p></details>
+ <details><summary>Cineva folosește numele farmaciei mele?</summary><p>Scrie-ne la support@nisico.eu. Oprim acel QR printr-o actualizare a aplicației, de obicei în cel mult o zi.</p></details>
+ <details><summary>Ce se întâmplă dacă nu ajung la 10 clienți?</summary><p>Primești încă 3 luni gratuite, automat, fără să faci nimic. Dacă nici după 6 luni nu ajungi la 10, scoatem numele tău din aplicație și nu datorezi nimic.</p></details>
+ <details><summary>Ce se întâmplă dacă nu continui?</summary><p>Clienții păstrează aplicația și mementourile. Doar cardul „E timpul să cumpărați” nu te mai arată pe tine.</p></details>
+ <details><summary>Merge și pe iPhone?</summary><p>Aplicația e acum pe Android; pe iPhone vine curând. Până atunci, un client cu iPhone care scanează QR-ul vede fișa farmaciei tale: Sună, Traseu și Salvează în contacte.</p></details>
 </section>
 
 <div class="end">
- <h2>Înscrieți farmacia sau clinica dvs.</h2>
- <a class="btn" href="/pastil-pets/farmacii-veterinare/inscriere/" data-join>Înscrieți farmacia <span class="tag">3 luni gratuit</span></a>
+ <h2>Înscrie farmacia sau clinica ta.</h2>
+ <a class="btn" href="/pastil-pets/farmacii-veterinare/inscriere/" data-join>Înscrie farmacia gratuit</a>
  <p class="who">Publicat de NISICO TECHNOLOGIES SRL, România. Întrebări: <a href="mailto:support@nisico.eu">support@nisico.eu</a></p>
 </div>
-<div class="sbar" id="sbar"><a class="btn" href="/pastil-pets/farmacii-veterinare/inscriere/" data-join>Înscrieți farmacia <span class="tag">3 luni gratuit</span></a></div>
+<div class="sbar" id="sbar"><a class="btn" href="/pastil-pets/farmacii-veterinare/inscriere/" data-join>Înscrie farmacia gratuit</a></div>
 <footer><span>NISICO TECHNOLOGIES SRL. Pastil Pets nu oferă sfaturi veterinare.</span><a href="/pastil-pets/farmacii-veterinare/confidentialitate/">Confidențialitate</a></footer>
 </main>
 <script>
@@ -207,7 +213,7 @@ const sb=document.getElementById("sbar"),hero=document.querySelector(".hero .buy
 new IntersectionObserver(([e])=>sb.classList.toggle("on",!e.isIntersecting&&scrollY>200)).observe(hero);
 }
 </script>
-<dialog class="demo" id="demo" aria-label="Încercați demo-ul aici"><button type="button" data-close aria-label="Închide">×</button><iframe title="Încercați demo-ul aici" loading="lazy"></iframe></dialog>
+<dialog class="demo" id="demo" aria-label="Încearcă demo-ul aici"><button type="button" data-close aria-label="Închide">×</button><iframe title="Încearcă demo-ul aici" loading="lazy"></iframe></dialog>
 <script type="module" src="/pastil-pets/assets/preview.js"></script>
 </body>
 </html>

@@ -8,7 +8,7 @@ textarea{min-height:8rem}.btn{display:block;width:100%;margin-top:1rem;backgroun
 .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}.chip{font:inherit;font-size:.95rem;padding:.55rem .9rem;border-radius:999px;border:1.5px solid #b9c9dc;background:#fff;color:inherit;min-height:44px}.chip[aria-pressed="true"]{background:#2f6dae;border-color:#2f6dae;color:#fff}
 a{color:#2f6dae}.bar{display:flex;align-items:center;gap:.6rem;font-weight:800}.bar img{border-radius:9px}</style></head><body><main><a class="bar" href="/pastil-pets/farmacii-veterinare/" style="text-decoration:none;color:inherit"><img src="/pastil-pets/assets/pets-512.png" alt="" width="32" height="32">Pastil Pets</a>
 <h1>Mulțumim!</h1><p id="st">…</p>
-<div class="next"><h2 style="font-size:1.15rem;margin:0">Ce faceți dvs.</h2><ol><li>Puneți afișul lângă terminalul de card.</li><li>Spuneți clienților să-l scaneze.</li></ol><p>Restul facem noi: aplicația, mementourile și actualizările.</p></div>
+<div class="next"><h2 style="font-size:1.15rem;margin:0">Ce faci tu</h2><ol><li>Pune afișul lângă terminalul de card.</li><li>Spune-le clienților să-l scaneze.</li></ol><p>Restul facem noi: aplicația, mementourile și actualizările.</p></div>
 <p>Numele farmaciei apare în aplicație de la prima scanare. Cifrele vin pe email, în fiecare luni.</p><p>Întrebări: <a href="mailto:support@nisico.eu">support@nisico.eu</a></p></main><script>// Funnel counter for the Pastil Pets vet pharmacy page and form (owner, 11 Dec 2026: "how many visit, click to enrol,
 // drop off"). Inlined into both pages by build.mjs. PostHog EU, our shared NISICO project, with the public client key
 // (not a secret). No cookies, no storage, no PostHog script, no person profiles, no field values: only the event name,
@@ -42,6 +42,6 @@ a{color:#2f6dae}.bar{display:flex;align-items:center;gap:.6rem;font-weight:800}.
   window.ppTrack = { track: track, link: link, off: off };
 })();
 </script><script>(function(){var T=window.ppTrack||{track:function(){}},st=document.getElementById("st"),ref=(new URLSearchParams(location.search).get("ref")||"").toUpperCase();
-var ok="Gata, continuați. Azi nu s-a plătit nimic.",wait="Nu vedem încă cardul salvat. Dacă ați închis pagina Stripe, încercați din nou din emailul nostru sau scrieți-ne.";if(!/^VT-[A-Z0-9]{6}$/.test(ref)){st.textContent=wait;return}
+var ok="Gata, poți continua. Azi nu s-a plătit nimic.",wait="Nu vedem încă cardul salvat. Dacă ai închis pagina Stripe, încearcă din nou din emailul nostru sau scrie-ne.";if(!/^VT-[A-Z0-9]{6}$/.test(ref)){st.textContent=wait;return}
 fetch("https://gugomttjtdbmkthzgtfu.supabase.co/functions/v1/business-signup/card",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({ref:ref})}).then(function(r){return r.json()})
 .then(function(j){st.textContent=j&&j.saved?ok:wait;T.track("card_page",{saved:!!(j&&j.saved)})}).catch(function(){st.textContent=wait});})();</script></body></html>
