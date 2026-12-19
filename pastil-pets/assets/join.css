@@ -140,7 +140,6 @@ textarea{font:inherit;color:inherit;background:#fff;border:1.5px solid var(--lin
 .vp-txt b{font-size:1.1rem;overflow-wrap:anywhere}.vp-open{color:#1d7a46;font-weight:700;font-size:.95rem}.vp-sub{color:var(--muted);font-size:.95rem}
 .vp-btn{width:44px;height:44px;flex:none;border-radius:50%;background:#dde9f7;color:#2f6dae;display:grid;place-items:center}
 .donepage{grid-template-columns:1fr!important}.donepage .done-main{display:grid;gap:1rem}
-.ref{margin:0;background:#e3f3ea;border-radius:14px;padding:.8rem 1rem;font-weight:700}.ref b{font-size:1.25rem;letter-spacing:.06em}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .foot{max-width:40rem;margin:0 auto;padding:0 1rem 2rem;color:var(--muted);font-size:.85rem}.foot a{color:var(--blue);display:inline-block;padding:.7rem 0}
 .vp-doc{display:grid;gap:.7rem}.vp-row{display:flex;align-items:center;gap:.8rem}
@@ -189,4 +188,10 @@ body:has(.poster) .poster,body:has(.poster) .poster *{visibility:visible}
 .kit-prev{width:min(288px,100%)}
 /* R30-14: the poster preview's real-size page (148 mm) must not widen the done page past the phone (it needed a zoom-out). */
 .donepage .done-main{grid-template-columns:minmax(0,1fr)}.kit{min-width:0}.kit-prev{contain:inline-size}
-.donepage .ref b{white-space:nowrap}
+/* R31-13: one card level on the success page: the kit sits flat inside the page card (the QR page keeps its own). */
+.done-main .kit{background:none;border:0;border-radius:0;padding:0;margin:0}
+/* R31-14: "Other formats" as a clear secondary button at the bottom; it opens the list of formats. */
+.fmt-more>summary{list-style:none;display:flex;align-items:center;justify-content:center;min-height:48px;background:#fff;color:#2f6dae;border:2px solid #2f6dae;border-radius:99px;font-weight:800;cursor:pointer;box-sizing:border-box;width:100%}
+.fmt-more>summary::-webkit-details-marker{display:none}.fmt-more[open]>summary{margin-bottom:.4rem}
+.fmt-list .btn.alt{display:block;width:100%;margin:.4rem 0;background:#eef4fb;color:#10254a;border:0;border-radius:12px;padding:.75rem 1rem;text-align:left;font:inherit;font-weight:600;cursor:pointer}
+.fmt-list .kit-fmt{margin:.6rem 0 0;text-align:center}

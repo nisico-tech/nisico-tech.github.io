@@ -44,7 +44,7 @@ h2{font-size:clamp(1.5rem,3.2vw,2.1rem);letter-spacing:-.02em;line-height:1.1;ma
 .lead{font-size:1.15rem;color:var(--muted);margin:0 0 1rem;max-width:31rem}
 .soon{color:var(--ink);font-weight:600;margin:0 0 1.4rem;max-width:31rem;border-left:4px solid var(--blue);padding-left:.8rem}
 .micro{color:var(--muted);font-size:.97rem;margin:.6rem 0 0}
-.fast{color:#1d8a5a;font-weight:700;font-size:1.12rem;margin:.55rem 0 0}
+.go{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:31rem}.fast{color:var(--muted);font-size:1.15rem;margin:.55rem 0 0}
 .hero{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;padding-top:2.5rem}
 .phones{display:flex;gap:1rem;justify-content:center;align-items:flex-start}
 .phones figure{margin:0;text-align:center;flex:0 1 250px}
@@ -66,7 +66,7 @@ h2{font-size:clamp(1.5rem,3.2vw,2.1rem);letter-spacing:-.02em;line-height:1.1;ma
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.2rem 1rem;margin-bottom:.6rem;max-width:44rem}
 summary{font-weight:700;cursor:pointer;min-height:48px;display:flex;align-items:center}
 details p{margin:0 0 .9rem;color:var(--muted)}
-.end{text-align:center;padding:3rem 0 4rem}
+.end{text-align:center;padding:3rem 0 4rem}.end .go{margin:0 auto}
 .who{color:var(--muted);font-size:.95rem;margin-top:1.2rem}
 footer{border-top:1px solid var(--line);padding:1.5rem 0 6rem;color:var(--muted);font-size:.92rem;display:flex;gap:1.2rem;flex-wrap:wrap}footer a{display:inline-block;padding:.7rem 0}
 .sbar{position:fixed;left:0;right:0;bottom:0;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);border-top:1px solid var(--line);display:none;justify-content:center;z-index:6}
@@ -149,8 +149,7 @@ function tryBox() {
 // The sample poster comes after this script in the page: run once the page is parsed.
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tryBox); else tryBox();
 </script>
-  <div class="buy"><a class="btn" href="/pastil/pharmacies/join/" data-join>Sign up your pharmacy free</a>
-  <p class="fast">Takes just one minute</p>
+  <div class="buy"><div class="go"><a class="btn" href="/pastil/pharmacies/join/" data-join>Sign up your pharmacy free</a><p class="fast">Takes just one minute</p></div>
   <p class="micro">Free, no card, no strings. You pay only if it worked.</p><p class="micro">More than one pharmacy? Write to us for one account and one invoice: <a href="mailto:support@nisico.eu">support@nisico.eu</a></p>
   </div>
  </div>
@@ -210,8 +209,7 @@ body.bw .p5{--y:#d9d9d9;--b:#111}.psample{margin:1.2rem 0 0}.psample .pbox{width
  <div class="offer">
   <h2>Founding pharmacies: pay only if it worked.</h2>
   <ul><li>3 months free, from the first patient who installs the app from your QR. No card, no strings.</li><li>You pay only if at least 10 patients installed from your QR: 599 lei a year + VAT, under 50 lei a month (724.79 lei a year with VAT), per location, price locked for 2 years. If not, 3 more free months, automatically.</li><li>Before the first invoice you see the numbers in the Monday reports and say yes or no. No invoice without your yes, no auto-renewal. Pay by bank transfer or card, invoiced to your tax ID.</li></ul>
-  <a class="btn" href="/pastil/pharmacies/join/" data-join>Sign up your pharmacy free</a>
-  <p class="fast">Takes just one minute</p>
+  <div class="go"><a class="btn" href="/pastil/pharmacies/join/" data-join>Sign up your pharmacy free</a><p class="fast">Takes just one minute</p></div>
  </div>
 </section>
 
@@ -231,8 +229,7 @@ body.bw .p5{--y:#d9d9d9;--b:#111}.psample{margin:1.2rem 0 0}.psample .pbox{width
 
 <div class="end">
  <h2>Sign up your pharmacy now.</h2>
- <a class="btn" href="/pastil/pharmacies/join/" data-join>Sign up your pharmacy free</a>
-  <p class="fast">Takes just one minute</p>
+ <div class="go"><a class="btn" href="/pastil/pharmacies/join/" data-join>Sign up your pharmacy free</a><p class="fast">Takes just one minute</p></div>
  <p class="who">Published by NISICO TECHNOLOGIES SRL (VAT RO43922705), Romania. Independent of any chain or distributor. Questions: <a href="mailto:support@nisico.eu">support@nisico.eu</a></p>
 </div>
 <div class="sbar" id="sbar"><a class="btn" href="/pastil/pharmacies/join/" data-join>Sign up your pharmacy free</a></div>

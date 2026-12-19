@@ -44,7 +44,7 @@ h2{font-size:clamp(1.5rem,3.2vw,2.1rem);letter-spacing:-.02em;line-height:1.1;ma
 .lead{font-size:1.15rem;color:var(--muted);margin:0 0 1rem;max-width:31rem}
 .soon{color:var(--ink);font-weight:600;margin:0 0 1.4rem;max-width:31rem;border-left:4px solid var(--blue);padding-left:.8rem}
 .micro{color:var(--muted);font-size:.97rem;margin:.6rem 0 0}
-.fast{color:#1d8a5a;font-weight:700;font-size:1.12rem;margin:.55rem 0 0}
+.go{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:31rem}.fast{color:var(--muted);font-size:1.15rem;margin:.55rem 0 0}
 .hero{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;padding-top:2.5rem}
 .phones{display:flex;gap:1rem;justify-content:center;align-items:flex-start}
 .phones figure{margin:0;text-align:center;flex:0 1 250px}
@@ -66,7 +66,7 @@ h2{font-size:clamp(1.5rem,3.2vw,2.1rem);letter-spacing:-.02em;line-height:1.1;ma
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.2rem 1rem;margin-bottom:.6rem;max-width:44rem}
 summary{font-weight:700;cursor:pointer;min-height:48px;display:flex;align-items:center}
 details p{margin:0 0 .9rem;color:var(--muted)}
-.end{text-align:center;padding:3rem 0 4rem}
+.end{text-align:center;padding:3rem 0 4rem}.end .go{margin:0 auto}
 .who{color:var(--muted);font-size:.95rem;margin-top:1.2rem}
 footer{border-top:1px solid var(--line);padding:1.5rem 0 6rem;color:var(--muted);font-size:.92rem;display:flex;gap:1.2rem;flex-wrap:wrap}footer a{display:inline-block;padding:.7rem 0}
 .sbar{position:fixed;left:0;right:0;bottom:0;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);border-top:1px solid var(--line);display:none;justify-content:center;z-index:6}
@@ -103,8 +103,7 @@ footer{border-top:1px solid var(--line);padding:1.5rem 0 6rem;color:var(--muted)
   <p class="lead">Clientul scanează codul QR de la casă și Pastil Vita îl leagă de magazinul tău. Îi amintește porția de pe etichetă și îi arată magazinul tău când se termină cutia.</p>
   <p class="soon">Pastil Vita e în Google Play, în toată România.</p>
   
-  <div class="buy"><a class="btn" href="/pastil-vita/magazine/inscriere/" data-join>Înscrie magazinul gratuit</a>
-  <p class="fast">Durează doar un minut</p>
+  <div class="buy"><div class="go"><a class="btn" href="/pastil-vita/magazine/inscriere/" data-join>Înscrie magazinul gratuit</a><p class="fast">Durează doar un minut</p></div>
   <p class="micro">0 lei azi. Fără card. Nu promitem vânzări și nu vedem cine sunt clienții.</p>
   </div>
  </div>
@@ -146,8 +145,7 @@ footer{border-top:1px solid var(--line);padding:1.5rem 0 6rem;color:var(--muted)
  <div class="offer">
   <h2>3 luni gratuit. Apoi 129 lei pe an + TVA.</h2>
   <ul><li>0 lei azi, fără card.</li><li>Preț de lansare: sub 11 lei pe lună + TVA. Cu TVA: 156,09 lei pe an. Te anunțăm cu 30 de zile înainte de prima plată.</li><li>Înainte de prima plată vezi cifrele din rapoartele primite lunea. Plătești cu cardul sau prin ordin de plată, pe factură. Fără reînnoire automată. Și dacă nu plătești, clienții care te-au salvat te păstrează.</li></ul>
-  <a class="btn" href="/pastil-vita/magazine/inscriere/" data-join>Înscrie magazinul gratuit</a>
-  <p class="fast">Durează doar un minut</p>
+  <div class="go"><a class="btn" href="/pastil-vita/magazine/inscriere/" data-join>Înscrie magazinul gratuit</a><p class="fast">Durează doar un minut</p></div>
  </div>
 </section>
 
@@ -164,8 +162,7 @@ footer{border-top:1px solid var(--line);padding:1.5rem 0 6rem;color:var(--muted)
 
 <div class="end">
  <h2>Înscrie magazinul gratuit.</h2>
- <a class="btn" href="/pastil-vita/magazine/inscriere/" data-join>Înscrie magazinul gratuit</a>
-  <p class="fast">Durează doar un minut</p>
+ <div class="go"><a class="btn" href="/pastil-vita/magazine/inscriere/" data-join>Înscrie magazinul gratuit</a><p class="fast">Durează doar un minut</p></div>
  <p class="who">Publicat de NISICO TECHNOLOGIES SRL (CUI RO43922705), România. Independent de orice lanț sau distribuitor. Întrebări: <a href="mailto:support@nisico.eu">support@nisico.eu</a></p>
 </div>
 <div class="sbar" id="sbar"><a class="btn" href="/pastil-vita/magazine/inscriere/" data-join>Înscrie magazinul gratuit</a></div>
