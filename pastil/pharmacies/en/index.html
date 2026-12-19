@@ -102,6 +102,39 @@ footer{border-top:1px solid var(--line);padding:1.5rem 0 6rem;color:var(--muted)
   <h1>Your pharmacy on the phone of every patient who scans it.</h1>
   <p class="lead">The patient scans the QR at your counter and Pastil saves your pharmacy. It reminds them of every dose and shows your pharmacy when the box runs low.</p>
   <p class="soon">Pastil reaches Google Play soon. Sign-up is open.</p>
+  <style>.try{background:#fff;border:1px solid var(--line,#dbe3ec);border-radius:16px;padding:1rem;margin:0 0 1.4rem;max-width:34rem}.try label{display:block;font-weight:700;margin:0 0 .5rem}.tryrow{display:flex;gap:.5rem;flex-wrap:wrap}.tryrow input{flex:1 1 12rem;min-height:48px;border:1px solid var(--line,#dbe3ec);border-radius:12px;padding:.6rem .8rem;font:inherit}.tryrow input[aria-invalid=true]{border-color:#b3261e}.tryrow .btn{flex:none;margin:0}.try .micro{margin:.5rem 0 0}@media (max-width:520px){.tryrow .btn{width:100%}}</style><form class="try" id="try" data-demo="/pastil/demo/" novalidate><label for="tryname">See the app with your name</label><div class="tryrow"><input id="tryname" name="name" type="text" maxlength="60" autocomplete="organization" placeholder="Your pharmacy's name" required><button class="btn" type="submit">Try the demo</button></div><p class="micro">One minute, right in the browser. Sample data, nothing is saved.</p></form><script>// "See the app with your name" on a partner page (build.mjs tryHtml): the typed name (or the email's ?n=) goes on the
+// hero's sample tile, and the button opens the line's web demo with that name, in the page's language. Inlined.
+(function () {
+  var f = document.getElementById("try");
+  if (!f) return;
+  var i = f.querySelector("input"), b = document.querySelector(".ph-c b"), t = document.querySelector(".ph-tile");
+  var d = b && b.textContent, dt = t && t.textContent;
+  /** Same rules as the app's previewName: no control or markup characters, one space, 2..60 characters, a letter. */
+  function clean(r) {
+    var x = String(r || "").normalize("NFC").replace(/[\p{C}<>{}[\]\\"\x60|^~]/gu, " ").replace(/\s+/g, " ").trim().slice(0, 60).trim();
+    return x.length >= 2 && /\p{L}/u.test(x) ? x : null;
+  }
+  function ini(n) {
+    return n.split(/\s+/).filter(function (w) { return /\p{L}/u.test(w); }).slice(0, 2).map(function (w) { return w.match(/\p{L}/u)[0]; }).join("").toUpperCase();
+  }
+  function show() {
+    var n = clean(i.value);
+    if (b) b.textContent = n || d;
+    if (t) t.textContent = n ? ini(n) : dt;
+  }
+  i.addEventListener("input", show);
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var n = clean(i.value);
+    i.setAttribute("aria-invalid", n ? "false" : "true");
+    if (!n) return i.focus();
+    if (window.ppTrack) window.ppTrack.track("preview_web", { from: "typed" });
+    location.href = f.getAttribute("data-demo") + "?n=" + encodeURIComponent(n) + "&l=" + document.documentElement.lang;
+  });
+  var g = clean(new URLSearchParams(location.search).get("n"));
+  if (g) { i.value = g; show(); }
+})();
+</script>
   <div class="buy"><a class="btn" href="/pastil/pharmacies/join/" data-join>Sign up your pharmacy free</a>
   <p class="fast">Takes just one minute</p>
   <p class="micro">Free, no card, no strings. You pay only if it worked.</p>

@@ -18,6 +18,8 @@
 (function () {
   // Pastil Pets web demo (16 Dec 2026): a reload inside the demo (e.g. /pastil-pets/demo/pets) goes back to its start.
   if (/^\/pastil-pets\/demo\/./.test(location.pathname)) { location.replace("/pastil-pets/demo/"); return; }
+  // Pastil web demo for human pharmacies (19 Dec 2026): the same.
+  if (/^\/pastil\/demo\/./.test(location.pathname)) { location.replace("/pastil/demo/"); return; }
   var m = /^\/v\/([^/]+)\/([^/]+)\/?$/.exec(location.pathname);
   if (!m) return;
   var name = "";
@@ -110,6 +112,9 @@ if (window.ppIos) {
   }
   $("ppios").hidden = false; document.querySelector("header").hidden = true;
   $("iosname").textContent = I.name; $("iosaddr").textContent = I.addr; $("ioshours").textContent = I.hours;
+  // Pharmacist walk 19 Dec 2026: a stopped or unknown QR (no card) showed an empty box with "Save to contacts". Without
+  // a name, only the app's line stays.
+  if (!I.name) $("ppios").querySelector("div").hidden = true;
   var tel = I.phone.replace(/[^0-9+]/g, "");
   if (tel) $("ioscall").href = "tel:" + tel; else $("ioscall").hidden = true;
   if (I.addr) $("iosmap").href = "https://maps.apple.com/?q=" + encodeURIComponent(I.name + ", " + I.addr); else $("iosmap").hidden = true;
