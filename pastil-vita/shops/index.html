@@ -102,9 +102,59 @@ footer{border-top:1px solid var(--line);padding:1.5rem 0 6rem;color:var(--muted)
   <h1>Your shop on the phone of every customer who scans it.</h1>
   <p class="lead">Customers scan the QR code at your till and Pastil Vita links them to your shop. It reminds them of the label serving and shows your shop when the box runs low.</p>
   <p class="soon">Pastil Vita is on Google Play, across Romania.</p>
-  
+  <style>.sb{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}.sb.c{justify-content:center}
+.sb a{display:inline-flex;align-items:center;gap:.6rem;background:#000;color:#fff;border:1px solid #a6a6a6;border-radius:10px;padding:.4rem 1.05rem .4rem .8rem;min-height:56px;text-decoration:none;text-align:left;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.sb a:focus-visible{outline:3px solid #9cc3ee;outline-offset:2px}.sb small{display:block;font-size:.66rem;letter-spacing:.03em;line-height:1.1}.sb b{display:block;font-size:1.3rem;font-weight:600;line-height:1.05;letter-spacing:-.01em}
+.sb.sm a{min-height:44px;padding:.3rem .85rem .3rem .65rem;border-radius:8px}.sb.sm b{font-size:1.05rem}.sb.sm svg{width:20px;height:22px}</style><div class="sb sm"><a class="sb-play" href="https://play.google.com/store/apps/details?id=eu.nisico.supplements&amp;hl=en" rel="noopener"><svg viewBox="0 0 24 26" width="26" height="28" aria-hidden="true"><path fill="#00d7fe" d="M1.1 1.1 13.6 13 1.1 24.9c-.4-.3-.6-.8-.6-1.4V2.5c0-.6.2-1.1.6-1.4z"/><path fill="#00f076" d="M17.8 8.9 13.6 13 1.1 1.1c.4-.4 1.1-.5 1.8-.1z"/><path fill="#ffc900" d="M17.8 17.1 13.6 13l4.2-4.1 4.9 2.8c1.2.7 1.2 2 0 2.7z"/><path fill="#ff3a44" d="M17.8 17.1 2.9 25c-.7.4-1.4.3-1.8-.1L13.6 13z"/></svg><span><small>GET IT ON</small><b>Google Play</b></span></a></div>
+  <style>.try{background:#fff;border:1px solid var(--line,#dbe3ec);border-radius:16px;padding:1rem;margin:0 0 1.4rem;max-width:34rem}.try label{display:block;font-weight:700;margin:0 0 .5rem}.tryrow{display:flex;gap:.5rem;flex-wrap:wrap}.tryrow input{flex:1 1 12rem;min-height:48px;border:1px solid var(--line,#dbe3ec);border-radius:12px;padding:.6rem .8rem;font:inherit}.tryrow input[aria-invalid=true]{border-color:#b3261e}.tryrow .btn{flex:none;margin:0}.try .micro{margin:.5rem 0 0}@media (max-width:520px){.tryrow .btn{width:100%}}</style><form class="try" id="try" data-demo="/pastil-vita/demo/" novalidate><label for="tryname">See the app with your name</label><div class="tryrow"><input id="tryname" name="name" type="text" maxlength="60" autocomplete="organization" placeholder="Your shop's name" required><button class="btn" type="submit">Try the demo</button></div><p class="micro">One minute, right in the browser. Sample data, nothing is saved.</p></form><script>// "See the app with your name" on a partner page (build.mjs tryHtml): the typed name (or the email's ?n=) goes on the
+// hero's sample tile, and the button opens the line's web demo with that name, in the page's language. Inlined.
+function tryBox() {
+  var f = document.getElementById("try");
+  if (!f) return;
+  var i = f.querySelector("input"), b = document.querySelector(".ph-c b"), t = document.querySelector(".ph-tile");
+  var d = b && b.textContent, dt = t && t.textContent;
+  // The sample poster (build.mjs posterSample) takes the name too: its header, its tile and "offered free by".
+  var pn = document.querySelector(".sample .pn"), pb = document.querySelector(".sample .br .o b"), pt = document.querySelector(".sample .pt");
+  var pd = pn && pn.textContent, ptd = pt && pt.textContent;
+  /** Same rules as the app's previewName: no control or markup characters, one space, 2..60 characters, a letter. */
+  function clean(r) {
+    var x = String(r || "").normalize("NFC").replace(/[\p{C}<>{}[\]\\"\x60|^~]/gu, " ").replace(/\s+/g, " ").trim().slice(0, 60).trim();
+    return x.length >= 2 && /\p{L}/u.test(x) ? x : null;
+  }
+  function ini(n) {
+    return n.split(/\s+/).filter(function (w) { return /\p{L}/u.test(w); }).slice(0, 2).map(function (w) { return w.match(/\p{L}/u)[0]; }).join("").toUpperCase();
+  }
+  function show() {
+    var n = clean(i.value);
+    if (b) b.textContent = n || d;
+    if (t) t.textContent = n ? ini(n) : dt;
+    if (pn) pn.textContent = n || pd;
+    if (pb) pb.textContent = n || pd;
+    if (pt) pt.textContent = n ? ini(n) : ptd;
+    // The sign-up buttons carry the name, so the form opens with it filled in (form.js reads ?n=).
+    document.querySelectorAll("a[data-join]").forEach(function (a) {
+      var u = new URL(a.getAttribute("href"), location.href);
+      if (n) u.searchParams.set("n", n); else u.searchParams.delete("n");
+      a.setAttribute("href", u.pathname + u.search);
+    });
+  }
+  i.addEventListener("input", show);
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var n = clean(i.value);
+    i.setAttribute("aria-invalid", n ? "false" : "true");
+    if (!n) return i.focus();
+    if (window.ppTrack) window.ppTrack.track("preview_web", { from: "typed" });
+    location.href = f.getAttribute("data-demo") + "?n=" + encodeURIComponent(n) + "&l=" + document.documentElement.lang;
+  });
+  var g = clean(new URLSearchParams(location.search).get("n"));
+  if (g) { i.value = g; show(); }
+}
+// The sample poster comes after this script in the page: run once the page is parsed.
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tryBox); else tryBox();
+</script>
   <div class="buy"><div class="go"><a class="btn" href="/pastil-vita/shops/join/" data-join>Sign up your shop free</a><p class="fast">Takes just one minute</p></div>
-  <p class="micro">Nothing today. No card. We promise no sales and never see who your customers are.</p>
+  <p class="micro">Nothing today. No card. We promise no sales and never see who your customers are.</p><p class="micro">More than one shop? Write to us for one account and one invoice: <a href="mailto:support@nisico.eu">support@nisico.eu</a></p>
   </div>
  </div>
  <div>
@@ -138,7 +188,25 @@ footer{border-top:1px solid var(--line);padding:1.5rem 0 6rem;color:var(--muted)
   <li><div><b>Get your QR code</b><span>The QR code appears at once: flyer, A4, screen or cashier strip.</span></div></li>
   <li><div><b>Put it at the till, they come back</b><span>Customers scan, take their serving on time and find you when it runs out.</span></div></li>
  </ol>
- 
+ <style>.p5{--y:#F2C230;--b:#2F6DAE;-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center;color:#111;background:#fff;font-family:Inter,system-ui,sans-serif;overflow:hidden}
+.p5 *{box-sizing:border-box}.p5 p,.p5 h2,.p5 ul{margin:0}.p5 .g{flex:1}
+.p5 .ph{display:flex;align-items:center;gap:3mm;text-align:left}.p5 .pt{width:15mm;height:15mm;border-radius:4mm;background:var(--b);color:#fff;font-weight:800;font-size:13pt;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
+.p5 .pt.lg{background:#fff;border:.3mm solid #ccc;width:auto;min-width:15mm;max-width:40mm;padding:1mm}.p5 .pt.lg img{height:100%;width:auto;max-width:38mm;object-fit:contain;display:block}
+.p5 .pn{font-size:16pt;font-weight:800;line-height:1.1}.p5 .ps{font-size:9pt;color:#333}
+.p5 h2{font-weight:900;line-height:1.05;letter-spacing:-.01em}
+.p5 .pill{display:inline-block;background:var(--y);border:.5mm solid #111;border-radius:99mm;font-weight:800;padding:1mm 4mm}
+.p5 .qy{background:var(--y);box-shadow:0 0 0 .5mm #111;display:inline-block}.p5 .qk{background:#fff;border:.8mm solid #111}.p5 .qk svg{display:block;width:100%;height:100%}
+.p5 .sc{font-weight:800}
+.p5 .tk{list-style:none;padding:0;text-align:left}.p5 .tk li{display:flex;align-items:center;font-weight:700;line-height:1.15;text-wrap:balance}
+.p5 .tk i{font-style:normal;flex:none;border-radius:50%;background:var(--b);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900}
+.p5 .br{display:flex;align-items:center;text-align:left}.p5 .br img{flex:none;display:block}.p5 .br .n{font-weight:900;line-height:1}.p5 .br .o{line-height:1.25}
+.p5 .wr{width:100%;border:.7mm solid #111;border-radius:3mm;text-align:left;font-weight:700;padding:4mm 5mm;font-size:11pt;line-height:1;display:flex;flex-direction:column;gap:5.5mm}
+.p5 .l{display:inline-block;border-bottom:.4mm solid #111}
+.p5 .bk{width:100%;text-align:left;font-weight:700}.p5 table{width:100%;border-collapse:collapse;font-size:10pt;text-align:center}.p5 td,.p5 th{border:.35mm solid #111;padding:1mm}.p5 td{height:7.5mm}
+body.bw .p5{--y:#d9d9d9;--b:#111}.psample{margin:1.2rem 0 0}.psample .pbox{width:74mm;height:105mm;overflow:hidden;border:1px solid var(--line,#dbe3ec);border-radius:10px;box-shadow:0 6px 20px rgba(16,42,67,.12);background:#fff}.psample .p5{width:148mm;height:210mm;padding:10mm 11mm;transform:scale(.5);transform-origin:0 0}.psample .p5 .ph{width:auto;margin:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}.psample figcaption{color:var(--muted,#5b6b7a);font-size:.95rem;margin:.5rem 0 0}</style>
+<figure class="psample" aria-label="Your A5 poster, with your shop's name. You get it right after signup, ready to print."><div class="pbox"><div class="p5 sample"><div class="ph"><div class="pt">EH</div><div><p class="pn">Example Health Shop</p><p class="ps">Your shop&#39;s address</p></div></div><div style="height:3mm;flex:none"></div>
+<h2 style="font-size:30pt">Never miss a serving</h2><div style="height:2.5mm;flex:none"></div><span class="pill" style="font-size:13pt">Free · no account</span><div style="height:5mm;flex:none"></div><div class="qy" style="padding:4.5mm;border-radius:7mm"><div class="qk" style="padding:4mm;border-radius:4mm"><div style="width:68mm;height:68mm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges" role="img" aria-label="QR"><rect width="33" height="33" fill="#fff"/><path d="M2 2h7v1h-7zM12 2h1v1h-1zM14 2h2v1h-2zM17 2h1v1h-1zM19 2h4v1h-4zM24 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM15 3h4v1h-4zM20 3h1v1h-1zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM14 4h2v1h-2zM18 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM26 4h3v1h-3zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h3v1h-3zM14 5h1v1h-1zM16 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h3v1h-3zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM11 6h1v1h-1zM19 6h4v1h-4zM24 6h1v1h-1zM26 6h3v1h-3zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h2v1h-2zM13 7h2v1h-2zM17 7h2v1h-2zM22 7h1v1h-1zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h7v1h-7zM11 9h3v1h-3zM16 9h1v1h-1zM20 9h2v1h-2zM2 10h5v1h-5zM8 10h4v1h-4zM13 10h1v1h-1zM17 10h4v1h-4zM22 10h2v1h-2zM25 10h1v1h-1zM27 10h1v1h-1zM29 10h1v1h-1zM2 11h1v1h-1zM4 11h2v1h-2zM12 11h1v1h-1zM14 11h3v1h-3zM18 11h9v1h-9zM30 11h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM6 12h3v1h-3zM12 12h1v1h-1zM15 12h3v1h-3zM22 12h2v1h-2zM25 12h2v1h-2zM5 13h3v1h-3zM9 13h1v1h-1zM14 13h2v1h-2zM17 13h1v1h-1zM24 13h1v1h-1zM27 13h1v1h-1zM29 13h1v1h-1zM3 14h3v1h-3zM8 14h1v1h-1zM10 14h3v1h-3zM14 14h1v1h-1zM16 14h4v1h-4zM27 14h2v1h-2zM2 15h1v1h-1zM10 15h1v1h-1zM18 15h1v1h-1zM21 15h6v1h-6zM30 15h1v1h-1zM8 16h1v1h-1zM12 16h3v1h-3zM17 16h3v1h-3zM24 16h2v1h-2zM27 16h2v1h-2zM2 17h4v1h-4zM9 17h2v1h-2zM13 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM29 17h1v1h-1zM2 18h1v1h-1zM4 18h1v1h-1zM7 18h2v1h-2zM10 18h1v1h-1zM13 18h1v1h-1zM19 18h1v1h-1zM22 18h2v1h-2zM25 18h1v1h-1zM27 18h2v1h-2zM2 19h1v1h-1zM4 19h1v1h-1zM12 19h1v1h-1zM14 19h3v1h-3zM18 19h9v1h-9zM28 19h1v1h-1zM30 19h1v1h-1zM2 20h1v1h-1zM4 20h2v1h-2zM8 20h2v1h-2zM11 20h1v1h-1zM15 20h3v1h-3zM20 20h1v1h-1zM22 20h1v1h-1zM24 20h3v1h-3zM28 20h1v1h-1zM2 21h1v1h-1zM6 21h1v1h-1zM10 21h1v1h-1zM14 21h2v1h-2zM17 21h1v1h-1zM21 21h4v1h-4zM29 21h1v1h-1zM2 22h1v1h-1zM5 22h1v1h-1zM8 22h1v1h-1zM10 22h3v1h-3zM14 22h1v1h-1zM16 22h1v1h-1zM19 22h1v1h-1zM21 22h6v1h-6zM28 22h3v1h-3zM10 23h2v1h-2zM18 23h1v1h-1zM22 23h1v1h-1zM26 23h5v1h-5zM2 24h7v1h-7zM10 24h2v1h-2zM13 24h2v1h-2zM17 24h2v1h-2zM21 24h2v1h-2zM24 24h1v1h-1zM26 24h3v1h-3zM2 25h1v1h-1zM8 25h1v1h-1zM11 25h1v1h-1zM13 25h1v1h-1zM16 25h1v1h-1zM20 25h1v1h-1zM22 25h1v1h-1zM26 25h1v1h-1zM29 25h1v1h-1zM2 26h1v1h-1zM4 26h3v1h-3zM8 26h1v1h-1zM10 26h2v1h-2zM13 26h1v1h-1zM17 26h3v1h-3zM22 26h5v1h-5zM28 26h1v1h-1zM2 27h1v1h-1zM4 27h3v1h-3zM8 27h1v1h-1zM10 27h1v1h-1zM14 27h3v1h-3zM18 27h1v1h-1zM20 27h2v1h-2zM27 27h4v1h-4zM2 28h1v1h-1zM4 28h3v1h-3zM8 28h1v1h-1zM10 28h2v1h-2zM15 28h4v1h-4zM20 28h2v1h-2zM23 28h7v1h-7zM2 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM14 29h2v1h-2zM18 29h1v1h-1zM21 29h2v1h-2zM27 29h1v1h-1zM29 29h1v1h-1zM2 30h7v1h-7zM10 30h1v1h-1zM12 30h1v1h-1zM14 30h1v1h-1zM16 30h1v1h-1zM19 30h3v1h-3zM25 30h1v1h-1zM28 30h1v1h-1z" fill="#111"/></svg></div></div></div><div style="height:1.5mm;flex:none"></div>
+<p class="sc" style="font-size:13pt">Scan with your camera</p><ul class="tk"><li style="margin:1.6mm 0;gap:3.1mm;font-size:14pt"><i style="width:7mm;height:7mm;font-size:11pt"><svg viewBox="0 0 24 24" width="70%" height="70%" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Reminds you of every serving</li><li style="margin:1.6mm 0;gap:3.1mm;font-size:14pt"><i style="width:7mm;height:7mm;font-size:11pt"><svg viewBox="0 0 24 24" width="70%" height="70%" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Warns you before the box runs out</li><li style="margin:1.6mm 0;gap:3.1mm;font-size:14pt"><i style="width:7mm;height:7mm;font-size:11pt"><svg viewBox="0 0 24 24" width="70%" height="70%" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>The shop&#39;s phone, hours and directions</li></ul><div class="g"></div><div class="br" style="gap:3.4mm"><img src="https://nisico.eu/pastil/parteneri/assets/vita-512.png" alt="" style="width:17mm;height:17mm;border-radius:4.1mm"><div><p class="n" style="font-size:23pt">Pastil Vita</p><p class="o" style="font-size:11pt">offered to you free by <b>Example Health Shop</b></p></div></div></div></div><figcaption>Your A5 poster, with your shop's name. You get it right after signup, ready to print.</figcaption></figure>
 </section>
 
 <section id="offer">
