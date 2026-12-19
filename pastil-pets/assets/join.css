@@ -142,7 +142,7 @@ textarea{font:inherit;color:inherit;background:#fff;border:1.5px solid var(--lin
 .donepage{grid-template-columns:1fr!important}.donepage .done-main{display:grid;gap:1rem}
 .ref{margin:0;background:#e3f3ea;border-radius:14px;padding:.8rem 1rem;font-weight:700}.ref b{font-size:1.25rem;letter-spacing:.06em}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.foot{max-width:40rem;margin:0 auto;padding:0 1rem 2rem;color:var(--muted);font-size:.85rem}.foot a{color:var(--blue)}
+.foot{max-width:40rem;margin:0 auto;padding:0 1rem 2rem;color:var(--muted);font-size:.85rem}.foot a{color:var(--blue);display:inline-block;padding:.7rem 0}
 .vp-doc{display:grid;gap:.7rem}.vp-row{display:flex;align-items:center;gap:.8rem}
 .vp-end{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:.7rem;font-size:.92rem;color:var(--muted)}
 .vp-pill{background:#2f6dae;color:#fff;font-weight:700;border-radius:999px;padding:.45rem .9rem}
