@@ -1,0 +1,86 @@
+<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rezervare · Pastil</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#2f6dae"><link rel="icon" href="/pastil/parteneri/assets/pastil-512.png">
+<!-- "Send to pharmacy" answer page (owner 20 Dec 2026): the pharmacy opens it from the list email's links (?k=<key>&a=<answer>).
+     Opening never answers (mail scanners open links): one press does. Talks only to partner-stats /peek and /reply. -->
+<style>body{margin:0;background:#eef5fd;color:#10254a;font:1.0625rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:34rem;margin:0 auto;padding:1.5rem 1.25rem 3rem}h1{font-size:1.5rem;margin:.4rem 0 .2rem}.muted{color:#4a5f80;font-size:.95rem}
+.card{background:#fff;border-radius:14px;padding:1rem 1.2rem;margin:1rem 0}ol{margin:.3rem 0;padding-left:1.3rem}li{margin:.25rem 0}.rx{display:block;color:#4a5f80;font-size:.9rem}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;margin-top:.7rem;border:0;border-radius:14px;padding:.9rem;font:inherit;font-weight:800;min-height:56px;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.ok{background:#1f8a4c;color:#fff}.missing{background:#fff;color:#a4500a;border:2px solid #e6a463}.call{background:#2f6dae;color:#fff}.pick{outline:4px solid #10254a;outline-offset:2px}
+.spam{background:none;border:0;color:#4a5f80;text-decoration:underline;font:inherit;margin-top:1.4rem;cursor:pointer;min-height:44px}.done{font-size:1.25rem;font-weight:800}.phone{font-size:1.4rem;font-weight:800;letter-spacing:.02em}
+</style></head><body><main>
+<div class="muted" id="brand">Pastil</div>
+<h1 id="title">Rezervare</h1>
+<div id="state" class="muted">Se încarcă…</div>
+<div id="box" hidden>
+  <div class="card"><ol id="items"></ol><div id="note" class="muted"></div></div>
+  <div class="card"><div class="muted" id="lPhone">Telefon client</div><div class="phone" id="phone"></div></div>
+  <div id="actions">
+    <button class="btn ok" data-a="ok" id="bOk">Confirm, pregătim</button>
+    <button class="btn missing" data-a="missing" id="bMissing">Lipsește ceva</button>
+    <button class="btn call" data-a="call" id="bCall">Îl sun pe client</button>
+    <button class="spam" data-a="spam" id="bSpam">Nu e un client real</button>
+  </div>
+  <p id="after" class="card" hidden></p>
+</div>
+</main>
+<script>
+(() => {
+  const API = "https://gugomttjtdbmkthzgtfu.supabase.co/functions/v1/partner-stats/";
+  const en = !/^ro\b/i.test(navigator.language || "ro");
+  const W = en ? {
+    title: "Reservation", load: "Loading…", gone: "This reservation is no longer available (kept 48 hours).", cancelled: "The client cancelled this reservation.",
+    lead: (p, w) => `${p} · pickup ${w}`, today: "today", tomorrow: "tomorrow", rx: "prescription: brings it to the counter", note: "Note: ", phone: "Client phone",
+    ok: "Confirmed, we prepare it", missing: "Something is missing", call: "I'll call the client", spam: "Not a real client",
+    done: { ok: "Thank you. The client sees “Confirmed” in the app.", missing: "Thank you. The client sees that something is missing and that you will call.", call: "Thank you. The client sees that you will call.", spam: "Done. This phone can no longer send you lists." },
+    answered: "Answered", again: "You can change the answer.", error: "It did not go through. Try again or call the client.",
+  } : {
+    title: "Rezervare", load: "Se încarcă…", gone: "Rezervarea nu mai e disponibilă (o păstrăm 48 de ore).", cancelled: "Clientul a anulat rezervarea.",
+    lead: (p, w) => `${p} · ridicare ${w}`, today: "azi", tomorrow: "mâine", rx: "cu rețetă: o aduce la ghișeu", note: "Notă: ", phone: "Telefon client",
+    ok: "Confirm, pregătim", missing: "Lipsește ceva", call: "Îl sun pe client", spam: "Nu e un client real",
+    done: { ok: "Mulțumim. Clientul vede „Confirmat” în aplicație.", missing: "Mulțumim. Clientul vede că lipsește ceva și că îl sunați.", call: "Mulțumim. Clientul vede că îl sunați.", spam: "Gata. Acest telefon nu vă mai poate trimite liste." },
+    answered: "Răspuns dat", again: "Puteți schimba răspunsul.", error: "Nu a mers. Încercați din nou sau sunați clientul.",
+  };
+  const $ = (id) => document.getElementById(id);
+  const q = new URLSearchParams(location.search);
+  const k = q.get("k") || "", pre = ["ok", "missing", "call", "spam"].includes(q.get("a")) ? q.get("a") : "";
+  history.replaceState(null, "", location.pathname + "?k=" + encodeURIComponent(k)); // the key stays, the preselected answer goes
+  const call = async (action, body) => {
+    const r = await fetch(API + action, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    return { status: r.status, json: await r.json().catch(() => ({})) };
+  };
+  const text = (el, v) => { el.textContent = v; };
+  const tel = (p) => "tel:" + p.replace(/[^0-9+]/g, "");
+  text($("title"), W.title); text($("state"), W.load); text($("lPhone"), W.phone);
+  ["ok", "missing", "call", "spam"].forEach((a) => text(document.querySelector(`[data-a="${a}"]`), W[a]));
+  function show(d) {
+    text($("brand"), d.kind === "vet" ? "Pastil Pets" : d.kind === "vita" ? "Pastil Vita" : "Pastil");
+    text($("state"), W.lead(d.pharmacy, d.pickup === "today" ? W.today : W.tomorrow));
+    const ol = $("items");
+    d.items.forEach((i) => {
+      const li = document.createElement("li");
+      text(li, [i.n, i.f].filter(Boolean).join(", ") + (i.q ? " - " + i.q : "") + (i.who ? " (" + i.who + ")" : ""));
+      if (i.rx) { const s = document.createElement("span"); s.className = "rx"; text(s, W.rx); li.appendChild(s); }
+      ol.appendChild(li);
+    });
+    if (d.note) text($("note"), W.note + d.note);
+    const a = document.createElement("a"); a.href = tel(d.phone); text(a, d.phone); $("phone").appendChild(a);
+    $("box").hidden = false;
+    if (d.status === "cancelled") { $("actions").hidden = true; return note(W.cancelled); }
+    if (d.status !== "open") note(W.answered + ": " + (W[d.status] || "") + ". " + W.again);
+    const b = document.querySelector(`[data-a="${pre}"]`); if (b && d.status === "open") { b.classList.add("pick"); b.focus(); }
+    $("bCall").dataset.tel = tel(d.phone);
+  }
+  function note(t) { const p = $("after"); text(p, t); p.hidden = false; }
+  document.querySelectorAll("[data-a]").forEach((b) => b.addEventListener("click", async () => {
+    const a = b.dataset.a;
+    const r = await call("reply", { k, a }).catch(() => ({ status: 0 }));
+    if (r.status !== 200) return note(r.status === 409 ? W.cancelled : W.error);
+    note(W.done[a]);
+    if (a === "spam") $("actions").hidden = true;
+    if (a === "call" || a === "missing") location.href = $("bCall").dataset.tel;
+  }));
+  if (!/^[A-Za-z0-9_-]{16,64}$/.test(k)) { text($("state"), W.gone); return; }
+  call("peek", { k }).then((r) => (r.status === 200 ? show(r.json) : text($("state"), W.gone))).catch(() => text($("state"), W.error));
+})();
+</script></body></html>
