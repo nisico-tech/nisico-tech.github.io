@@ -223,7 +223,7 @@ footer{border-top:1px solid var(--line);padding:1.5rem 0 6rem;color:var(--muted)
   const v = /^[a-z0-9]{12,24}$/.test(q.get("v") || "") ? q.get("v") : rand();
   const carry = {};
   ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) { const x = q.get(k); if (x && /^[\w.-]{1,40}$/.test(x)) carry[k] = x; });
-  if (/^[a-z0-9]{6}$/.test(q.get("r") || "")) carry.r = q.get("r");
+  if (/^[a-z0-9]{4,6}$/.test(q.get("r") || "")) carry.r = q.get("r");
   function track(event, props) {
     if (off) return;
     const p = { app: "petmeds_vet_site", lang: document.documentElement.lang, page: location.pathname, $current_url: location.origin + location.pathname, $process_person_profile: false };
