@@ -1,0 +1,54 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Co się Państwu nie podoba? · Pastil Pets</title><meta name="robots" content="noindex"><meta name="theme-color" content="#2f6dae"><link rel="icon" href="/pastil-pets/assets/pets-512.png">
+<style>body{margin:0;background:#eef5fd;color:#10254a;font:1.0625rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:34rem;margin:0 auto;padding:1.5rem 1.25rem 3rem}h1{font-size:1.6rem;margin:.6rem 0 .3rem}label{display:block;font-weight:700;margin:1rem 0 .35rem}
+input,textarea{width:100%;box-sizing:border-box;font:inherit;padding:.75rem;border:1.5px solid #b9c9dc;border-radius:12px;background:#fff;color:inherit}
+textarea{min-height:8rem}.btn{display:block;width:100%;margin-top:1rem;background:#2f6dae;color:#fff;border:0;border-radius:14px;padding:.9rem;font:inherit;font-weight:700;text-align:center;text-decoration:none;min-height:52px;box-sizing:border-box}
+.quiet{background:none;border:2px solid #2f6dae;color:#2f6dae}.ok{background:#e3f3ea;border-radius:14px;padding:1rem}.next{background:#fff;border-radius:14px;padding:1rem 1.2rem;margin:1rem 0}.next ol{font-weight:700;padding-left:1.3rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}.chip{font:inherit;font-size:.95rem;padding:.55rem .9rem;border-radius:999px;border:1.5px solid #b9c9dc;background:#fff;color:inherit;min-height:44px}.chip[aria-pressed="true"]{background:#2f6dae;border-color:#2f6dae;color:#fff}
+a{color:#2f6dae}.bar{display:flex;align-items:center;gap:.6rem;font-weight:800}.bar img{border-radius:9px}</style></head><body><main><a class="bar" href="/pastil-pets/przychodnie-weterynaryjne/" style="text-decoration:none;color:inherit"><img src="/pastil-pets/assets/pets-512.png" alt="" width="32" height="32">Pastil Pets</a>
+<h1>Co się Państwu nie podoba?</h1><p>Proszę napisać w kilku słowach, co by Państwo zmienili. Czytamy każdą odpowiedź.</p>
+<form id="fb" novalidate><label for="n">Nazwa przychodni lub gabinetu</label><input id="n" name="n" maxlength="60" autocomplete="organization" required>
+<div class="chips" role="group"><button type="button" class="chip" aria-pressed="false">Cena</button><button type="button" class="chip" aria-pressed="false">Brak czasu na kolejną rzecz</button><button type="button" class="chip" aria-pressed="false">Moi klienci nie używają aplikacji</button><button type="button" class="chip" aria-pressed="false">Jeszcze nie ufam</button></div>
+<label for="t">Co się nie podoba lub co warto zmienić</label><textarea id="t" name="t" maxlength="600"></textarea>
+<input type="text" name="website_url" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<button class="btn" type="submit">Wyślij</button><p id="e" role="alert" hidden>Nie wysłano. Spróbuj ponownie lub napisz na support@nisico.eu.</p></form>
+<div id="ok" class="ok" hidden><p><b>Dziękujemy! To bardzo pomaga.</b></p></div>
+<a class="btn quiet" id="j" href="/pastil-pets/przychodnie-weterynaryjne/rejestracja/">Mimo to chcą Państwo spróbować? Zarejestruj przychodnię</a></main><script>// Funnel counter for the Pastil Pets vet pharmacy page and form (owner, 11 Dec 2026: "how many visit, click to enrol,
+// drop off"). Inlined into both pages by build.mjs. PostHog EU, our shared NISICO project, with the public client key
+// (not a secret). No cookies, no storage, no PostHog script, no person profiles, no field values: only the event name,
+// the step, the language, the UTM tags of our emails and the email's 6-letter reference code. A random visit id lives
+// in memory and travels to the form in the join link (?v=). Off with Do Not Track, Global Privacy Control or ?notrack=1.
+(function () {
+  const KEY = "phc_o2WNA6fD5cdziXQKShLePBB7hks4zf89K3nF94uW3wpz", HOST = "https://eu.i.posthog.com";
+  const q = new URLSearchParams(location.search);
+  const off = !KEY || navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || q.get("notrack") === "1";
+  const rand = function () { const a = new Uint8Array(9); crypto.getRandomValues(a); return Array.from(a, function (b) { return (b % 36).toString(36); }).join("") + Date.now().toString(36); };
+  const v = /^[a-z0-9]{12,24}$/.test(q.get("v") || "") ? q.get("v") : rand();
+  const carry = {};
+  ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) { const x = q.get(k); if (x && /^[\w.-]{1,40}$/.test(x)) carry[k] = x; });
+  if (/^[a-z0-9]{4,6}$/.test(q.get("r") || "")) carry.r = q.get("r");
+  function track(event, props) {
+    if (off) return;
+    const p = { app: "petmeds_vet_site", lang: document.documentElement.lang, page: location.pathname, $current_url: location.origin + location.pathname, $process_person_profile: false };
+    Object.keys(carry).forEach(function (k) { p[k === "r" ? "ref" : k] = carry[k]; });
+    Object.keys(props || {}).forEach(function (k) { p[k] = props[k]; });
+    try {
+      fetch(HOST + "/i/v0/e/", { method: "POST", keepalive: true, mode: "no-cors", headers: { "content-type": "text/plain" }, body: JSON.stringify({ api_key: KEY, event: event, distinct_id: v, properties: p, timestamp: new Date().toISOString() }) }).catch(function () {});
+    } catch { /* never break the page */ }
+  }
+  /** The join link keeps the visit id and the email's tags, so one funnel spans page and form. */
+  function link(href) {
+    const u = new URL(href, location.href);
+    u.searchParams.set("v", v);
+    Object.keys(carry).forEach(function (k) { u.searchParams.set(k, carry[k]); });
+    return u.pathname + u.search;
+  }
+  window.ppTrack = { track: track, link: link, off: off };
+})();
+</script><script>(function(){var T=window.ppTrack||{track:function(){},link:function(u){return u}},q=new URLSearchParams(location.search),f=document.getElementById("fb"),n=document.getElementById("n");
+T.track("page_view",{page:"feedback"});var g=(q.get("n")||"").trim().slice(0,60);if(g){n.value=g;var j=document.getElementById("j");j.href=j.getAttribute("href")+"?n="+encodeURIComponent(g);}
+document.querySelectorAll(".chip").forEach(function(c){c.addEventListener("click",function(){c.setAttribute("aria-pressed",c.getAttribute("aria-pressed")==="true"?"false":"true")})});
+f.addEventListener("submit",function(e){e.preventDefault();var picked=[].slice.call(document.querySelectorAll('.chip[aria-pressed="true"]')).map(function(c){return c.textContent});var t=picked.concat(f.t.value.trim()?[f.t.value.trim()]:[]).join(" | ").slice(0,600);if(n.value.trim().length<2){return n.focus()}if(!t){return f.t.focus()}if(f.website_url.value){return}
+fetch("https://gugomttjtdbmkthzgtfu.supabase.co/functions/v1/business-signup/feedback",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:n.value.trim(),liked:false,note:t,app:"vet",lang:"pl"})})
+.then(function(r){if(!r.ok)throw r;f.hidden=true;document.getElementById("ok").hidden=false;T.track("feedback_sent")}).catch(function(){document.getElementById("e").hidden=false});});})();</script></body></html>
