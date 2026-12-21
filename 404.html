@@ -22,6 +22,8 @@
   if (/^\/pastil\/demo\/./.test(location.pathname)) { location.replace("/pastil/demo/"); return; }
   var m = /^\/v\/([^/]+)\/([^/]+)\/?$/.exec(location.pathname);
   if (!m) return;
+  // Owner 21 Dec 2026: Gmail's in-app browser showed this page's title, "Page not found", for every pharmacy link.
+  document.title = m[1] === "m" ? "Pastil Vita" : m[1] === "h" ? "Pastil" : "Pastil Pets";
   var name = "";
   if (m[1] === "p") { try { name = decodeURIComponent(m[2]).slice(0, 60); } catch (e) { name = ""; } }
   // Instant partner (16 Dec 2026): a signed counter QR carries ?n=<name>&u=<YYYYMMDD>&g=<signature>; a fresh install
