@@ -16,6 +16,23 @@
    the Pets package); without the app, Chrome follows the fallback to Play with the referrer, as before. Buttons below
    cover browsers that block the automatic jump. */
 (function () {
+  // Stop Ready for Fleets invite links (22 Dec 2026): https://nisico.eu/f/<code> (6-character company code or 8-character
+  // personal invite). Android: Chrome opens Stop Ready itself when it is installed (intent:// with the package, no verified
+  // app link needed), else Play with the code in the install referrer. Other phones: the invite landing. fleet-go counts
+  // one anonymous hit for the company; nothing is stored about the person.
+  var sr = /^\/f\/([2-9A-HJKMNP-Za-hjkmnp-z]{6}(?:[2-9A-HJKMNP-Za-hjkmnp-z]{2})?)\/?$/.exec(location.pathname);
+  if (sr) {
+    var code = sr[1].toUpperCase(), go = "https://tqkyowpqpzrobiodqzdv.supabase.co/functions/v1/fleet-go/f/" + code;
+    document.title = "Stop Ready";
+    if (/Android/i.test(navigator.userAgent)) {
+      try { fetch(go, { mode: "no-cors", keepalive: true, redirect: "manual" }); } catch (e) {}
+      var srPlay = "https://play.google.com/store/apps/details?id=eu.nisico.truckerenglish&referrer=" + encodeURIComponent("fleet_invite=" + code);
+      location.replace("intent://nisico.eu/f/" + code + "#Intent;scheme=https;package=eu.nisico.truckerenglish;S.browser_fallback_url=" + encodeURIComponent(srPlay) + ";end");
+      // In-app browsers that refuse intent:// links stay here: send them on to Play through fleet-go after a moment.
+      setTimeout(function () { location.replace(go); }, 2500);
+    } else location.replace(go);
+    return;
+  }
   // Pastil Pets web demo (16 Dec 2026): a reload inside the demo (e.g. /pastil-pets/demo/pets) goes back to its start.
   // Short email links (22 Dec 2026): /d/<code>/ are static redirect pages; an unknown code opens the vet demo page.
   if (/^\/d\//.test(location.pathname)) { location.replace(/^\/d\/pl/.test(location.pathname) ? "/pastil-pets/przychodnie-weterynaryjne/" : /^\/d\/hu/.test(location.pathname) ? "/pastil-pets/allatpatikak/" : "/pastil-pets/farmacii-veterinare/"); return; }
