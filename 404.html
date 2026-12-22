@@ -17,6 +17,8 @@
    cover browsers that block the automatic jump. */
 (function () {
   // Pastil Pets web demo (16 Dec 2026): a reload inside the demo (e.g. /pastil-pets/demo/pets) goes back to its start.
+  // Short email links (22 Dec 2026): /d/<code>/ are static redirect pages; an unknown code opens the vet demo page.
+  if (/^\/d\//.test(location.pathname)) { location.replace(/^\/d\/pl/.test(location.pathname) ? "/pastil-pets/przychodnie-weterynaryjne/" : "/pastil-pets/farmacii-veterinare/"); return; }
   if (/^\/pastil-pets\/demo\/./.test(location.pathname)) { location.replace("/pastil-pets/demo/"); return; }
   // Pastil web demo for human pharmacies (19 Dec 2026): the same.
   if (/^\/pastil\/demo\/./.test(location.pathname)) { location.replace("/pastil/demo/"); return; }
