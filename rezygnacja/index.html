@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>Rezygnacja · NISICO</title>
 <style>
-/* Polish copy of ../dezabonare/ (Pastil Pets for Polish clinics, 21 Dec 2026). One-click unsubscribe for nisico.eu outreach emails. Opening the link records the opt-out (code from ?c=) via the site's Formspree form; the sender checks these before every send. Hand-copied to the Pages repo (not built by build.py). */
+/* Polish copy of ../dezabonare/ (Pastil Pets for Polish clinics, 21 Dec 2026). One-click unsubscribe for nisico.eu outreach emails. The button records the opt-out (code from ?c=), never the opening alone, via the site's Formspree form; the sender checks these before every send. Hand-copied to the Pages repo (not built by build.py). */
 :root{color-scheme:light;--bg:#f7f6f2;--ink:#0f1115;--mut:#5d6470;--line:#e3e1da;--card:#fffefb;--blue:#2f6bff}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px}
@@ -24,9 +24,9 @@ small{display:block;margin-top:22px;color:var(--mut);font-size:13px}
 </head>
 <body>
 <main>
-  <div class="mark" id="mk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-  <h1 id="t">Gotowe, adres został usunięty.</h1>
-  <p id="m">Nie będziemy już do Państwa pisać.</p>
+  <div class="mark" id="mk" aria-hidden="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h1 id="t">Rezygnacja</h1>
+  <p id="m">Po naciśnięciu przycisku nie będziemy już do Państwa pisać.</p>
   <form id="ask" hidden><label for="em">Adres e-mail, na który wysłaliśmy wiadomość</label><input id="em" type="email" required autocomplete="email" placeholder="biuro@..."><button type="submit">Rezygnuję</button></form>
   <button id="retry" type="button" hidden>Potwierdzam rezygnację</button>
   <small>NISICO · nisico.eu</small>
@@ -46,8 +46,9 @@ small{display:block;margin-top:22px;color:var(--mut);font-size:13px}
   }
   b.addEventListener('click',function(){send();});
   f.addEventListener('submit',function(ev){ev.preventDefault();send(e.value.trim().slice(0,120));});
-  if(code){send();}
-  else{document.getElementById('mk').hidden=true;t.textContent='Rezygnacja';m.textContent='Link dotarł bez kodu. Proszę wpisać adres, a nie będziemy już pisać.';f.hidden=false;}
+  // Nothing is sent on open: mail filters open links and run the page, which would unsubscribe someone who never asked.
+  if(code){b.hidden=false;}
+  else{t.textContent='Rezygnacja';m.textContent='Link dotarł bez kodu. Proszę wpisać adres, a nie będziemy już pisać.';f.hidden=false;}
 })();
 </script>
 </body>
