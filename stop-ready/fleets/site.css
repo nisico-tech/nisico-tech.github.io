@@ -56,6 +56,7 @@ main{max-width:1160px;margin:0 auto;padding:8px 20px 56px}
 .last{text-align:center;padding:32px 0}
 /* apps */
 .top{margin:10px 0 18px}.top h1{font-size:2.4rem}
+.top .for{margin:0 0 6px;font-weight:700;color:var(--y);font-size:1.05rem}
 .progress{display:flex;gap:8px;list-style:none;padding:0;margin:14px 0 0}.progress li{flex:1;max-width:170px;padding-top:8px;border-top:4px solid var(--line);font-size:.84rem;font-weight:650;color:var(--mut)}
 .progress .done{border-color:#8A6A10}.progress .now{border-color:var(--y);color:var(--ink)}
 .card,.msg{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px;max-width:640px;margin-bottom:16px}
