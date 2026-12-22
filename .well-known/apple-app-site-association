@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      { "appIDs": ["K5QF7Z6883.eu.nisico.supplements"], "components": [{ "/": "/v/m/*", "comment": "Pastil Vita shop counter QR" }] },
+      { "appIDs": ["K5QF7Z6883.eu.nisico.meds"], "components": [{ "/": "/v/h/*", "comment": "Pastil human pharmacy counter QR" }] },
+      { "appIDs": ["K5QF7Z6883.eu.nisico.pets"], "components": [
+        { "/": "/v/m/*", "exclude": true },
+        { "/": "/v/h/*", "exclude": true },
+        { "/": "/v/*", "comment": "Pastil Pets counter QR, partner preview, stickers" }
+      ] }
+    ]
+  }
+}
