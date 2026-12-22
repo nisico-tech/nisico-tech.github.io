@@ -103,9 +103,9 @@ footer{border-top:1px solid var(--line);padding:1.5rem 0 6rem;color:var(--muted)
   <p class="lead">Customers scan the QR code at your till and Pastil Vita links them to your shop. It reminds them of the label serving and shows your shop when the box runs low.</p>
   <p class="soon">Pastil Vita is on Google Play, across Romania.</p>
   <style>.sb{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}.sb.c{justify-content:center}
-.sb a{display:inline-flex;align-items:center;gap:.6rem;background:#000;color:#fff;border:1px solid #a6a6a6;border-radius:10px;padding:.4rem 1.05rem .4rem .8rem;min-height:56px;text-decoration:none;text-align:left;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.sb a:focus-visible{outline:3px solid #9cc3ee;outline-offset:2px}.sb small{display:block;font-size:.66rem;letter-spacing:.03em;line-height:1.1}.sb b{display:block;font-size:1.3rem;font-weight:600;line-height:1.05;letter-spacing:-.01em}
-.sb.sm a{min-height:44px;padding:.3rem .85rem .3rem .65rem;border-radius:8px}.sb.sm b{font-size:1.05rem}.sb.sm svg{width:20px;height:22px}</style><div class="sb sm"><a class="sb-play" href="https://play.google.com/store/apps/details?id=eu.nisico.supplements&amp;hl=en" rel="noopener"><svg viewBox="0 0 24 26" width="26" height="28" aria-hidden="true"><path fill="#00d7fe" d="M1.1 1.1 13.6 13 1.1 24.9c-.4-.3-.6-.8-.6-1.4V2.5c0-.6.2-1.1.6-1.4z"/><path fill="#00f076" d="M17.8 8.9 13.6 13 1.1 1.1c.4-.4 1.1-.5 1.8-.1z"/><path fill="#ffc900" d="M17.8 17.1 13.6 13l4.2-4.1 4.9 2.8c1.2.7 1.2 2 0 2.7z"/><path fill="#ff3a44" d="M17.8 17.1 2.9 25c-.7.4-1.4.3-1.8-.1L13.6 13z"/></svg><span><small>GET IT ON</small><b>Google Play</b></span></a></div>
+.sb a,.sb .sb-soon{display:inline-flex;align-items:center;gap:.6rem;background:#000;color:#fff;border:1px solid #a6a6a6;border-radius:10px;padding:.4rem 1.05rem .4rem .8rem;min-height:56px;text-decoration:none;text-align:left;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.sb .sb-soon{cursor:default}.sb a:focus-visible{outline:3px solid #9cc3ee;outline-offset:2px}.sb small{display:block;font-size:.66rem;letter-spacing:.03em;line-height:1.1}.sb b{display:block;font-size:1.3rem;font-weight:600;line-height:1.05;letter-spacing:-.01em}
+.sb.sm a,.sb.sm .sb-soon{min-height:44px;padding:.3rem .85rem .3rem .65rem;border-radius:8px}.sb.sm b{font-size:1.05rem}.sb.sm svg{width:20px;height:22px}</style><div class="sb sm"><a class="sb-play" href="https://play.google.com/store/apps/details?id=eu.nisico.supplements&amp;hl=en" rel="noopener"><svg viewBox="0 0 24 26" width="26" height="28" aria-hidden="true"><path fill="#00d7fe" d="M1.1 1.1 13.6 13 1.1 24.9c-.4-.3-.6-.8-.6-1.4V2.5c0-.6.2-1.1.6-1.4z"/><path fill="#00f076" d="M17.8 8.9 13.6 13 1.1 1.1c.4-.4 1.1-.5 1.8-.1z"/><path fill="#ffc900" d="M17.8 17.1 13.6 13l4.2-4.1 4.9 2.8c1.2.7 1.2 2 0 2.7z"/><path fill="#ff3a44" d="M17.8 17.1 2.9 25c-.7.4-1.4.3-1.8-.1L13.6 13z"/></svg><span><small>GET IT ON</small><b>Google Play</b></span></a></div>
   <style>.try{background:#fff;border:1px solid var(--line,#dbe3ec);border-radius:16px;padding:1rem;margin:0 0 1.4rem;max-width:34rem}.try label{display:block;font-weight:700;margin:0 0 .5rem}.tryrow{display:flex;gap:.5rem;flex-wrap:wrap}.tryrow input{flex:1 1 12rem;min-height:48px;border:1px solid var(--line,#dbe3ec);border-radius:12px;padding:.6rem .8rem;font:inherit}.tryrow input[aria-invalid=true]{border-color:#b3261e}.tryrow .btn{flex:none;margin:0}.try .micro{margin:.5rem 0 0}@media (max-width:520px){.tryrow .btn{width:100%}}</style><form class="try" id="try" data-demo="/pastil-vita/demo/" novalidate><label for="tryname">See the app with your name</label><div class="tryrow"><input id="tryname" name="name" type="text" maxlength="60" autocomplete="organization" placeholder="Your shop's name" required><button class="btn" type="submit">Try the demo</button></div><p class="micro">One minute, right in the browser. Sample data, nothing is saved.</p></form><script>// "See the app with your name" on a partner page (build.mjs tryHtml): the typed name (or the email's ?n=) goes on the
 // hero's sample tile, and the button opens the line's web demo with that name, in the page's language. Inlined.
 function tryBox() {
@@ -237,22 +237,40 @@ body.bw .p5{--y:#d9d9d9;--b:#111}.psample{margin:1.2rem 0 0}.psample .pbox{width
 <footer><span>NISICO TECHNOLOGIES SRL. Food supplements are no substitute for a varied diet. Pastil Vita gives no medical advice.</span><a href="/pastil-vita/shops/privacy/">Privacy</a></footer>
 </main>
 <script>
-// Funnel counter for the Pastil partner pages and forms (copy of ../petmeds/vet-pharmacies/track.js, same rules).
-// (not a secret). No cookies, no storage, no PostHog script, no person profiles, no field values: only the event name,
-// the step, the language, the UTM tags of our emails and the email's 6-letter reference code. A random visit id lives
-// in memory and travels to the form in the join link (?v=). Off with Do Not Track, Global Privacy Control or ?notrack=1.
+// The one visit counter of nisico.eu (owner, 11 Dec 2026: "how many visit, click to enrol, drop off"; 22 Dec 2026: count
+// the whole site and keep our own tests out). Inlined into the partner pages by their build.mjs, and served as
+// /assets/count.js for every other counted page (build.py here). PostHog EU, our shared NISICO project, with the public
+// client key (not a secret). No cookies, no PostHog script, no person profiles, no field values: only the event name, the
+// step, the language, the UTM tags and code of our emails, and the name of the site the visitor came from. A random visit
+// id lives in memory and travels to the form in the join link (?v=). Nothing is stored on a visitor's device; the only
+// thing read is the mark our own team puts on its own devices at /echipa/, so that we can be left out of the numbers.
+// Off with Do Not Track, Global Privacy Control, ?notrack=1, and anywhere but nisico.eu (local builds).
 (function () {
-  const KEY = "phc_o2WNA6fD5cdziXQKShLePBB7hks4zf89K3nF94uW3wpz", HOST = "https://eu.i.posthog.com";
+  const KEY = "phc_o2WNA6fD5cdziXQKShLePBB7hks4zf89K3nF94uW3wpz", APP = "pastil_partner_site", HOST = "https://eu.i.posthog.com";
   const q = new URLSearchParams(location.search);
-  const off = !KEY || navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || q.get("notrack") === "1";
+  const off = !KEY || !/^(www\.)?nisico\.eu$/.test(location.hostname) || navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || q.get("notrack") === "1";
   const rand = function () { const a = new Uint8Array(9); crypto.getRandomValues(a); return Array.from(a, function (b) { return (b % 36).toString(36); }).join("") + Date.now().toString(36); };
   const v = /^[a-z0-9]{12,24}$/.test(q.get("v") || "") ? q.get("v") : rand();
   const carry = {};
   ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) { const x = q.get(k); if (x && /^[\w.-]{1,40}$/.test(x)) carry[k] = x; });
-  if (/^[a-z0-9]{6}$/.test(q.get("r") || "")) carry.r = q.get("r");
+  if (/^[a-z0-9]{4,6}$/.test(q.get("r") || "")) carry.r = q.get("r");
+  /** person, team (our own devices and test codes) or auto (a robot or our automated checks). The browser name itself is never sent. */
+  function traffic() {
+    let mark = false;
+    try { mark = localStorage.getItem("nisico-team") === "1"; } catch { /* no storage: not ours */ }
+    if (mark || /^(t\d|test)/.test(q.get("r") || "")) return "team";
+    return navigator.webdriver || /bot|crawl|spider|slurp|lighthouse|preview|headless/i.test(navigator.userAgent || "bot") ? "auto" : "person";
+  }
+  /** Only the name of the site the visitor came from ("google.com"), never the address. */
+  function from() {
+    try { const h = new URL(document.referrer).hostname.replace(/^www\./, ""); return h === "nisico.eu" ? "" : h.slice(0, 60); } catch { return ""; }
+  }
+  const who = traffic(), came = from();
   function track(event, props) {
     if (off) return;
-    const p = { app: "pastil_partner_site", line: document.documentElement.dataset.line || "", lang: document.documentElement.lang, page: location.pathname, $current_url: location.origin + location.pathname, $process_person_profile: false };
+    const p = { app: APP, traffic: who, lang: document.documentElement.lang, page: location.pathname, $current_url: location.origin + location.pathname, $process_person_profile: false };
+    if (document.documentElement.dataset.line) p.line = document.documentElement.dataset.line;
+    if (came) p.from = came;
     Object.keys(carry).forEach(function (k) { p[k === "r" ? "ref" : k] = carry[k]; });
     Object.keys(props || {}).forEach(function (k) { p[k] = props[k]; });
     try {
@@ -266,6 +284,20 @@ body.bw .p5{--y:#d9d9d9;--b:#111}.psample{margin:1.2rem 0 0}.psample .pbox{width
     Object.keys(carry).forEach(function (k) { u.searchParams.set(k, carry[k]); });
     return u.pathname + u.search;
   }
+  // The first scroll, tap or key: email scanners open links but never use the page, so "used" is the honest visit count.
+  const USE = ["pointerdown", "keydown", "wheel", "touchmove"];
+  function used(e) {
+    if (!e.isTrusted) return;
+    USE.forEach(function (k) { removeEventListener(k, used, true); });
+    track("page_used");
+  }
+  USE.forEach(function (k) { addEventListener(k, used, { capture: true, passive: true }); });
+  // A tap on a store link: which store and which app.
+  addEventListener("click", function (e) {
+    const a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    const store = a && { "play.google.com": "play", "apps.apple.com": "apple" }[a.hostname];
+    if (store) track("store_click", { store: store, to: (a.search.match(/[?&]id=([\w.]+)/) || a.pathname.match(/(id\d+)/) || ["", ""])[1] });
+  }, true);
   window.ppTrack = { track: track, link: link, off: off };
 })();
 

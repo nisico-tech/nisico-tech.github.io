@@ -1,0 +1,8 @@
+<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Echipa NISICO</title><style>:root{color-scheme:light}body{margin:0;background:#f7f6f2;color:#0f1115;font:17px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif;padding:32px 20px}main{max-width:640px;margin:auto}h1{font-size:30px;line-height:1.15;margin:0 0 16px}li{margin:0 0 10px}a{color:#1d4fd8}button{min-height:48px;padding:0 22px;border-radius:999px;border:0;background:#1d4fd8;color:#fff;font:600 16px system-ui,sans-serif}</style></head><body><main><h1 id="t"></h1><p id="m"></p><button type="button" id="b"></button><script>
+(function(){var K="nisico-team",t=document.getElementById("t"),m=document.getElementById("m"),b=document.getElementById("b");
+function get(){try{return localStorage.getItem(K)==="1"}catch(e){return false}}
+function set(on){try{if(on)localStorage.setItem(K,"1");else localStorage.removeItem(K)}catch(e){}draw()}
+function draw(){var on=get();t.textContent=on?"Nu te mai numărăm pe acest dispozitiv.":"Acest dispozitiv este numărat ca vizitator.";
+m.textContent=on?"Vizitele tale pe nisico.eu din acest browser sunt trecute la teste.":"Apasă dacă ești din echipa NISICO.";b.textContent=on?"Numără-mă din nou":"Sunt din echipă, nu mă număra"}
+b.addEventListener("click",function(){set(!get())});draw()})();
+</script></main></body></html>
