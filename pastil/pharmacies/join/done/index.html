@@ -6,7 +6,8 @@ main{max-width:34rem;margin:0 auto;padding:1.5rem 1.25rem 3rem}h1{font-size:1.6r
 .next{background:#fff;border-radius:14px;padding:1rem 1.2rem;margin:1rem 0}.next ol{font-weight:700;padding-left:1.3rem}.bar{display:flex;align-items:center;gap:.6rem;font-weight:800;text-decoration:none;color:inherit}.bar img{border-radius:9px}</style></head><body><main><a class="bar" href="/pastil/pharmacies/en/"><img src="/pastil/parteneri/assets/pastil-512.png" alt="" width="32" height="32">Pastil</a>
 <h1>Thank you!</h1><p id="st">…</p>
 <div class="next"><h2 style="font-size:1.15rem;margin:0">What you do</h2><ol><li>Put the QR at your counter.</li><li>Tell your patients to scan it.</li></ol><p>We do the rest: the app, the reminders and the updates.</p></div>
-<p>Questions: <a href="mailto:support@nisico.eu">support@nisico.eu</a></p></main><script>// The one visit counter of nisico.eu (owner, 11 Dec 2026: "how many visit, click to enrol, drop off"; 22 Dec 2026: count
+<p>Questions: <a href="mailto:support@nisico.eu">support@nisico.eu</a></p></main><script>/* global window, document, location, navigator, URLSearchParams, URL, fetch, crypto, addEventListener, removeEventListener */
+// The one visit counter of nisico.eu (owner, 11 Dec 2026: "how many visit, click to enrol, drop off"; 22 Dec 2026: count
 // the whole site and keep our own tests out). Inlined into the partner pages by their build.mjs, and served as
 // /assets/count.js for every other counted page (build.py here). PostHog EU, our shared NISICO project, with the public
 // client key (not a secret). No cookies, no PostHog script, no person profiles, no field values: only the event name, the
@@ -26,7 +27,7 @@ main{max-width:34rem;margin:0 auto;padding:1.5rem 1.25rem 3rem}h1{font-size:1.6r
   /** person, team (our own devices and test codes) or auto (a robot or our automated checks). The browser name itself is never sent. */
   function traffic() {
     let mark = false;
-    try { mark = localStorage.getItem("nisico-team") === "1"; } catch { /* no storage: not ours */ }
+    try { mark = window.localStorage.getItem("nisico-team") === "1"; } catch { /* no storage: not ours */ }
     if (mark || /^(t\d|test)/.test(q.get("r") || "")) return "team";
     return navigator.webdriver || /bot|crawl|spider|slurp|lighthouse|preview|headless/i.test(navigator.userAgent || "bot") ? "auto" : "person";
   }
@@ -39,7 +40,7 @@ main{max-width:34rem;margin:0 auto;padding:1.5rem 1.25rem 3rem}h1{font-size:1.6r
     if (off) return;
     const p = { app: APP, traffic: who, lang: document.documentElement.lang, page: location.pathname, $current_url: location.origin + location.pathname, $process_person_profile: false };
     if (document.documentElement.dataset.line) p.line = document.documentElement.dataset.line;
-    if (came) p.from = came;
+    if (came) p.came_from = came;
     Object.keys(carry).forEach(function (k) { p[k === "r" ? "ref" : k] = carry[k]; });
     Object.keys(props || {}).forEach(function (k) { p[k] = props[k]; });
     try {

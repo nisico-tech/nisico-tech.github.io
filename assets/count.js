@@ -1,3 +1,4 @@
+/* global window, document, location, navigator, URLSearchParams, URL, fetch, crypto, addEventListener, removeEventListener */
 // The one visit counter of nisico.eu (owner, 11 Dec 2026: "how many visit, click to enrol, drop off"; 22 Dec 2026: count
 // the whole site and keep our own tests out). Inlined into the partner pages by their build.mjs, and served as
 // /assets/count.js for every other counted page (build.py here). PostHog EU, our shared NISICO project, with the public
@@ -18,7 +19,7 @@
   /** person, team (our own devices and test codes) or auto (a robot or our automated checks). The browser name itself is never sent. */
   function traffic() {
     let mark = false;
-    try { mark = localStorage.getItem("nisico-team") === "1"; } catch { /* no storage: not ours */ }
+    try { mark = window.localStorage.getItem("nisico-team") === "1"; } catch { /* no storage: not ours */ }
     if (mark || /^(t\d|test)/.test(q.get("r") || "")) return "team";
     return navigator.webdriver || /bot|crawl|spider|slurp|lighthouse|preview|headless/i.test(navigator.userAgent || "bot") ? "auto" : "person";
   }
@@ -31,7 +32,7 @@
     if (off) return;
     const p = { app: APP, traffic: who, lang: document.documentElement.lang, page: location.pathname, $current_url: location.origin + location.pathname, $process_person_profile: false };
     if (document.documentElement.dataset.line) p.line = document.documentElement.dataset.line;
-    if (came) p.from = came;
+    if (came) p.came_from = came;
     Object.keys(carry).forEach(function (k) { p[k === "r" ? "ref" : k] = carry[k]; });
     Object.keys(props || {}).forEach(function (k) { p[k] = props[k]; });
     try {
@@ -61,6 +62,7 @@
   }, true);
   window.ppTrack = { track: track, link: link, off: off };
 })();
+/* global window, document */
 // Added after track.js in /assets/count.js: one page_view, and a link to what we count at the end of the page.
 (function () {
   window.ppTrack.track("page_view");

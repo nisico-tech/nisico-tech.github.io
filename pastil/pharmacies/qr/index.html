@@ -5,7 +5,8 @@
 <header class="bar"><a class="brandbar" href="/pastil/pharmacies/en/"><img src="/pastil/parteneri/assets/pastil-512.png" alt="" width="36" height="36">Pastil</a></header>
 <main id="join" data-line="pharmacy" data-api="https://gugomttjtdbmkthzgtfu.supabase.co/functions/v1/business-signup" data-mode="qr"><noscript>JavaScript is needed for this form. support@nisico.eu</noscript></main>
 <footer class="foot">NISICO TECHNOLOGIES SRL · <a href="/pastil/pharmacies/privacy/">Privacy</a></footer>
-<script>// The one visit counter of nisico.eu (owner, 11 Dec 2026: "how many visit, click to enrol, drop off"; 22 Dec 2026: count
+<script>/* global window, document, location, navigator, URLSearchParams, URL, fetch, crypto, addEventListener, removeEventListener */
+// The one visit counter of nisico.eu (owner, 11 Dec 2026: "how many visit, click to enrol, drop off"; 22 Dec 2026: count
 // the whole site and keep our own tests out). Inlined into the partner pages by their build.mjs, and served as
 // /assets/count.js for every other counted page (build.py here). PostHog EU, our shared NISICO project, with the public
 // client key (not a secret). No cookies, no PostHog script, no person profiles, no field values: only the event name, the
@@ -25,7 +26,7 @@
   /** person, team (our own devices and test codes) or auto (a robot or our automated checks). The browser name itself is never sent. */
   function traffic() {
     let mark = false;
-    try { mark = localStorage.getItem("nisico-team") === "1"; } catch { /* no storage: not ours */ }
+    try { mark = window.localStorage.getItem("nisico-team") === "1"; } catch { /* no storage: not ours */ }
     if (mark || /^(t\d|test)/.test(q.get("r") || "")) return "team";
     return navigator.webdriver || /bot|crawl|spider|slurp|lighthouse|preview|headless/i.test(navigator.userAgent || "bot") ? "auto" : "person";
   }
@@ -38,7 +39,7 @@
     if (off) return;
     const p = { app: APP, traffic: who, lang: document.documentElement.lang, page: location.pathname, $current_url: location.origin + location.pathname, $process_person_profile: false };
     if (document.documentElement.dataset.line) p.line = document.documentElement.dataset.line;
-    if (came) p.from = came;
+    if (came) p.came_from = came;
     Object.keys(carry).forEach(function (k) { p[k === "r" ? "ref" : k] = carry[k]; });
     Object.keys(props || {}).forEach(function (k) { p[k] = props[k]; });
     try {

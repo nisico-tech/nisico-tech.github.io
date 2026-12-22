@@ -7,7 +7,8 @@ main{max-width:34rem;margin:0 auto;padding:1.5rem 1.25rem 3rem}h1{font-size:1.6r
 .tabs button[aria-pressed=true]{border-color:#2f6dae;background:#e6f0fb}label{display:block;font-weight:600;margin-top:.7rem}input{width:100%;box-sizing:border-box;padding:.75rem;border:1px solid #b9cde6;border-radius:10px;font:inherit;background:#fff}
 .bill{background:#fff;border:1px solid #dce3ec;border-radius:12px;padding:.2rem .9rem .8rem;margin:1rem 0}.bill h2{font-size:1.1rem;margin:.6rem 0 0}.h{color:#4a5868;font-size:.9rem;margin:.3rem 0}.row{display:flex;gap:.6rem}.row>div{flex:1}.test{background:#fff4d6;border-radius:10px;padding:.5rem .8rem;font-size:.9rem;font-weight:600}.price{font-size:1.5rem;font-weight:800;margin:.3rem 0}
 button.btn{border:0;font:inherit;font-weight:700;cursor:pointer}.ghost{background:#fff!important;color:#2f6dae!important;border:2px solid #2f6dae!important}</style><script src="/assets/lang.js"></script></head><body><main><span class="bar">NISICO</span>
-<div id="app"><p id="st">…</p></div></main><script>// The one visit counter of nisico.eu (owner, 11 Dec 2026: "how many visit, click to enrol, drop off"; 22 Dec 2026: count
+<div id="app"><p id="st">…</p></div></main><script>/* global window, document, location, navigator, URLSearchParams, URL, fetch, crypto, addEventListener, removeEventListener */
+// The one visit counter of nisico.eu (owner, 11 Dec 2026: "how many visit, click to enrol, drop off"; 22 Dec 2026: count
 // the whole site and keep our own tests out). Inlined into the partner pages by their build.mjs, and served as
 // /assets/count.js for every other counted page (build.py here). PostHog EU, our shared NISICO project, with the public
 // client key (not a secret). No cookies, no PostHog script, no person profiles, no field values: only the event name, the
@@ -27,7 +28,7 @@ button.btn{border:0;font:inherit;font-weight:700;cursor:pointer}.ghost{backgroun
   /** person, team (our own devices and test codes) or auto (a robot or our automated checks). The browser name itself is never sent. */
   function traffic() {
     let mark = false;
-    try { mark = localStorage.getItem("nisico-team") === "1"; } catch { /* no storage: not ours */ }
+    try { mark = window.localStorage.getItem("nisico-team") === "1"; } catch { /* no storage: not ours */ }
     if (mark || /^(t\d|test)/.test(q.get("r") || "")) return "team";
     return navigator.webdriver || /bot|crawl|spider|slurp|lighthouse|preview|headless/i.test(navigator.userAgent || "bot") ? "auto" : "person";
   }
@@ -40,7 +41,7 @@ button.btn{border:0;font:inherit;font-weight:700;cursor:pointer}.ghost{backgroun
     if (off) return;
     const p = { app: APP, traffic: who, lang: document.documentElement.lang, page: location.pathname, $current_url: location.origin + location.pathname, $process_person_profile: false };
     if (document.documentElement.dataset.line) p.line = document.documentElement.dataset.line;
-    if (came) p.from = came;
+    if (came) p.came_from = came;
     Object.keys(carry).forEach(function (k) { p[k === "r" ? "ref" : k] = carry[k]; });
     Object.keys(props || {}).forEach(function (k) { p[k] = props[k]; });
     try {
