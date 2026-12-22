@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pastil Pets állatpatikáknak</title>
+<meta name="description" content="Az Ön állatpatikája megjelenik abban az alkalmazásban, amely minden adagra emlékezteti a gazdikat. QR-kód a pultnál.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2f6dae">
+<link rel="canonical" href="https://nisico.eu/pastil-pets/allatpatikak/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pastil Pets állatpatikáknak">
+<meta property="og:description" content="Az Ön állatpatikája megjelenik abban az alkalmazásban, amely minden adagra emlékezteti a gazdikat. QR-kód a pultnál.">
+<meta property="og:url" content="https://nisico.eu/pastil-pets/allatpatikak/">
+<meta property="og:image" content="https://nisico.eu/pastil-pets/assets/og-hu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/pastil-pets/assets/pets-512.png">
+<link rel="alternate" hreflang="ro" href="https://nisico.eu/pastil-pets/farmacii-veterinare/">
+<link rel="alternate" hreflang="en" href="https://nisico.eu/pastil-pets/vet-pharmacies/"><link rel="alternate" hreflang="pl" href="https://nisico.eu/pastil-pets/przychodnie-weterynaryjne/"><link rel="alternate" hreflang="hu" href="https://nisico.eu/pastil-pets/allatpatikak/"><script src="/assets/lang.js"></script>
+<style>
+/* nisico.eu/pastil-pets/: the vet pharmacy page (Pastil Pets, RO first). Phones are the picked Kin Island mocks
+   (docs/apps/petmeds/research/2026-12-11/debate-3-ui/PICK.md), labelled as an app preview. No cookies. */
+:root{--blue:#2f6dae;--ink:#10254a;--muted:#46566f;--bg:#eef5fd;--card:#fff;--line:#dfe7f2;--ok:#1d8a5a;--amber:#fdebd0;--amberink:#8a4b00}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 1.25rem}
+header.top{position:sticky;top:0;z-index:5;background:rgba(238,245,253,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:.75rem;height:60px}
+.brand{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.15rem;text-decoration:none;white-space:nowrap}
+.brand img{width:32px;height:32px;flex:none;border-radius:9px}
+.brand small{font-weight:600;color:var(--muted);font-size:.92rem}
+.sp{flex:1}
+.lang{font-weight:700;font-size:.95rem;text-decoration:none;color:var(--muted);padding:.75rem .7rem;min-height:44px;display:inline-flex;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.85rem 1.6rem;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;font-size:1.05rem;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{box-shadow:0 8px 20px rgba(47,109,174,.28)}
+.btn:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #9cc3ee;outline-offset:2px}
+.btn.sm{min-height:40px;padding:.5rem 1rem;font-size:.95rem}
+.tag{display:inline-block;white-space:nowrap;background:#1d8a5a;color:#fff;border-radius:999px;padding:.12rem .6rem;font-size:.9em}
+section{padding:3.5rem 0}
+h1{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.06;letter-spacing:-.025em;margin:0 0 .9rem;text-wrap:balance}
+h2{font-size:clamp(1.5rem,3.2vw,2.1rem);letter-spacing:-.02em;line-height:1.1;margin:0 0 1.5rem;text-wrap:balance}
+.lead{font-size:1.15rem;color:var(--muted);margin:0 0 1rem;max-width:31rem}
+.try{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1rem;margin:0 0 1.4rem;max-width:34rem}
+.try label{display:block;font-weight:700;margin:0 0 .5rem}
+.tryrow{display:flex;gap:.5rem;flex-wrap:wrap}.tryrow input{flex:1 1 12rem;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem;font:inherit}
+.tryrow input[aria-invalid=true]{border-color:#b3261e}.tryrow .btn{flex:none;margin:0}
+.tryout{display:flex;flex-direction:column;gap:.9rem;margin-top:1rem}.tryout[hidden],.try button[hidden]{display:none}.trydl{display:flex;width:100%;box-sizing:border-box;justify-content:center;font-size:1.1rem}.tryqr{display:flex;gap:1rem;align-items:center}.tqr{width:132px;height:132px;flex:none}.tqr svg{width:100%;height:100%;display:block}.tryout p{margin:0}
+.btn.quiet{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+dialog.demo{overflow:visible;padding:0;border:0;border-radius:28px;background:#14213d;box-shadow:0 20px 60px rgba(0,0,0,.35)}dialog.demo::backdrop{background:rgba(10,20,40,.55)}
+dialog.demo iframe{display:block;width:390px;height:min(820px,88vh);border:0;border-radius:22px;margin:10px;background:#fff}
+dialog.demo button{position:absolute;top:-14px;right:-14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#14213d;font-size:1.4rem;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+@media (max-width:520px){.tryrow .btn{width:100%}.tryout{flex-direction:column;align-items:flex-start}}
+.soon{display:inline-block;background:#e3f3ea;color:var(--ok);font-weight:700;border-radius:12px;padding:.5rem .8rem;margin:0 0 1.4rem}
+.micro{color:var(--muted);font-size:.97rem;margin:.6rem 0 0}
+.go{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:31rem}.fast{color:var(--muted);font-size:1.15rem;margin:.55rem 0 0}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;padding-top:2.5rem}
+.phones{display:flex;gap:1rem;justify-content:center;align-items:flex-start}
+.phones figure{margin:0;text-align:center;flex:0 1 250px}
+.phones figure:last-child{margin-top:2.5rem}
+.phones img{width:100%;height:auto;display:block;border-radius:30px;border:8px solid #0d1626;box-shadow:0 24px 50px rgba(16,37,74,.2);background:#0d1626}
+.phones figcaption{font-size:.9rem;color:var(--muted);margin-top:.6rem}
+.pvlabel{display:block;text-align:center;font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem}
+.loop{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+.flow{list-style:none;margin:0;padding:0;position:relative}
+.flow li{position:relative;display:grid;grid-template-columns:44px 1fr;gap:.9rem;padding:0 0 1.4rem}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:21px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.flow i{width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;color:var(--blue)}
+.flow i svg{width:22px;height:22px}
+.flow li.hi i{background:var(--blue);border-color:var(--blue);color:#fff}
+.flow li.back i{background:var(--ok);border-color:var(--ok);color:#fff}
+.flow b{display:block;font-size:1.12rem;margin-top:.55rem}.flow span{color:var(--muted);font-size:.97rem}
+.mail{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 50px rgba(16,37,74,.14);overflow:hidden;max-width:30rem;justify-self:center;width:100%}
+.mail .mh{display:flex;align-items:center;gap:.7rem;padding:1rem 1.2rem;border-bottom:1px solid var(--line)}
+.mail .mh img{width:36px;height:36px;border-radius:10px;flex:none}.mail .mh b{display:block;font-size:.98rem}.mail .mh small{color:var(--muted);font-size:.85rem;margin-left:auto;align-self:flex-start}
+.mail .ms{display:block;font-size:.9rem;color:var(--ink);font-weight:600;line-height:1.3}
+.mail .mb{padding:1rem 1.2rem 1.2rem;font-size:.97rem}
+.mail .mb p{margin:0 0 .6rem}.mail ol{margin:0 0 1rem;padding-left:1.3rem;font-weight:600}.mail ol li{margin:.2rem 0}
+.mail .ma{display:flex;flex-wrap:wrap;gap:.5rem}.mail .ma span{border-radius:999px;padding:.45rem .85rem;font-weight:700;font-size:.92rem;border:1.5px solid var(--blue);color:var(--blue)}
+.mail .ma span:first-child{background:var(--ok);border-color:var(--ok);color:#fff}
+.mail .mn{color:var(--muted);font-size:.88rem;margin:.8rem 0 0}
+.mlabel{display:block;text-align:center;font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem}
+.gets{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.gets li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.1rem 1.2rem}
+.gets b{display:flex;align-items:center;gap:.5rem;font-size:1.05rem}
+.gets svg{width:24px;height:24px;flex:none}
+.gets span{display:block;color:var(--muted);font-size:.97rem;margin-top:.3rem}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;counter-reset:n}
+.steps li{counter-increment:n;display:grid;grid-template-columns:40px 1fr;gap:.8rem}
+.steps li::before{content:counter(n);width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:grid;place-items:center}
+.steps b{display:block;font-size:1.1rem}.steps span{color:var(--muted);font-size:.97rem}
+.offer{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:2rem;max-width:44rem}
+.offer ul{margin:0 0 1.5rem;padding-left:1.2rem;display:grid;gap:.5rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.2rem 1rem;margin-bottom:.6rem;max-width:44rem}
+summary{font-weight:700;cursor:pointer;min-height:48px;display:flex;align-items:center}
+details p{margin:0 0 .9rem;color:var(--muted)}
+.end{text-align:center;padding:3rem 0 4rem}.end .go{margin:0 auto}
+.who{color:var(--muted);font-size:.95rem;margin-top:1.2rem}
+footer{border-top:1px solid var(--line);padding:1.5rem 0 6rem;color:var(--muted);font-size:.92rem;display:flex;gap:1.2rem;flex-wrap:wrap}
+.sbar{position:fixed;left:0;right:0;bottom:0;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);border-top:1px solid var(--line);display:none;justify-content:center;z-index:6}
+.sbar.on{display:flex}
+@media (max-width:860px){.hero,.loop{grid-template-columns:1fr;gap:2rem}.gets,.steps{grid-template-columns:1fr}.phones figure{flex-basis:46%}}
+@media (max-width:520px){.brand small{display:none}.buy .btn{width:100%;padding:.85rem 1rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.sb{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}.sb.c{justify-content:center}
+.sb a,.sb .sb-soon{display:inline-flex;align-items:center;gap:.6rem;background:#000;color:#fff;border:1px solid #a6a6a6;border-radius:10px;padding:.4rem 1.05rem .4rem .8rem;min-height:56px;text-decoration:none;text-align:left;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.sb .sb-soon{cursor:default}.sb a:focus-visible{outline:3px solid #9cc3ee;outline-offset:2px}.sb small{display:block;font-size:.66rem;letter-spacing:.03em;line-height:1.1}.sb b{display:block;font-size:1.3rem;font-weight:600;line-height:1.05;letter-spacing:-.01em}
+.sb.sm a,.sb.sm .sb-soon{min-height:44px;padding:.3rem .85rem .3rem .65rem;border-radius:8px}.sb.sm b{font-size:1.05rem}.sb.sm svg{width:20px;height:22px}
+.buy .sb{margin-top:.4rem}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="brand" href="/pastil-pets/allatpatikak/"><img src="/pastil-pets/assets/pets-512.png" alt="" width="32" height="32">Pastil Pets <small>állatpatikáknak</small></a>
+ <span class="sp"></span>
+ <a class="lang" href="/pastil-pets/vet-pharmacies/" hreflang="en" lang="en">EN</a>
+</div></header>
+<main class="wrap">
+<section class="hero">
+ <div>
+  <h1>Az Ön állatpatikája ott van minden gazdi telefonján, aki beolvassa a kódot.</h1>
+  <p class="lead">A Pastil Pets minden adagra emlékezteti a gazdit. Amikor fogy a gyógyszer, a vásárló listája e-mailben megérkezik Önhöz, még mielőtt betér.</p>
+  <form class="try" id="try" novalidate>
+   <label for="tryname">Nézze meg az alkalmazást az állatpatikája nevével</label>
+   <div class="tryrow"><input id="tryname" name="name" type="text" maxlength="60" autocomplete="organization" placeholder="Az állatpatika neve" required><button class="btn" type="submit">Demó megnyitása</button></div>
+   <div class="tryout" id="tryout" hidden><a class="btn trydl" id="tryweb" href="#">Demó a böngészőben</a><a class="btn quiet trydl" id="trydl" href="#">A demó letöltése</a><div class="tryqr"><div class="tqr"></div><p class="micro">A QR-kódot telefonnal is beolvashatja. A Pastil Pets az állatpatika nevével és mintaadatokkal nyílik meg.</p></div></div>
+  </form>
+  <div class="buy"><div class="go"><a class="btn" href="/pastil-pets/allatpatikak/regisztracio/" data-join>Ingyenes regisztráció</a><p class="fast">Egy perc az egész</p></div>
+  <p class="micro">Ingyenes, kötelezettség nélkül. Csak akkor folytatja, ha szeretné.</p>
+  <p class="micro">Az alkalmazás a gazdiknak:</p><div class="sb sm"><a class="sb-play" href="https://play.google.com/store/apps/details?id=eu.nisico.pets&amp;hl=hu" rel="noopener"><svg viewBox="0 0 24 26" width="26" height="28" aria-hidden="true"><path fill="#00d7fe" d="M1.1 1.1 13.6 13 1.1 24.9c-.4-.3-.6-.8-.6-1.4V2.5c0-.6.2-1.1.6-1.4z"/><path fill="#00f076" d="M17.8 8.9 13.6 13 1.1 1.1c.4-.4 1.1-.5 1.8-.1z"/><path fill="#ffc900" d="M17.8 17.1 13.6 13l4.2-4.1 4.9 2.8c1.2.7 1.2 2 0 2.7z"/><path fill="#ff3a44" d="M17.8 17.1 2.9 25c-.7.4-1.4.3-1.8-.1L13.6 13z"/></svg><span><small>SZEREZD MEG:</small><b>Google Play</b></span></a><span class="sb-soon" role="img" aria-label="Január 1-től App Store"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#fff" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Január 1-től</small><b>App Store</b></span></span></div></div>
+ </div>
+ <div>
+  <span class="pvlabel">Az alkalmazás előnézete</span>
+  <div class="phones">
+   <figure><img src="/pastil-pets/assets/today-hu-540.webp" srcset="/pastil-pets/assets/today-hu-540.webp 540w, /pastil-pets/assets/today-hu.webp 1080w" sizes="(max-width:860px) 46vw, 250px" width="540" height="1170" alt="A Pastil Pets „Ma” képernyője: Max adagjai és a Minta Állatpatika"><figcaption>Ma: a napi adagok. Ha valamelyik gyógyszer fogy, megjelenik az állatpatika neve.</figcaption></figure>
+   <figure><img src="/pastil-pets/assets/refill-hu-540.webp" srcset="/pastil-pets/assets/refill-hu-540.webp 540w, /pastil-pets/assets/refill-hu.webp 1080w" sizes="(max-width:860px) 46vw, 250px" width="540" height="1170" alt="A Pastil Pets „Pótlás” képernyője: a Minta Állatpatika nyitva, „Hívás” és „Útvonal” gombbal" loading="lazy"><figcaption>Pótlás: az Ön állatpatikája, „Hívás”, „Útvonal” és „Lista küldése” gombbal.</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section id="loop" class="loop">
+ <div>
+  <h2>A vásárló visszatér Önhöz</h2>
+  <ol class="flow">
+   <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></i><div><b>A vásárló beolvassa a QR-kódot a pultnál</b><span>Az állatpatika elmentve marad az alkalmazásban.</span></div></li>
+   <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12M6 22h12M7 2v4a5 5 0 0 0 10 0V2M7 22v-4a5 5 0 0 1 10 0v4"/></svg></i><div><b>Fogy a gyógyszer</b><span>Az alkalmazás megjeleníti az Ön állatpatikáját és a „Lista küldése” gombot.</span></div></li>
+   <li class="hi"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></i><div><b>A lista megérkezik e-mailben</b><span>Még mielőtt a vásárló odaér. Egy kattintással visszaigazolhatja.</span></div></li>
+   <li class="back"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></i><div><b>A vásárló visszatér</b><span>Személyesen veszi át az állatpatikában. A vényköteles gyógyszerhez hozza az állatorvosi vényt.</span></div></li>
+  </ol>
+ </div>
+ <div>
+  <span class="mlabel">Minta e-mail</span>
+  <div class="mail" role="img" aria-label="Minta e-mail: Előkészítési kérés: 06 30 000 0418 · 2 tétel · átvétel ma">
+   <div class="mh"><img src="/pastil-pets/assets/pets-512.png" alt="" width="36" height="36"><div><b>Pastil Pets</b><span class="ms">Előkészítési kérés: 06 30 000 0418 · 2 tétel · átvétel ma</span></div><small>09:12</small></div>
+   <div class="mb"><p>06 30 000 0418 előkészítést kér. Átvétel ma: <b data-shop>az Ön állatpatikája</b>:</p><ol><li>Telmizartán 4 mg/ml - 1 flakon (Luna)</li><li>Grapiprant 60 mg - 1 doboz (Max)</li></ol>
+   <div class="ma"><span>Rendben, előkészítjük</span><span>Valami hiányzik</span><span>Felhívjuk a vásárlót</span></div><p class="mn">A vásárló az alkalmazásban látja a választ.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="gets">
+ <h2>Mit kap az állatpatika?</h2>
+ <ul class="gets">
+  <li><b><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Heti összesítő</b><span>E-mailben: a QR-kód beolvasásai, telepítések, koppintások a „Hívás” és az „Útvonal” gombra.</span></li>
+  <li><b><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Az állatpatika neve az alkalmazásban</b><span>Az „Állatpatika” képernyőn, nyitvatartással, „Hívás” és „Útvonal” gombbal.</span></li>
+  <li><b><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f3ea"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1d8a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Csak a szükséges adatok</b><span>Az összesítőben csak darabszámok szerepelnek. A listán csak a termékek és a vásárló telefonszáma látszik.</span></li>
+ </ul>
+</section>
+
+<section id="how">
+ <h2>Hogyan működik?</h2>
+ <ol class="steps">
+  <li><div><b>Regisztráció</b><span>Egy perc, egyetlen képernyő.</span></div></li>
+  <li><div><b>Plakát</b><span>A5-ös plakát az állatpatika nevével, azonnal: kinyomtatható vagy PDF-ként menthető.</span></div></li>
+  <li><div><b>Kihelyezés a pultra</b><span>A gazdik fizetéskor beolvassák a kódot.</span></div></li>
+ </ol>
+</section>
+
+<section id="offer">
+ <div class="offer">
+  <h2>Alapító partnereknek</h2>
+  <ul><li>Az első 3 hónap ingyenes, az első vásárlói telepítéstől számítva. Bankkártya és szerződés nélkül.</li><li>Az árat az ingyenes időszak vége előtt közöljük, és csak akkor folytatja, ha szeretné. 10-nél kevesebb telepítés a QR-kódon keresztül? További 3 hónap ingyenes, automatikusan.</li><li>Az Ön hozzájárulása nélkül nem állítunk ki számlát.</li></ul>
+  <div class="go"><a class="btn" href="/pastil-pets/allatpatikak/regisztracio/" data-join>Ingyenes regisztráció</a><p class="fast">Egy perc az egész</p></div>
+ </div>
+</section>
+
+<section id="faq">
+ <h2>Gyakori kérdések</h2>
+ <details><summary>Hogyan kapom meg a listát?</summary><p>A regisztrációkor megadott e-mail-címre. Látja a termékeket és a vásárló telefonszámát, és egy kattintással válaszolhat; a vásárló az alkalmazásban látja a választ. Ha 20 percen belül nincs válasz, emlékeztetőt küldünk. Ez előkészítési kérés, nem rendelés: a vásárló személyesen veszi át a termékeket, a vényköteles gyógyszerhez hozza az állatorvosi vényt.</p></details>
+ <details><summary>Milyen adatokat látok?</summary><p>Heti összesítőt e-mailben, csak darabszámokkal: a QR-kód beolvasásai, telepítések, az alkalmazás megnyitásai, koppintások a „Hívás” és az „Útvonal” gombra, valamint a gazdik által jelzett ismételt vásárlások. Nevek, valamint állatokra és gyógyszerekre vonatkozó adatok nélkül: ezek a gazdi telefonján maradnak.</p></details>
+ <details><summary>Lemondható?</summary><p>E-mailben bármikor lemondhatja. Nincs felmondási díj és felmondási idő.</p></details>
+ <details><summary>Fizetnek a gazdik?</summary><p>Nem. A Pastil Pets számukra ingyenes.</p></details>
+ <details><summary>Mi történik, ha valaki más használja az állatpatikám nevét?</summary><p>Írjon a support@nisico.eu címre. Az ilyen QR-kódot az alkalmazás frissítésével letiltjuk, általában egy napon belül.</p></details>
+ <details><summary>Mi történik, ha nincs meg a 10 telepítés?</summary><p>Automatikusan további 3 ingyenes hónapot kap. Ha 6 hónap után sincs meg a 10 telepítés, az állatpatika nevét töröljük az alkalmazásból, és nem kell fizetnie.</p></details>
+ <details><summary>Mi történik, ha nem folytatom?</summary><p>A vásárlók megtartják az alkalmazást és az emlékeztetőket. Csak az Ön állatpatikája tűnik el a „Pótlás” képernyőről.</p></details>
+ <details><summary>iPhone-on is működik?</summary><p>Androidon igen, iPhone-on 2027. január 1-től. Addig az iPhone-os vásárló a QR-kód beolvasása után az állatpatika névjegyét látja: „Hívás”, „Útvonal” és „Mentés a névjegyek közé”.</p></details>
+</section>
+
+<div class="end">
+ <h2>Regisztrálja az állatpatikát</h2>
+ <div class="go"><a class="btn" href="/pastil-pets/allatpatikak/regisztracio/" data-join>Ingyenes regisztráció</a><p class="fast">Egy perc az egész</p></div>
+ <p class="micro">Több állatpatikája van? Írjon nekünk, közös fiókot hozunk létre hozzájuk: <a href="mailto:support@nisico.eu">support@nisico.eu</a></p>
+ <p class="who">Üzemeltető: NISICO TECHNOLOGIES SRL, Románia (közösségi adószám: RO43922705). Kérdések: <a href="mailto:support@nisico.eu">support@nisico.eu</a></p>
+</div>
+<div class="sbar" id="sbar"><a class="btn" href="/pastil-pets/allatpatikak/regisztracio/" data-join>Ingyenes regisztráció</a></div>
+<footer><span>NISICO TECHNOLOGIES SRL. A Pastil Pets nem ad állatorvosi tanácsot.</span><a href="/pastil-pets/allatpatikak/adatvedelem/">Adatvédelem</a></footer>
+</main>
+<script>
+/* global window, document, location, navigator, URLSearchParams, URL, fetch, crypto, addEventListener, removeEventListener */
+// The one visit counter of nisico.eu (owner, 11 Dec 2026: "how many visit, click to enrol, drop off"; 22 Dec 2026: count
+// the whole site and keep our own tests out). Inlined into the partner pages by their build.mjs, and served as
+// /assets/count.js for every other counted page (build.py here). PostHog EU, our shared NISICO project, with the public
+// client key (not a secret). No cookies, no PostHog script, no person profiles, no field values: only the event name, the
+// step, the language, the UTM tags and code of our emails, and the name of the site the visitor came from. A random visit
+// id lives in memory and travels to the form in the join link (?v=). Nothing is stored on a visitor's device; the only
+// thing read is the mark our own team puts on its own devices at /echipa/, so that we can be left out of the numbers.
+// Off with Do Not Track, Global Privacy Control, ?notrack=1, and anywhere but nisico.eu (local builds).
+(function () {
+  const KEY = "phc_o2WNA6fD5cdziXQKShLePBB7hks4zf89K3nF94uW3wpz", APP = "petmeds_vet_site", HOST = "https://eu.i.posthog.com";
+  const q = new URLSearchParams(location.search);
+  const off = !KEY || !/^(www\.)?nisico\.eu$/.test(location.hostname) || navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || q.get("notrack") === "1";
+  const rand = function () { const a = new Uint8Array(9); crypto.getRandomValues(a); return Array.from(a, function (b) { return (b % 36).toString(36); }).join("") + Date.now().toString(36); };
+  const v = /^[a-z0-9]{12,24}$/.test(q.get("v") || "") ? q.get("v") : rand();
+  const carry = {};
+  ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) { const x = q.get(k); if (x && /^[\w.-]{1,40}$/.test(x)) carry[k] = x; });
+  if (/^[a-z0-9]{4,6}$/.test(q.get("r") || "")) carry.r = q.get("r");
+  /** person, team (our own devices and test codes) or auto (a robot or our automated checks). The browser name itself is never sent. */
+  function traffic() {
+    let mark = false;
+    try { mark = window.localStorage.getItem("nisico-team") === "1"; } catch { /* no storage: not ours */ }
+    if (mark || /^(t\d|test)/.test(q.get("r") || "")) return "team";
+    return navigator.webdriver || /bot|crawl|spider|slurp|lighthouse|preview|headless/i.test(navigator.userAgent || "bot") ? "auto" : "person";
+  }
+  /** Only the name of the site the visitor came from ("google.com"), never the address. */
+  function from() {
+    try { const h = new URL(document.referrer).hostname.replace(/^www\./, ""); return h === "nisico.eu" ? "" : h.slice(0, 60); } catch { return ""; }
+  }
+  const who = traffic(), came = from();
+  function track(event, props) {
+    if (off) return;
+    const p = { app: APP, traffic: who, lang: document.documentElement.lang, page: location.pathname, $current_url: location.origin + location.pathname, $process_person_profile: false };
+    if (document.documentElement.dataset.line) p.line = document.documentElement.dataset.line;
+    if (came) p.came_from = came;
+    Object.keys(carry).forEach(function (k) { p[k === "r" ? "ref" : k] = carry[k]; });
+    Object.keys(props || {}).forEach(function (k) { p[k] = props[k]; });
+    try {
+      fetch(HOST + "/i/v0/e/", { method: "POST", keepalive: true, mode: "no-cors", headers: { "content-type": "text/plain" }, body: JSON.stringify({ api_key: KEY, event: event, distinct_id: v, properties: p, timestamp: new Date().toISOString() }) }).catch(function () {});
+    } catch { /* never break the page */ }
+  }
+  /** The join link keeps the visit id and the email's tags, so one funnel spans page and form. */
+  function link(href) {
+    const u = new URL(href, location.href);
+    u.searchParams.set("v", v);
+    Object.keys(carry).forEach(function (k) { u.searchParams.set(k, carry[k]); });
+    return u.pathname + u.search;
+  }
+  // The first scroll, tap or key: email scanners open links but never use the page, so "used" is the honest visit count.
+  const USE = ["pointerdown", "keydown", "wheel", "touchmove"];
+  function used(e) {
+    if (!e.isTrusted) return;
+    USE.forEach(function (k) { removeEventListener(k, used, true); });
+    track("page_used");
+  }
+  USE.forEach(function (k) { addEventListener(k, used, { capture: true, passive: true }); });
+  // A tap on a store link: which store and which app.
+  addEventListener("click", function (e) {
+    const a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    const store = a && { "play.google.com": "play", "apps.apple.com": "apple" }[a.hostname];
+    if (store) track("store_click", { store: store, to: (a.search.match(/[?&]id=([\w.]+)/) || a.pathname.match(/(id\d+)/) || ["", ""])[1] });
+  }, true);
+  window.ppTrack = { track: track, link: link, off: off };
+})();
+
+{
+const T=window.ppTrack,$$=(s)=>[...document.querySelectorAll(s)];
+T.track("page_view");
+$$("[data-join]").forEach((a,i)=>{a.href=T.link(a.getAttribute("href"));a.addEventListener("click",()=>T.track("join_click",{place:a.closest(".hero")?"hero":a.closest("#offer")?"offer":a.closest("#sbar")?"bar":"end"}))});
+const lang=document.querySelector(".lang");lang.href=T.link(lang.getAttribute("href"));
+const sb=document.getElementById("sbar"),hero=document.querySelector(".hero .buy");
+new IntersectionObserver(([e])=>sb.classList.toggle("on",!e.isIntersecting&&scrollY>200)).observe(hero);
+}
+</script>
+<dialog class="demo" id="demo" aria-label="Demó a böngészőben"><button type="button" data-close aria-label="Bezárás">×</button><iframe title="Demó a böngészőben" loading="lazy"></iframe></dialog>
+<script type="module" src="/pastil-pets/assets/preview.js"></script>
+</body>
+</html>

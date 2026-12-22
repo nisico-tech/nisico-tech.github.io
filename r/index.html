@@ -26,16 +26,23 @@ main{max-width:34rem;margin:0 auto;padding:1.5rem 1.25rem 3rem}h1{font-size:1.5r
 </main>
 <script>
 (() => {
-  if (/^pl\b/i.test(navigator.language || "")) document.documentElement.lang = "pl";
+  const own = (/^(pl|hu)\b/i.exec(navigator.language || "") || [""])[0].toLowerCase();
+  if (own) document.documentElement.lang = own;
   const API = "https://gugomttjtdbmkthzgtfu.supabase.co/functions/v1/partner-stats/";
-  const pl = /^pl\b/i.test(navigator.language || "");
-  const en = !pl && !/^ro\b/i.test(navigator.language || "ro");
+  const pl = own === "pl", hu = own === "hu";
+  const en = !own && !/^ro\b/i.test(navigator.language || "ro");
   const W = pl ? {
     title: "Prośba o przygotowanie", load: "Wczytywanie…", gone: "Ta prośba nie jest już dostępna (przechowujemy ją przez 48 godzin).", cancelled: "Klient anulował tę prośbę.",
     lead: (p, w) => `${p} · odbiór ${w}`, today: "dziś", tomorrow: "jutro", rx: "na receptę: o wydaniu decyduje lekarz weterynarii", note: "Uwaga: ", phone: "Telefon klienta",
     ok: "Potwierdzam, przygotujemy", missing: "Czegoś brakuje", call: "Zadzwonimy do klienta", spam: "To nie jest prawdziwy klient",
     done: { ok: "Dziękujemy. Klient widzi w aplikacji status „Potwierdzono”.", missing: "Dziękujemy. Klient widzi, że czegoś brakuje i że Państwo zadzwonią.", call: "Dziękujemy. Klient widzi, że Państwo zadzwonią.", spam: "Gotowe. Nie będą już Państwo otrzymywać list z tego numeru." },
     answered: "Udzielono odpowiedzi", again: "Odpowiedź można zmienić.", error: "Nie udało się zapisać odpowiedzi. Prosimy spróbować ponownie lub zadzwonić do klienta.",
+  } : hu ? {
+    title: "Előkészítési kérés", load: "Betöltés…", gone: "Ez a kérés már nem érhető el (48 óráig őrizzük meg).", cancelled: "A vásárló visszavonta a kérést.",
+    lead: (p, w) => `${p} · átvétel ${w}`, today: "ma", tomorrow: "holnap", rx: "vényköteles: átvételkor hozza az állatorvosi vényt", note: "Megjegyzés: ", phone: "A vásárló telefonszáma",
+    ok: "Rendben, előkészítjük", missing: "Valami hiányzik", call: "Felhívjuk a vásárlót", spam: "Nem valódi vásárló",
+    done: { ok: "Köszönjük. A vásárló az alkalmazásban látja, hogy visszaigazolták a kérést.", missing: "Köszönjük. A vásárló látja, hogy valami hiányzik, és hogy hívni fogják.", call: "Köszönjük. A vásárló látja, hogy hívni fogják.", spam: "Kész. Erről a telefonszámról nem érkezik több lista." },
+    answered: "Válasz", again: "A válasz módosítható.", error: "Nem sikerült menteni a választ. Próbálja újra, vagy hívja fel a vásárlót.",
   } : en ? {
     title: "Reservation", load: "Loading…", gone: "This reservation is no longer available (kept 48 hours).", cancelled: "The client cancelled this reservation.",
     lead: (p, w) => `${p} · pickup ${w}`, today: "today", tomorrow: "tomorrow", rx: "prescription: brings it to the counter", note: "Note: ", phone: "Client phone",

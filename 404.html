@@ -18,7 +18,7 @@
 (function () {
   // Pastil Pets web demo (16 Dec 2026): a reload inside the demo (e.g. /pastil-pets/demo/pets) goes back to its start.
   // Short email links (22 Dec 2026): /d/<code>/ are static redirect pages; an unknown code opens the vet demo page.
-  if (/^\/d\//.test(location.pathname)) { location.replace(/^\/d\/pl/.test(location.pathname) ? "/pastil-pets/przychodnie-weterynaryjne/" : "/pastil-pets/farmacii-veterinare/"); return; }
+  if (/^\/d\//.test(location.pathname)) { location.replace(/^\/d\/pl/.test(location.pathname) ? "/pastil-pets/przychodnie-weterynaryjne/" : /^\/d\/hu/.test(location.pathname) ? "/pastil-pets/allatpatikak/" : "/pastil-pets/farmacii-veterinare/"); return; }
   if (/^\/pastil-pets\/demo\/./.test(location.pathname)) { location.replace("/pastil-pets/demo/"); return; }
   // Pastil web demo for human pharmacies (19 Dec 2026): the same.
   if (/^\/pastil\/demo\/./.test(location.pathname)) { location.replace("/pastil/demo/"); return; }
@@ -105,6 +105,17 @@
 <p class="lead">This page does not exist. Go to the <a href="/">home page</a> to find support, privacy and data deletion pages for each app.</p>
 </header>
 <script>
+/* A Polish or Hungarian phone reads this page in its own language (22 Dec 2026); every other one keeps Romanian. */
+(function () {
+  var l = (/^(pl|hu)\b/i.exec(navigator.language || "") || [""])[0].toLowerCase();
+  var W = {
+    pl: { ppopen: "Otwórz w aplikacji", ppplay: "Pobierz z Google Play", pphint: "Po instalacji proszę wrócić tutaj i nacisnąć „Otwórz w aplikacji”, aby pojawiła się nazwa przychodni.", ioscall: "Zadzwoń", iosmap: "Trasa", iosvcf: "Zapisz w kontaktach", iostxt: "Przychodnię można zapisać w kontaktach. Pastil Pets na iPhone'a jest w przygotowaniu; na Androida aplikacja jest już dostępna." },
+    hu: { ppopen: "Megnyitás az alkalmazásban", ppplay: "Letöltés a Google Playről", pphint: "Telepítés után térjen vissza ide, és koppintson a „Megnyitás az alkalmazásban” gombra, hogy megjelenjen az állatpatika neve.", ioscall: "Hívás", iosmap: "Útvonal", iosvcf: "Mentés a névjegyek közé", iostxt: "Az állatpatikát elmentheti a névjegyek közé. A Pastil Pets iPhone-ra készül; Androidon már elérhető." }
+  }[l];
+  if (!W || !/^\/v\/[fp]\//.test(location.pathname)) return;
+  document.documentElement.lang = l;
+  for (var id in W) document.getElementById(id).textContent = W[id];
+})();
 if (window.ppIos) {
   var I = window.ppIos, $ = function (i) { return document.getElementById(i); };
   var brand = I.vita ? "Pastil Vita" : I.human ? "Pastil" : "Pastil Pets";
