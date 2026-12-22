@@ -26,5 +26,20 @@
         "19:5B:DA:FE:17:4D:42:20:7D:EF:FA:98:37:07:76:9F:4C:6B:C6:86:73:DC:70:4A:5F:06:F1:9F:91:9B:22:28"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "eu.nisico.holdline",
+      "sha256_cert_fingerprints": [
+        "8C:DE:6D:72:CB:86:C8:50:A5:D0:41:50:C8:64:0D:54:29:64:C2:39:2C:6B:83:DA:9A:13:05:7D:E5:B9:E4:56",
+        "98:7C:85:1D:FD:DF:38:F3:04:36:53:8C:8F:DB:BB:32:D0:43:B2:2E:50:CD:3E:FA:78:BF:70:36:38:80:8A:5F",
+        "4B:B5:4C:A1:41:48:84:A9:24:56:F4:78:54:BB:8F:BC:34:20:4B:2F:80:C5:35:3A:B1:76:DA:F4:A6:DF:0C:47",
+        "E6:3D:F3:22:EC:63:19:24:BB:E3:FB:65:16:E2:8F:92:7A:4E:80:2B:DC:F7:FE:71:7B:1B:A9:98:3D:37:86:9B"
+      ]
+    }
   }
 ]
