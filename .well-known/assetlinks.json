@@ -41,5 +41,17 @@
         "E6:3D:F3:22:EC:63:19:24:BB:E3:FB:65:16:E2:8F:92:7A:4E:80:2B:DC:F7:FE:71:7B:1B:A9:98:3D:37:86:9B"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "eu.nisico.truckerenglish",
+      "sha256_cert_fingerprints": [
+        "FB:9E:99:D4:57:A4:EE:70:20:D0:E2:AC:68:4B:E0:24:C8:B8:98:64:65:EB:E9:D6:B0:B9:B7:9A:0A:9E:AB:CD"
+      ]
+    }
   }
 ]
