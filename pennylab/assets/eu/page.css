@@ -40,3 +40,20 @@ footer a{margin-right:14px;text-underline-offset:3px}
   h1{margin-top:22px}
   .shot{max-width:340px}
 }
+.guides{padding:0 0 clamp(40px,6vw,72px)}
+.guides h2{font-size:clamp(22px,2.2vw,28px);margin:0 0 14px}
+.g-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.g-card{display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:18px;background:#fff;text-decoration:none}
+.g-card span{color:var(--mut);font-size:16px}
+.g-card .g-go{color:var(--brand);font-weight:700}
+.article{max-width:760px;padding-top:28px}
+.article h1{font-size:clamp(30px,4vw,44px);max-width:none;margin:28px 0 8px}
+.article .meta{color:var(--mut);font-size:15px;margin:0 0 20px}
+.article h2{font-size:clamp(22px,2.2vw,27px);margin:32px 0 10px}
+.article h3{font-size:20px;margin:22px 0 8px}
+.article table{border-collapse:collapse;width:100%;margin:12px 0;font-size:16px}
+.article th,.article td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
+.article .callout{background:#fff;border-left:4px solid var(--brand);padding:14px 18px;border-radius:10px;margin:18px 0}
+.article a{color:var(--brand)}
+.article .cta{border-top:1px solid var(--line);margin:36px 0 48px;padding-top:20px}
+.src{font-size:15px}
