@@ -14,13 +14,13 @@
 <header class="top"><div class="wrap"><a class="brand" href="/flat/"><img src="/flat/assets/favicon.png" alt="" width="28" height="28">Flat</a>
 <nav aria-label="Main"><a href="/flat/privacy.html">Privacy</a><a href="/flat/terms.html">Terms</a><a href="/flat/support.html">Support</a></nav></div></header>
 <main><article class="wrap"><h1>Flat Privacy Policy</h1>
-<p>Effective date: 28 November 2026</p>
+<p>Effective date: 29 December 2026</p>
 <h2>In short</h2>
 <ul>
-<li>Flat has no account. There is no sign-up, no email and no name field for us.</li>
+<li>Flat has no account. There is no sign-up and no email. The only name we can receive is the first name you may type for your circle.</li>
 <li>Your betting and recovery records (flat days, slips, urges, notes, your reason, amounts, patterns, locks, doors, your ally) stay on your phone. We never receive them.</li>
 <li>No analytics, no advertising, no tracking and no crash-reporting tools. We do not sell or share your data.</li>
-<li>Three things need the internet. Each is listed below with who receives what: Site block (website names, encrypted, to Cloudflare), the weekly site list update (from GitHub Pages), and Flat Pro (Google Play and RevenueCat, only if you open Flat Pro).</li>
+<li>A few things need the internet. Each is listed below with who receives what: Site block (website names, encrypted, to Cloudflare), the weekly site list update (from GitHub), the circle and Tell us (our server, only if you use them), the Home Wi-Fi check (NextDNS, only if you use it), store app updates (Expo) and Flat Pro (Google Play and RevenueCat, only if you open Flat Pro).</li>
 <li>Flat is for adults 18 and over.</li>
 </ul>
 <h2>Who is responsible</h2>
@@ -49,10 +49,38 @@
 </tr>
 <tr>
 <td>Weekly site list update (Settings &gt; "Update site list weekly", on unless you turn it off)</td>
-<td>Once a week at most, Flat downloads the latest public gambling site list of The Block List Project from GitHub Pages. The request asks only for the file and, like any download, carries your IP address: no account, id, cookie or anything you entered in Flat</td>
-<td>GitHub, Inc. (United States), which hosts the list</td>
+<td>Once a week at most, Flat downloads the latest public gambling site lists of The Block List Project, HaGeZi and StevenBlack from GitHub, and the sites we added after Tell us reports from our server. The requests ask only for the files and, like any download, carry your IP address: no account, id, cookie or anything you entered in Flat</td>
+<td>GitHub, Inc. (United States), which hosts the lists; our server (below) for the added sites</td>
 <td>To keep the blocked site list current</td>
-<td>Under GitHub's own privacy statement</td>
+<td>Under GitHub's own privacy statement; our server keeps no log of these downloads</td>
+</tr>
+<tr>
+<td>Circle (Settings &gt; Circle, only if you use it)</td>
+<td>A random phone id and a key (we keep only its fingerprint), the first name you type (optional), your app language, a push token so alerts reach the phone, who is in your circle, and short events: "blocking stopped" with which part (VPN, app pause, home filter, Private DNS) and when, plus a sign of life at most every 6 hours. Never a site, an app, your phone number, your contacts or your location</td>
+<td>Our server, run for NISICO by Supabase, Inc. in the EU (Frankfurt, Germany); alerts are delivered by Google Firebase Cloud Messaging</td>
+<td>To alert the people you chose when blocking stops, and when your phone goes quiet for 2 days</td>
+<td>While you use the circle. "Delete all data" deletes it from our server at once; alerts are kept 90 days, and a phone silent for a year is deleted with everything linked to it. You can also write to support@nisico.eu</td>
+</tr>
+<tr>
+<td>Tell us (only when you tap it)</td>
+<td>The website name you report (for example "example.com"), linked to your random phone id if you use the circle, at most 20 a day</td>
+<td>Our server (as above)</td>
+<td>To check the site and add it to everyone's list</td>
+<td>Until we have checked it; added sites stay on the list without any id</td>
+</tr>
+<tr>
+<td>Home Wi-Fi check (only after you set up Home lock or Private DNS)</td>
+<td>A request to test.nextdns.io, which, like any connection, carries your IP address. Flat keeps the answer (whether NextDNS filters your network, and your home's public IP address) only on your phone</td>
+<td>NextDNS, Inc. (United States)</td>
+<td>To tell you when your home filter or Private DNS stops blocking</td>
+<td>Under NextDNS's own privacy policy</td>
+</tr>
+<tr>
+<td>Store app updates (Play builds only)</td>
+<td>When Flat starts, it asks whether a newer version of its own code exists: a random install id made by the update service, your app version, system and the update channel, and, like any connection, your IP address</td>
+<td>Expo (650 Industries, Inc., United States), our update service, acting on our instructions</td>
+<td>To deliver fixes without a new store download</td>
+<td>Under Expo's privacy policy and data processing terms</td>
 </tr>
 <tr>
 <td>Opening Flat Pro (to see the price, buy or restore)</td>
@@ -70,7 +98,7 @@
 </tr>
 <tr>
 <td>Things you send yourself</td>
-<td>A self-exclusion email, a text to your ally, a backup file, a problem report, or a link you open</td>
+<td>A self-exclusion email, a text to your ally, a Home Wi-Fi password you give your ally, a circle invite code, a backup file, a problem report, or a link you open</td>
 <td>The person, operator or app you pick in your own mail, messages or share sheet</td>
 <td>Your own action</td>
 <td>Under the receiver's terms</td>
@@ -85,12 +113,12 @@
 <h2>These web pages</h2>
 <p>The pages at nisico.eu/flat have no cookies, analytics or scripts. They are hosted on GitHub Pages, which, like any web host, receives your IP address and browser details to deliver the page (GitHub's privacy statement applies).</p>
 <h2>Deleting your data</h2>
-<p>Settings &gt; "Delete all data" erases everything Flat holds on your phone and stops blocking. During a lock you chose, that button waits until the lock ends, but you can always uninstall Flat, or clear its storage in Android's settings (Settings &gt; Apps &gt; Flat &gt; Storage &gt; Clear storage); either erases everything on the phone at once. Copies you shared before are outside the app. To have your Flat Pro purchase record deleted, write to support@nisico.eu, at any time, lock or not; we answer within 45 days.</p>
+<p>Settings &gt; "Delete all data" erases everything Flat holds on your phone, deletes your circle data from our server (your phone id, name, push token, circle links, invite code and alerts) and stops blocking. If the phone is offline at that moment, the server data is deleted after a year of silence, or when you write to us. During a lock you chose, that button waits until the lock ends, but you can always uninstall Flat, or clear its storage in Android's settings (Settings &gt; Apps &gt; Flat &gt; Storage &gt; Clear storage); either erases everything on the phone at once. Copies you shared before are outside the app. Removing someone from your circle, or leaving one, takes effect at once. Uninstalling does not reach our server: use "Delete all data" first, or write to us. To have your circle data or your Flat Pro purchase record deleted, write to support@nisico.eu, at any time, lock or not; we answer within 45 days.</p>
 <h2>Your rights in the United States</h2>
 <p>Some US state laws (for example in Texas, Nebraska, California, Washington and Nevada) give you rights over personal data. Here is what they cover for Flat:
-- <strong>What we process</strong>: the random purchase id, purchase record and receipt, and app and system version (Flat Pro); the website names your own phone looks up, sent to Cloudflare (Site block); your IP address as seen by GitHub (site list update) and by our support mailbox if you write to us.
-- <strong>Why</strong>: to give you Flat Pro, to find the sites you did not block, to keep the site list current, and to answer you.
-- <strong>Who receives it</strong>: Google Play and RevenueCat (purchase), Cloudflare (lookups), GitHub (list download and these pages). They act for the feature you use; none of them receives your recovery records.
+- <strong>What we process</strong>: the random purchase id, purchase record and receipt, and app and system version (Flat Pro); the circle data and Tell us reports listed above (only if you use them); the website names your own phone looks up, sent to Cloudflare (Site block); your IP address as seen by GitHub (site list update), NextDNS (Home Wi-Fi check), Expo (store app updates) and by our support mailbox if you write to us.
+- <strong>Why</strong>: to give you Flat Pro, to alert your circle, to find the sites you did not block, to keep the site list current, to check your home filter, to deliver fixes, and to answer you.
+- <strong>Who receives it</strong>: Google Play and RevenueCat (purchase), Supabase and Google Firebase Cloud Messaging (circle and Tell us), Cloudflare (lookups), GitHub (list download and these pages), NextDNS (Home Wi-Fi check), Expo (updates). They act for the feature you use; none of them receives your recovery records.
 - <strong>What we never do</strong>: we do not sell personal data, including sensitive data, we do not use it for targeted advertising or profiling, and we do not use geofencing.
 - <strong>Your rights</strong>: to know whether we process your personal data, and to access, correct, delete or get a copy of it, and to opt out of sale, targeted advertising and profiling (which we never do). Write to support@nisico.eu with "Privacy request" in the subject; you can also use the contact link in the app's Privacy screen. We answer within 45 days. Records on your phone never reach us: use the app's controls or uninstall.
 - <strong>Appeal</strong>: if we decline your request, reply to our answer to appeal; we decide within 60 days. If you are not satisfied, you can contact your state attorney general (for example <a href="https://www.texasattorneygeneral.gov/consumer-protection">www.texasattorneygeneral.gov/consumer-protection</a>, ag.nv.gov or <a href="https://www.atg.wa.gov">www.atg.wa.gov</a>).
@@ -100,12 +128,13 @@
 <p>Flat is published by NISICO TECHNOLOGIES SRL, which is the controller for how the app handles your records, even though they stay on your phone and we never receive them. We process them to give you the app you chose (GDPR Art. 6(1)(b)). Some of them concern your health (gambling recovery); Flat stores them only because you choose to enter them, and you can delete them at any time (Art. 9(2)(a)).</p>
 <h2>Legal bases (EU, EEA and UK)</h2>
 <ul>
-<li>Site block and the site list update: needed to give you the blocking you turn on (GDPR and UK GDPR Art. 6(1)(b)); you can turn either off at any time.</li>
+<li>Site block, the site list update, the Home Wi-Fi check, the circle and Tell us: needed to give you the feature you turn on or use (GDPR and UK GDPR Art. 6(1)(b)); you can stop each at any time. A circle alert says only that blocking stopped; the people in your circle are the ones you invited.</li>
+<li>Store app updates: our legitimate interest in keeping the app working and safe (Art. 6(1)(f)).</li>
 <li>Opening, buying and checking Pro: the contract with you (Art. 6(1)(b)) and the stores' legal duties (Art. 6(1)(c)).</li>
 <li>Storing data on your phone (ePrivacy Art. 5(3), PECR): only what is strictly needed for the features you use.</li>
 </ul>
 <h2>Processors and international transfers</h2>
-<p>RevenueCat processes purchase records in the United States under its Data Processing Addendum, which includes the European Commission's standard contractual clauses. Cloudflare and GitHub provide public services under their own privacy terms and transfer safeguards; Cloudflare states that it takes part in the EU-U.S. Data Privacy Framework. None of them receives your recovery records.</p>
+<p>Our server runs on Supabase in the EU (Frankfurt). RevenueCat processes purchase records, and Expo update requests, in the United States under their Data Processing Addenda, which include the European Commission's standard contractual clauses. Google delivers circle alerts through Firebase Cloud Messaging under its data processing terms. Cloudflare, GitHub and NextDNS provide public services under their own privacy terms and transfer safeguards; Cloudflare states that it takes part in the EU-U.S. Data Privacy Framework. None of them receives your recovery records.</p>
 <h2>Your rights (EU, EEA and UK)</h2>
 <p>You have the right to access, correct, erase, restrict and port your data, to object, and to withdraw consent. For data on your phone, use the app's own controls (Back up gives you everything as a file). For anything else, write to support@nisico.eu; we answer within one month. In the UK, you can first complain to us at support@nisico.eu; we acknowledge a complaint within 30 days and tell you the outcome. You may also complain to the Romanian authority ANSPDCP (<a href="https://www.dataprotection.ro">www.dataprotection.ro</a>), to the authority in your EU country, or in the UK to the Information Commissioner's Office (ico.org.uk).</p>
 <h2>Canada</h2>
@@ -113,9 +142,9 @@
 <h2>Children</h2>
 <p>Flat is for adults 18 and over. It is not directed to children, and we do not knowingly collect information from anyone under 18. If you think a child is using Flat Pro, write to us and we will delete the purchase record.</p>
 <h2>Security</h2>
-<p>Your records are protected by your phone's own security (the app sandbox and your screen lock). Website lookups, downloads and purchases use encrypted connections (HTTPS). If a security incident affects information we hold, we will tell you and the authorities as the law requires.</p>
+<p>Your records are protected by your phone's own security (the app sandbox and your screen lock). Website lookups, downloads, circle messages, update checks and purchases use encrypted connections (HTTPS). Our server keeps only a fingerprint of each phone's key, not the key. If a security incident affects information we hold, we will tell you and the authorities as the law requires.</p>
 <h2>Site list credit</h2>
-<p>The gambling site list comes from The Block List Project (<a href="https://github.com/blocklistproject/Lists">github.com/blocklistproject/Lists</a>), released under the Unlicense; the list file states MIT, whose notice is in the app under Open-source licences. Thank you to its maintainers.</p>
+<p>The gambling site lists come from The Block List Project (<a href="https://github.com/blocklistproject/Lists">github.com/blocklistproject/Lists</a>), released under the Unlicense (the list file states MIT, whose notice is in the app under Open-source licences), HaGeZi's DNS blocklists (<a href="https://github.com/hagezi/dns-blocklists">github.com/hagezi/dns-blocklists</a>, GPL-3.0, downloaded by the phone and never bundled in the app) and StevenBlack's hosts (<a href="https://github.com/StevenBlack/hosts">github.com/StevenBlack/hosts</a>, MIT). Thank you to their maintainers.</p>
 <h2>Changes</h2>
 <p>If this policy changes, the new version is posted here with a new effective date, and important changes are shown in the app. If a change would send new data from your phone, the app asks you first.</p></article></main><footer><div class="wrap"><p>Flat is published by NISICO TECHNOLOGIES SRL, Bucharest, Romania (EU). Contact: <a href="mailto:support@nisico.eu">support@nisico.eu</a>.</p>
 <p><a href="/flat/privacy.html">Privacy policy</a> · <a href="/flat/health-data.html">Consumer health data policy</a> · <a href="/flat/terms.html">Terms of use</a> · <a href="/flat/support.html">Support and deleting your data</a> · <a href="https://nisico.eu/">NISICO</a></p></div></footer>
